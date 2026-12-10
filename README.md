@@ -33,7 +33,6 @@ Some files are stored in an older project schema. TARAflow asks before it conver
 | [`cnc-ref.tara.json`](cnc-ref.tara.json) | CNC machine | — | Larger model built from multiprocesses, many threats per interaction |
 | [`Simple_Test_Project.tara.json`](Simple_Test_Project.tara.json) | Small embedded device | EN 50742 A | A compact project for a first look at every phase |
 | [`simple-controller/`](simple-controller/) | Heating controller | Standard | One small model, one example per security-goal feature, with expected results |
-| [`ESE_2026_Course/`](https://github.com/TARAflow/TARAflow_Examples/tree/ese-2026-course/ESE_2026_Course) (branch `ese-2026-course`) | Smoke detector in a laser cutting cell | EN 50742 A | Seminar package of the ESE Kongress 2026: project, tasks, worksheets, solutions, slides — German, frozen for TARAflow 0.20.2-beta |
 
 ---
 
