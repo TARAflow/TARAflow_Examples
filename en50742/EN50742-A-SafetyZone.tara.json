@@ -121,7 +121,7 @@
         "syncedWithDFD": true
       },
       {
-        "aggregatedImpact": "UNRATED",
+        "aggregatedImpact": "CRITICAL",
         "assetGroup": "system",
         "created": "2026-07-23T11:57:22.721Z",
         "displayId": "SY-001",
@@ -140,7 +140,9 @@
         "name": "MyProcess (System)",
         "numericId": 2,
         "overallImpact": 0,
-        "physicalImpactSource": "derived",
+        "physicalImpact": "irreversible_major",
+        "physicalImpactRationale": "Derived from HazardItem chain: contributes [direct] to \"Crushing by the moving axis\" (irreversible_major)",
+        "physicalImpactSource": "hazard",
         "properties": {
           "description": "",
           "exposure": "internal"
@@ -186,7 +188,7 @@
         "syncedWithDFD": true
       },
       {
-        "aggregatedImpact": "MED",
+        "aggregatedImpact": "HIGH+",
         "assetGroup": "function",
         "created": "2026-09-03T18:25:19.195Z",
         "displayId": "FU-001",
@@ -213,13 +215,31 @@
             "value": 2
           }
         ],
-        "lastModified": "2026-09-03T18:27:19.436Z",
-        "linkedDFDElements": [],
+        "lastModified": "2026-12-11T08:00:00.000Z",
+        "linkedDFDElements": [
+          {
+            "displayId": "P-1",
+            "elementId": "3",
+            "elementName": "MyProcess",
+            "elementType": "Process",
+            "relationType": "executes"
+          }
+        ],
         "name": "E-Stop",
         "numericId": 0,
         "overallImpact": 2,
-        "physicalImpactSource": "derived",
-        "properties": {},
+        "physicalImpact": "irreversible_major",
+        "physicalImpactRationale": "Derived from HazardItem chain: mitigates \"Crushing by the moving axis\" (irreversible_major) — corrupting the safety function removes the barrier",
+        "physicalImpactSource": "hazard",
+        "properties": {
+          "externalRefs": [
+            {
+              "id": "SF-01",
+              "rationale": "Emergency stop function, stop category 0 (IEC 60204-1)",
+              "standard": "ISO 13850"
+            }
+          ]
+        },
         "securityGoals": [
           {
             "formalDescription": "",
@@ -426,6 +446,156 @@
         ],
         "source": "dfd",
         "syncedWithDFD": true
+      },
+      {
+        "assetGroup": "physical",
+        "created": "2026-12-11T08:00:00.000Z",
+        "displayId": "PH-001",
+        "id": "6f0c2a7e-3d1b-4c55-9a8e-2b7d4e1f5a01",
+        "impactRatings": [
+          {
+            "criterionId": "financial_damage",
+            "value": null
+          },
+          {
+            "criterionId": "operational",
+            "value": null
+          },
+          {
+            "criterionId": "regulatory_compliance",
+            "value": null
+          },
+          {
+            "criterionId": "recoverability",
+            "value": null
+          },
+          {
+            "criterionId": "affected_users",
+            "value": null
+          }
+        ],
+        "lastModified": "2026-12-11T08:00:00.000Z",
+        "linkedDFDElements": [],
+        "name": "E-stop button",
+        "numericId": 0,
+        "overallImpact": 0,
+        "properties": {
+          "description": "Emergency stop command device (red mushroom button, positive opening contacts) — the input device of the safety function E-Stop."
+        },
+        "securityGoals": [
+          {
+            "formalDescription": "",
+            "level": "none",
+            "type": "C"
+          },
+          {
+            "formalDescription": "",
+            "level": "medium",
+            "source": "manual",
+            "type": "I"
+          },
+          {
+            "formalDescription": "",
+            "level": "medium",
+            "source": "manual",
+            "type": "A"
+          },
+          {
+            "formalDescription": "",
+            "level": "none",
+            "type": "N"
+          },
+          {
+            "formalDescription": "",
+            "level": "none",
+            "type": "AuthZ"
+          },
+          {
+            "formalDescription": "",
+            "level": "none",
+            "type": "AuthN"
+          },
+          {
+            "formalDescription": "",
+            "level": "none",
+            "type": "Acc"
+          }
+        ],
+        "source": "manual"
+      },
+      {
+        "assetGroup": "human",
+        "created": "2026-12-11T08:00:00.000Z",
+        "displayId": "HU-001",
+        "id": "9b3e5d10-7a2c-4f6b-8e41-5c0d2a9f7b02",
+        "impactRatings": [
+          {
+            "criterionId": "financial_damage",
+            "value": null
+          },
+          {
+            "criterionId": "operational",
+            "value": null
+          },
+          {
+            "criterionId": "regulatory_compliance",
+            "value": null
+          },
+          {
+            "criterionId": "recoverability",
+            "value": null
+          },
+          {
+            "criterionId": "affected_users",
+            "value": null
+          }
+        ],
+        "lastModified": "2026-12-11T08:00:00.000Z",
+        "linkedDFDElements": [],
+        "name": "Operator",
+        "numericId": 0,
+        "overallImpact": 0,
+        "properties": {
+          "description": "Works at the machine within the safety zone."
+        },
+        "securityGoals": [
+          {
+            "formalDescription": "",
+            "level": "none",
+            "type": "C"
+          },
+          {
+            "formalDescription": "",
+            "level": "none",
+            "type": "I"
+          },
+          {
+            "formalDescription": "",
+            "level": "none",
+            "type": "A"
+          },
+          {
+            "formalDescription": "",
+            "level": "none",
+            "type": "N"
+          },
+          {
+            "formalDescription": "",
+            "level": "none",
+            "type": "AuthZ"
+          },
+          {
+            "formalDescription": "",
+            "level": "none",
+            "type": "AuthN"
+          },
+          {
+            "formalDescription": "",
+            "level": "none",
+            "type": "Acc"
+          }
+        ],
+        "source": "manual"
       }
     ],
     "configuration": {
@@ -459,7 +629,7 @@
       "impactScale": "4-level",
       "roundingMethod": "round"
     },
-    "lastModified": "2026-11-25T15:19:24.156Z",
+    "lastModified": "2026-12-11T08:00:00.000Z",
     "relations": [
       {
         "id": "8a67c61b-6327-46c9-ad57-8c3fd46faabf",
@@ -472,6 +642,30 @@
         "relationType": "required_by",
         "sourceAssetId": "fb4343f3-5605-499e-9af2-b7cd7c1cbddb",
         "targetAssetId": "62558929-8ac8-42ad-942b-31266dd7ede8"
+      },
+      {
+        "id": "3c1f7a52-0e6d-4b8a-9f21-7d4c2b6e8a11",
+        "relationType": "implemented_by",
+        "sourceAssetId": "62558929-8ac8-42ad-942b-31266dd7ede8",
+        "targetAssetId": "56fe0b45-9bfc-457b-8637-ce529dc92038"
+      },
+      {
+        "id": "4d2a8b63-1f7e-4c9b-8a32-8e5d3c7f9b22",
+        "relationType": "implemented_by",
+        "sourceAssetId": "62558929-8ac8-42ad-942b-31266dd7ede8",
+        "targetAssetId": "6f0c2a7e-3d1b-4c55-9a8e-2b7d4e1f5a01"
+      },
+      {
+        "id": "5e3b9c74-2a8f-4dac-9b43-9f6e4d8a0c33",
+        "relationType": "configures",
+        "sourceAssetId": "ac70a321-b04e-4df2-bc51-1fd5b5179857",
+        "targetAssetId": "62558929-8ac8-42ad-942b-31266dd7ede8"
+      },
+      {
+        "id": "6f4cad85-3b9a-4ebd-8c54-a07f5e9b1d44",
+        "relationType": "controlled_by",
+        "sourceAssetId": "6f0c2a7e-3d1b-4c55-9a8e-2b7d4e1f5a01",
+        "targetAssetId": "56fe0b45-9bfc-457b-8637-ce529dc92038"
       }
     ]
   },
@@ -1655,6 +1849,11 @@
             "assetGroup": "system",
             "assetId": "56fe0b45-9bfc-457b-8637-ce529dc92038",
             "relationType": "is_an"
+          },
+          {
+            "assetGroup": "function",
+            "assetId": "62558929-8ac8-42ad-942b-31266dd7ede8",
+            "relationType": "executes"
           }
         ],
         "displayId": "P-1",
@@ -1992,11 +2191,57 @@
     "lastGenerated": "2026-06-08T07:40:28.147Z",
     "lastModified": "2026-06-08T07:40:28.147Z"
   },
-  "hazards": null,
+  "hazards": {
+    "configuration": {
+      "defaultCombinationType": "ANY",
+      "maxHops": 1,
+      "requireHazardType": false
+    },
+    "hazards": [
+      {
+        "combinationType": "ANY",
+        "description": "The machine's moving axis keeps moving when a person reaches into the danger zone; the operator is crushed between the axis and the frame.",
+        "externalRef": "HZ-01",
+        "hazardType": "mechanical",
+        "id": "H-01",
+        "label": "Crushing by the moving axis",
+        "physicalHazardPotential": "high",
+        "rationale": "ISO 12100 Annex B, mechanical hazard: crushing. The E-Stop (SF-01) stops the axis on demand.",
+        "source": "manual",
+        "systemRelevance": "in_scope"
+      }
+    ],
+    "lastModified": "2026-12-11T08:00:00.000Z",
+    "relations": [
+      {
+        "from": "56fe0b45-9bfc-457b-8637-ce529dc92038",
+        "hazardDistance": 1,
+        "relevance": "direct",
+        "to": "H-01",
+        "type": "contributes_to"
+      },
+      {
+        "from": "H-01",
+        "impact": {
+          "severity": "irreversible_major",
+          "target": "human"
+        },
+        "to": "9b3e5d10-7a2c-4f6b-8e41-5c0d2a9f7b02",
+        "type": "endangers"
+      },
+      {
+        "from": "62558929-8ac8-42ad-942b-31266dd7ede8",
+        "rationale": "Emergency stop on demand (ISO 13850)",
+        "role": "mitigative",
+        "to": "H-01",
+        "type": "mitigates"
+      }
+    ]
+  },
   "id": "example-en50742-a-safetyzone",
   "info": {
     "created": "2026-05-22T11:53:20.822Z",
-    "description": "Small machine controller with a safety function (E-Stop). The trust boundary MTB is the safety zone: the flows crossing it and the interfaces they pass are EN 50742 relevant and get exposure level, attacker capability and an SRSL next to likelihood × impact; the other risks are rated as usual. Standard method + EN 50742 Approach A.",
+    "description": "Small machine controller with a safety function (E-Stop). The trust boundary MTB is the safety zone: the flows crossing it and the interfaces they pass are EN 50742 relevant and get exposure level, attacker capability and an SRSL next to likelihood × impact; the other risks are rated as usual. Standard method + EN 50742 Approach A. The E-Stop is modelled as a safety function (0.21): SF-01, it mitigates the hazard HZ-01 \"Crushing by the moving axis\" that endangers the operator, it is implemented by the system and by the E-stop button (a physical device) and configured by the config data — the reference for safety functions as barriers.",
     "isHighImpact": false,
     "lastModified": "2026-11-25T19:02:05.353Z",
     "name": "EN 50742 Approach A (safety zone)",
@@ -2011,7 +2256,7 @@
         "Embedded"
       ],
       "regulation": [
-        "EN 50742 B",
+        "EN 50742 A",
         "IEC 62443"
       ]
     },

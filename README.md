@@ -32,6 +32,8 @@ Some files are stored in an older project schema. TARAflow asks before it conver
 | [`Headlamp_ISO21434_Example.tara.json`](Headlamp_ISO21434_Example.tara.json) | Automotive headlamp system | ISO/SAE 21434 | ISO 21434 workflow with attack trees and attack feasibility |
 | [`cnc-ref.tara.json`](cnc-ref.tara.json) | CNC machine | — | Larger model built from multiprocesses, many threats per interaction |
 | [`Simple_Test_Project.tara.json`](Simple_Test_Project.tara.json) | Small embedded device | EN 50742 A | A compact project for a first look at every phase |
+| [`en50742/EN50742-A-SafetyZone.tara.json`](en50742/EN50742-A-SafetyZone.tara.json) | Small machine controller with an E-Stop | EN 50742 A | Safety zone; the reference safety function (barrier, SF-ID, implementing devices, configuration data) |
+| [`en50742/EN50742-B-SafetyZone.tara.json`](en50742/EN50742-B-SafetyZone.tara.json) | The same controller | EN 50742 B | Approach B: the IEC 62443-4-2 requirements within the safety zone |
 | [`simple-controller/`](simple-controller/) | Heating controller | Standard | One small model, one example per security-goal feature, with expected results |
 
 ---
@@ -92,6 +94,12 @@ A CNC machine modeled with multiprocesses, data stores and four trust boundaries
 `Simple_Test_Project.tara.json`
 
 A small embedded device: one process, one data store, two external entities, interfaces, a physical and a chip boundary. Threats, risks and two attack trees are already filled in, so every phase has content. Uses the EN 50742 A preset; tags: IEC 62443, EN 50742 A.
+
+### EN 50742 — safety zone, Approach A and B
+
+[`en50742/`](en50742/)
+
+A small machine controller with an E-Stop. The trust boundary MTB is the safety zone: the flows crossing it and the interfaces they pass are EN 50742 relevant. `EN50742-A-SafetyZone` uses Approach A (exposure level, attacker capability and an SRSL next to likelihood × impact) and is the reference for safety functions as barriers: the function asset E-Stop carries the SF-ID SF-01, mitigates the hazard HZ-01 "Crushing by the moving axis" that endangers the operator, is implemented by the system and by the E-stop button (a physical device) and is configured by the config data. The asset graph marks it with a shield; the report's table "SRSL per safety function" names all of it. `EN50742-B-SafetyZone` is the same controller under Approach B.
 
 ### Simple Controller — security goals step by step
 
