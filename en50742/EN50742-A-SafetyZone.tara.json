@@ -61,7 +61,7 @@
             "safety": {
               "impact": "reversible_major",
               "physicalHazardPotential": "high",
-              "rationale": "fffffff",
+              "rationale": "A forged control command can set a wrong configuration and start an unintended movement of the actuator.",
               "relevance": "direct"
             }
           }
@@ -1683,7 +1683,7 @@
             "safety": {
               "impact": "reversible_major",
               "physicalHazardPotential": "high",
-              "rationale": "fffffff",
+              "rationale": "A forged control command can set a wrong configuration and start an unintended movement of the actuator.",
               "relevance": "direct"
             }
           }
@@ -4119,8 +4119,7 @@
         "threatId": "81df64f7-0638-40e6-b2a5-a926105118c3",
         "threatRelevance": "relevant",
         "treatment": "reduce",
-        "treatmentJustification": "",
-        "wontJustification": "zzzzzzzzzzzzzz"
+        "treatmentJustification": ""
       },
       {
         "attackDescription": "Attacker intercepts and modifies values before they reach the destination",

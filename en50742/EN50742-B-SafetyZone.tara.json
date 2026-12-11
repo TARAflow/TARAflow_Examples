@@ -54,7 +54,7 @@
             "safety": {
               "impact": "reversible_major",
               "physicalHazardPotential": "high",
-              "rationale": "fffffff",
+              "rationale": "A forged control command can set a wrong configuration and start an unintended movement of the actuator.",
               "relevance": "direct"
             }
           }
@@ -1511,7 +1511,7 @@
             "safety": {
               "impact": "reversible_major",
               "physicalHazardPotential": "high",
-              "rationale": "fffffff",
+              "rationale": "A forged control command can set a wrong configuration and start an unintended movement of the actuator.",
               "relevance": "direct"
             }
           }
