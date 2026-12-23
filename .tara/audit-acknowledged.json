@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "acknowledgements": [
+    {
+      "id": "SIG_UNSIGNED",
+      "commit": "b1ab5049f33fd5863f975063c21eec0991586602",
+      "rationale": "Lorem Impsum",
+      "by": "Juergen Messerer <1004272+messi1@users.noreply.github.com>",
+      "at": "2026-12-23"
+    }
+  ]
+}
