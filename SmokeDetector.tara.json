@@ -1543,7 +1543,7 @@
         "physicalImpactSource": "hazard",
         "properties": {
           "description": "Detect smoke reliably and in time (EN 54-7 response threshold).",
-          "isSafetyFunction": true
+          "notes": "Retired in 0.21: marked as safety function — link the hazard it mitigates (mitigates edge)"
         },
         "securityGoals": [
           {
@@ -1654,7 +1654,7 @@
         "physicalImpactSource": "hazard",
         "properties": {
           "description": "Signal an alarm to the fire panel — via the loop protocol and the hard-wired alarm contact.",
-          "isSafetyFunction": true
+          "notes": "Retired in 0.21: marked as safety function — link the hazard it mitigates (mitigates edge)"
         },
         "securityGoals": [
           {
@@ -1765,7 +1765,7 @@
         "physicalImpactSource": "hazard",
         "properties": {
           "description": "Detect and report detector faults (sensor-bus loss, contamination, LED failure) so an out-of-service detector does not go unnoticed.",
-          "isSafetyFunction": true
+          "notes": "Retired in 0.21: marked as safety function — link the hazard it mitigates (mitigates edge)"
         },
         "securityGoals": [
           {
@@ -2053,9 +2053,9 @@
         "overallImpact": 4,
         "properties": {
           "description": "Trust anchor of the update chain — a compromise reaches every device in the field.",
+          "notes": "Retired in 0.21: serviceType = external",
           "providerName": "Device manufacturer",
-          "responsibility": "owner",
-          "serviceType": "external"
+          "responsibility": "owner"
         },
         "securityGoals": [
           {
@@ -2167,7 +2167,7 @@
         "physicalImpactSource": "hazard",
         "properties": {
           "description": "Controller MCU with alarm evaluation, panel interface, WLAN.",
-          "exposure": "internal"
+          "notes": "Retired in 0.21: exposure = internal"
         },
         "securityGoals": [
           {
@@ -2257,7 +2257,7 @@
         "physicalImpactSource": "hazard",
         "properties": {
           "description": "Sensor MCU with optical chamber, calibration and diagnostics.",
-          "exposure": "internal"
+          "notes": "Retired in 0.21: exposure = internal"
         },
         "securityGoals": [
           {
@@ -2338,8 +2338,7 @@
         "physicalImpactSource": "manual",
         "properties": {
           "description": "People in the protected area; primary protection target of the detector (EN 54).",
-          "isProtectionTarget": true,
-          "role": "external"
+          "notes": "Retired in 0.21: role = external"
         },
         "securityGoals": [
           {
@@ -2418,8 +2417,7 @@
         "physicalImpactSource": "manual",
         "properties": {
           "description": "Emergency responders who rely on the reported zone/address.",
-          "isProtectionTarget": true,
-          "role": "external"
+          "notes": "Retired in 0.21: role = external"
         },
         "securityGoals": [
           {
@@ -2495,8 +2493,7 @@
         "overallImpact": 0,
         "properties": {
           "description": "Premises and goods protected by the fire detection system.",
-          "environmentalHazard": "fire",
-          "physicalAccessControl": "lock"
+          "notes": "Retired in 0.21: physicalAccessControl = lock\nRetired in 0.21: environmentalHazard = fire"
         },
         "securityGoals": [
           {
@@ -5152,13 +5149,8 @@
         "properties": {
           "authenticationMethod": "none",
           "entityType": "controller",
-          "notes": "EN 54-2 control and indicating equipment, operated by the building owner.",
+          "notes": "EN 54-2 control and indicating equipment, operated by the building owner.\n\nRetired in 0.21: threatProfile = low, local_physical — Access to the detection loop requires physical access to the building wiring",
           "ownership": "external",
-          "threatProfile": {
-            "baseFeasibility": "low",
-            "category": "local_physical",
-            "rationale": "Access to the detection loop requires physical access to the building wiring"
-          },
           "trustLevel": "medium"
         },
         "size": {
@@ -5185,13 +5177,8 @@
         "properties": {
           "authenticationMethod": "password",
           "entityType": "maintenance",
-          "notes": "Service partner with laptop/app; configures thresholds and network settings.",
+          "notes": "Service partner with laptop/app; configures thresholds and network settings.\n\nRetired in 0.21: threatProfile = low, adjacent_wireless — Maintenance web UI only reachable from the site WLAN (proximity required)",
           "ownership": "partner",
-          "threatProfile": {
-            "baseFeasibility": "low",
-            "category": "adjacent_wireless",
-            "rationale": "Maintenance web UI only reachable from the site WLAN (proximity required)"
-          },
           "trustLevel": "medium"
         },
         "size": {
@@ -5218,13 +5205,8 @@
         "properties": {
           "authenticationMethod": "certificate",
           "entityType": "update_server",
-          "notes": "Manufacturer backend; serves signed update packages over HTTPS.",
+          "notes": "Manufacturer backend; serves signed update packages over HTTPS.\n\nRetired in 0.21: threatProfile = very_low, supply_chain — Very high effort, but every device in the field is affected",
           "ownership": "external",
-          "threatProfile": {
-            "baseFeasibility": "very_low",
-            "category": "supply_chain",
-            "rationale": "Very high effort, but every device in the field is affected"
-          },
           "trustLevel": "high"
         },
         "size": {
@@ -5523,14 +5505,9 @@
         "properties": {
           "authenticationMethod": "none",
           "entityType": "debugger",
-          "notes": "JTAG/SWD adapter of an attacker with physical access (or a service tool left connected).",
+          "notes": "JTAG/SWD adapter of an attacker with physical access (or a service tool left connected).\n\nRetired in 0.21: threatProfile = low, local_physical — Requires opening the enclosure (tool) and a JTAG adapter",
           "ownership": "external",
           "threatActor": "malicious",
-          "threatProfile": {
-            "baseFeasibility": "low",
-            "category": "local_physical",
-            "rationale": "Requires opening the enclosure (tool) and a JTAG adapter"
-          },
           "trustLevel": "low"
         },
         "size": {
@@ -5571,12 +5548,8 @@
         "properties": {
           "authenticationMethod": "password",
           "entityType": "wireless_access_point",
+          "notes": "Retired in 0.21: threatProfile = medium, adjacent_wireless — Operated by the building owner; shared PSK, rogue AP possible within radio range",
           "ownership": "external",
-          "threatProfile": {
-            "baseFeasibility": "medium",
-            "category": "adjacent_wireless",
-            "rationale": "Operated by the building owner; shared PSK, rogue AP possible within radio range"
-          },
           "trustLevel": "low"
         },
         "size": {
@@ -36431,7 +36404,7 @@
       ]
     }
   },
-  "schemaVersion": 14,
+  "schemaVersion": 15,
   "settings": {
     "autoSave": true,
     "autoSaveInterval": 2,
