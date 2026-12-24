@@ -330,7 +330,24 @@
     "lastModified": "2026-10-02T00:00:00.000Z"
   },
   "attackTrees": null,
-  "audit": null,
+  "audit": {
+    "config": {
+      "auth": {
+        "method": "ssh"
+      },
+      "customRoundNames": [],
+      "defaultBranch": "main",
+      "gpg": {
+        "enabled": false
+      },
+      "provider": "github",
+      "remoteUrl": "git@github.com:TARAflow/TARAflow_Examples.git",
+      "signing": {
+        "enabled": false,
+        "format": "ssh"
+      }
+    }
+  },
   "dfd": {
     "assets": [],
     "connections": [
@@ -722,7 +739,7 @@
     "created": "2026-10-02T06:14:02.241Z",
     "description": "Per-goal impact: lowered for DA-001 I, raised above the asset value for DA-002 C (conflict).",
     "isHighImpact": false,
-    "lastModified": "2026-12-24T08:58:41.102Z",
+    "lastModified": "2026-12-24T08:58:50.088Z",
     "name": "TARAflow Example – Simple Controller – 04 Impact per goal",
     "responsible": "JPM",
     "safetyRelevant": false,
