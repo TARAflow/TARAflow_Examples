@@ -35,6 +35,7 @@ Some files are stored in an older project schema. TARAflow asks before it conver
 | [`en50742/EN50742-A-SafetyZone.tara.json`](en50742/EN50742-A-SafetyZone.tara.json) | Small machine controller with an E-Stop | EN 50742 A | Safety zone; the reference safety function (barrier, SF-ID, implementing devices, configuration data) |
 | [`en50742/EN50742-B-SafetyZone.tara.json`](en50742/EN50742-B-SafetyZone.tara.json) | The same controller | EN 50742 B | Approach B: the IEC 62443-4-2 requirements within the safety zone |
 | [`simple-controller/`](simple-controller/) | Heating controller | Standard | One small model, one example per security-goal feature, with expected results |
+| [`hazard-import/EN50742-A-hazards.xlsx`](hazard-import/EN50742-A-hazards.xlsx) | The EN 50742 A controller | — | A hazard list (ISO 12100) to import into `EN50742-A-SafetyZone`, with safety functions matched to the E-Stop |
 
 ---
 
@@ -116,6 +117,21 @@ A deliberately tiny model: an operator, a controller, an update service, a confi
 | `04-goal-impact` | Impact per security goal, including a reported conflict |
 
 The [folder README](simple-controller/README.md) lists the steps to follow in the app and the expected result for each file. The files are generated from the TARAflow test suite, which checks these expectations.
+
+### Hazard import — safety functions from a hazard list
+
+[`hazard-import/`](hazard-import/)
+
+`EN50742-A-hazards.xlsx` is a hazard list as a machine-safety analysis delivers it (ISO 12100): ID, description, category, severity, affected persons, hazard zone, protective measures and safety function. Open `en50742/EN50742-A-SafetyZone.tara.json`, go to the Hazard tab and import the file; TARAflow suggests the column mapping from the headings. The four hazards add to the existing HZ-01 and show how the column "Safety function" is matched against the project's function assets:
+
+| Row | Safety function | Result |
+|---|---|---|
+| HZ-02 Shearing at the gripper | `SF-01` | Matched by the SF-ID of the E-Stop; offered as a barrier (`mitigates`) |
+| HZ-03 Impact by the moving axis during setup | `E-Stop` | Matched by the name of the function asset; offered as a barrier |
+| HZ-04 Electric shock at the control cabinet | `SF-99` | Deliberately unknown: listed as not matched, nothing is created |
+| HZ-05 Noise during operation | — | No safety function: a protective measure only |
+
+Barriers are created only after you confirm them. Imported hazards appear in the asset graph once they are marked in scope.
 
 ---
 
