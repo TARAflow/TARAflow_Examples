@@ -816,7 +816,7 @@
     "created": "2026-10-02T06:14:02.241Z",
     "description": "Review cases: changed basis of a decision, missing rationale, unassessed asset.",
     "isHighImpact": false,
-    "lastModified": "2026-10-13T09:56:41.909Z",
+    "lastModified": "2026-12-24T08:59:09.999Z",
     "name": "TARAflow Example – Simple Controller – 03 Goals need review",
     "responsible": "JPM",
     "safetyRelevant": false,
@@ -838,7 +838,7 @@
   "integration": null,
   "methodSelected": false,
   "phaseStatus": {
-    "0": "not-started",
+    "0": "complete",
     "1": "in-progress",
     "2": "not-started",
     "3": "complete",
@@ -1003,7 +1003,7 @@
       "warnings": []
     }
   },
-  "schemaVersion": 14,
+  "schemaVersion": 15,
   "settings": {
     "autoSave": true,
     "autoSaveInterval": 2,
