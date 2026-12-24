@@ -722,7 +722,7 @@
     "created": "2026-10-02T06:14:02.241Z",
     "description": "Per-goal impact: lowered for DA-001 I, raised above the asset value for DA-002 C (conflict).",
     "isHighImpact": false,
-    "lastModified": "2026-10-02T11:19:01.387Z",
+    "lastModified": "2026-12-24T08:58:41.102Z",
     "name": "TARAflow Example – Simple Controller – 04 Impact per goal",
     "responsible": "JPM",
     "safetyRelevant": false,
@@ -744,7 +744,7 @@
   "integration": null,
   "methodSelected": false,
   "phaseStatus": {
-    "0": "not-started",
+    "0": "complete",
     "1": "in-progress",
     "2": "not-started",
     "3": "not-started",
@@ -756,7 +756,7 @@
     "9": "not-started"
   },
   "risks": null,
-  "schemaVersion": 14,
+  "schemaVersion": 15,
   "settings": {
     "autoSave": true,
     "autoSaveInterval": 2,
@@ -766,6 +766,9 @@
   "status": "draft",
   "strideMethod": null,
   "threats": {
+    "catalogStamp": {
+      "per-element": 2
+    },
     "configuration": {
       "activeMethod": "per-element",
       "customElementTemplates": [],
@@ -780,308 +783,14 @@
       "showThreatActor": false,
       "zeroTrustMode": false
     },
-    "lastModified": "2026-10-02T11:19:01.387Z",
+    "lastModified": "2026-12-24T08:58:41.102Z",
     "perElementTables": [
       {
         "displayIdentifier": "[CTRL]",
         "threats": [
           {
-            "attackDescription": "Attacker impersonates an authorized person (e.g. maintenance technician) to gain physical access to the boundary interior",
-            "causeDescription": "Physical access control relies on single-factor authentication — no second factor prevents impersonation",
-            "created": "2026-10-02T11:19:01.384Z",
-            "dataFlow": null,
-            "displayId": "ENC-S-1",
-            "id": "c90f3176-6c23-439a-ab14-a55526521cca",
-            "isTextCustomized": false,
-            "lastModified": "2026-10-02T11:19:01.384Z",
-            "linkedAssetIds": [],
-            "linkedElement": {
-              "displayId": "ENC",
-              "elementId": "Y_GD3hm1UADHv5-dnTFx-1",
-              "elementName": "Physical Device Enclosure [ENC]",
-              "elementType": "PhysicalBoundary"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-S-001"
-              },
-              {
-                "id": "M-PB-S-001"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-S-001"
-              },
-              {
-                "id": "V-PB-S-001"
-              }
-            ],
-            "relevance": "unrated",
-            "relevanceOverridden": false,
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "S",
-            "templateId": "S-008",
-            "threatActor": "external",
-            "threatDescription": "Physical boundary identity spoofing — attacker impersonates authorized personnel to gain physical access",
-            "trustBoundaryDisplayId": "CTRL",
-            "trustBoundaryId": "Y_GD3hm1UADHv5-dnTFx-2",
-            "trustBoundaryName": "Device Controller [CTRL]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker opens the enclosure without triggering any alarm, gaining access to internal components",
-            "causeDescription": "No tamper detection mechanism — unauthorized opening is undetected",
-            "created": "2026-10-02T11:19:01.384Z",
-            "dataFlow": null,
-            "displayId": "ENC-T-1",
-            "id": "55351a7b-30fc-4e1c-9508-60a2777d36d4",
-            "isTextCustomized": false,
-            "lastModified": "2026-10-02T11:19:01.384Z",
-            "linkedAssetIds": [],
-            "linkedElement": {
-              "displayId": "ENC",
-              "elementId": "Y_GD3hm1UADHv5-dnTFx-1",
-              "elementName": "Physical Device Enclosure [ENC]",
-              "elementType": "PhysicalBoundary"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-T-001"
-              },
-              {
-                "id": "M-IF-T-001"
-              },
-              {
-                "id": "M-IF-T-003"
-              },
-              {
-                "id": "M-PB-T-001"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-T-001"
-              },
-              {
-                "id": "V-IF-T-001"
-              },
-              {
-                "id": "V-PB-T-001"
-              }
-            ],
-            "relevance": "unrated",
-            "relevanceOverridden": false,
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "T",
-            "templateId": "T-001",
-            "threatActor": "external",
-            "threatDescription": "Physical boundary tampering — unauthorized physical access to boundary interior",
-            "trustBoundaryDisplayId": "CTRL",
-            "trustBoundaryId": "Y_GD3hm1UADHv5-dnTFx-2",
-            "trustBoundaryName": "Device Controller [CTRL]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker accesses boundary and performs actions without any record being created",
-            "causeDescription": "No physical monitoring or access logging at boundary — who accessed it and when is unknown",
-            "created": "2026-10-02T11:19:01.384Z",
-            "dataFlow": null,
-            "displayId": "ENC-R-1",
-            "id": "73f5ade4-ef89-4ff2-8158-9150d674c04b",
-            "isTextCustomized": false,
-            "lastModified": "2026-10-02T11:19:01.384Z",
-            "linkedAssetIds": [],
-            "linkedElement": {
-              "displayId": "ENC",
-              "elementId": "Y_GD3hm1UADHv5-dnTFx-1",
-              "elementName": "Physical Device Enclosure [ENC]",
-              "elementType": "PhysicalBoundary"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-R-001"
-              },
-              {
-                "id": "M-PB-R-001"
-              },
-              {
-                "id": "M-PB-R-002"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-R-001"
-              },
-              {
-                "id": "V-PB-R-001"
-              }
-            ],
-            "relevance": "unrated",
-            "relevanceOverridden": false,
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "R",
-            "templateId": "R-012",
-            "threatActor": "external",
-            "threatDescription": "Physical access without audit trail — actions at physical boundary cannot be attributed",
-            "trustBoundaryDisplayId": "CTRL",
-            "trustBoundaryId": "Y_GD3hm1UADHv5-dnTFx-2",
-            "trustBoundaryName": "Device Controller [CTRL]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker measures power consumption or EM emissions and extracts cryptographic keys",
-            "causeDescription": "Physical boundary provides no electromagnetic shielding — internal operations are observable",
-            "created": "2026-10-02T11:19:01.384Z",
-            "dataFlow": null,
-            "displayId": "ENC-I-1",
-            "id": "6ad4d18c-7eb3-4fac-bc9f-c2c22c74d5f9",
-            "isTextCustomized": false,
-            "lastModified": "2026-10-02T11:19:01.384Z",
-            "linkedAssetIds": [],
-            "linkedElement": {
-              "displayId": "ENC",
-              "elementId": "Y_GD3hm1UADHv5-dnTFx-1",
-              "elementName": "Physical Device Enclosure [ENC]",
-              "elementType": "PhysicalBoundary"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-I-001"
-              },
-              {
-                "id": "M-IF-I-001"
-              },
-              {
-                "id": "M-CB-I-001"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-I-001"
-              },
-              {
-                "id": "V-IF-I-001"
-              }
-            ],
-            "relevance": "unrated",
-            "relevanceOverridden": false,
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "I",
-            "templateId": "I-005",
-            "threatActor": "external",
-            "threatDescription": "Side-channel observation — sensitive data extracted via physical measurements",
-            "trustBoundaryDisplayId": "CTRL",
-            "trustBoundaryId": "Y_GD3hm1UADHv5-dnTFx-2",
-            "trustBoundaryName": "Device Controller [CTRL]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker physically damages the device or cuts power, causing immediate loss of availability",
-            "causeDescription": "No physical protection or anchoring — device can be damaged, unplugged, or destroyed",
-            "created": "2026-10-02T11:19:01.384Z",
-            "dataFlow": null,
-            "displayId": "ENC-D-1",
-            "id": "e53b45dd-e94f-4852-b43b-814928aa6c5a",
-            "isTextCustomized": false,
-            "lastModified": "2026-10-02T11:19:01.384Z",
-            "linkedAssetIds": [],
-            "linkedElement": {
-              "displayId": "ENC",
-              "elementId": "Y_GD3hm1UADHv5-dnTFx-1",
-              "elementName": "Physical Device Enclosure [ENC]",
-              "elementType": "PhysicalBoundary"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-D-001"
-              },
-              {
-                "id": "M-D-002"
-              },
-              {
-                "id": "M-PB-D-001"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-D-001"
-              },
-              {
-                "id": "V-IF-T-001"
-              }
-            ],
-            "relevance": "unrated",
-            "relevanceOverridden": false,
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "D",
-            "templateId": "D-007",
-            "threatActor": "external",
-            "threatDescription": "Physical destruction or power disruption — device rendered unavailable by physical attack",
-            "trustBoundaryDisplayId": "CTRL",
-            "trustBoundaryId": "Y_GD3hm1UADHv5-dnTFx-2",
-            "trustBoundaryName": "Device Controller [CTRL]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker opens the physical boundary and connects to internal debug interface, bypassing all software authentication",
-            "causeDescription": "Physical access to device interior grants debug/hardware access — logical security can be bypassed",
-            "created": "2026-10-02T11:19:01.384Z",
-            "dataFlow": null,
-            "displayId": "ENC-E-1",
-            "id": "d2e407f2-864d-4700-bc32-b05927738a1d",
-            "isTextCustomized": false,
-            "lastModified": "2026-10-02T11:19:01.384Z",
-            "linkedAssetIds": [],
-            "linkedElement": {
-              "displayId": "ENC",
-              "elementId": "Y_GD3hm1UADHv5-dnTFx-1",
-              "elementName": "Physical Device Enclosure [ENC]",
-              "elementType": "PhysicalBoundary"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-E-001"
-              },
-              {
-                "id": "M-CB-E-001"
-              },
-              {
-                "id": "M-PB-T-001"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-E-001"
-              },
-              {
-                "id": "V-CB-E-001"
-              },
-              {
-                "id": "V-PB-T-001"
-              }
-            ],
-            "relevance": "unrated",
-            "relevanceOverridden": false,
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "E",
-            "templateId": "E-010",
-            "threatActor": "external",
-            "threatDescription": "Physical privilege escalation — attacker gains elevated system access via physical boundary breach",
-            "trustBoundaryDisplayId": "CTRL",
-            "trustBoundaryId": "Y_GD3hm1UADHv5-dnTFx-2",
-            "trustBoundaryName": "Device Controller [CTRL]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker injects malformed or malicious input data that causes the process to behave incorrectly",
-            "causeDescription": "Insufficient input validation — the process accepts data without verifying its integrity",
+            "attackDescription": "Attacker disrupts communication; without a defined fail-safe state, outputs may drive actuators dangerously",
+            "causeDescription": "No deterministic fail-safe output state defined — actuator outputs are unpredictable under fault",
             "created": "2026-10-02T11:19:01.385Z",
             "dataFlow": null,
             "displayId": "P1-T-1",
@@ -1100,6 +809,9 @@
             },
             "proposedMitigations": [
               {
+                "id": "M-T-FSAFE-001"
+              },
+              {
                 "id": "M-T-001"
               },
               {
@@ -1110,6 +822,9 @@
               }
             ],
             "proposedVerifications": [
+              {
+                "id": "V-T-FSAFE-001"
+              },
               {
                 "id": "V-T-001"
               },
@@ -1124,7 +839,7 @@
             "strideCategory": "T",
             "templateId": "T-001",
             "threatActor": "external",
-            "threatDescription": "Process input tampering — attacker modifies input data to alter process behavior",
+            "threatDescription": "Undefined fail-safe output state — process outputs reach arbitrary values on communication loss",
             "trustBoundaryDisplayId": "CTRL",
             "trustBoundaryId": "Y_GD3hm1UADHv5-dnTFx-2",
             "trustBoundaryName": "Device Controller [CTRL]",
@@ -1230,8 +945,8 @@
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker injects malformed or malicious input data that causes the process to behave incorrectly",
-            "causeDescription": "Insufficient input validation — the process accepts data without verifying its integrity",
+            "attackDescription": "Attacker disrupts communication; without a defined fail-safe state, outputs may drive actuators dangerously",
+            "causeDescription": "No deterministic fail-safe output state defined — actuator outputs are unpredictable under fault",
             "created": "2026-10-02T11:19:01.385Z",
             "dataFlow": null,
             "displayId": "P2-T-1",
@@ -1247,6 +962,9 @@
             },
             "proposedMitigations": [
               {
+                "id": "M-T-FSAFE-001"
+              },
+              {
                 "id": "M-T-001"
               },
               {
@@ -1257,6 +975,9 @@
               }
             ],
             "proposedVerifications": [
+              {
+                "id": "V-T-FSAFE-001"
+              },
               {
                 "id": "V-T-001"
               },
@@ -1271,7 +992,7 @@
             "strideCategory": "T",
             "templateId": "T-001",
             "threatActor": "external",
-            "threatDescription": "Process input tampering — attacker modifies input data to alter process behavior",
+            "threatDescription": "Undefined fail-safe output state — process outputs reach arbitrary values on communication loss",
             "trustBoundaryDisplayId": "CTRL",
             "trustBoundaryId": "Y_GD3hm1UADHv5-dnTFx-2",
             "trustBoundaryName": "Device Controller [CTRL]",
@@ -1307,6 +1028,9 @@
               },
               {
                 "id": "V-R-003"
+              },
+              {
+                "id": "V-R-002"
               }
             ],
             "relevance": "unrated",
@@ -1511,6 +1235,9 @@
               },
               {
                 "id": "V-T-001"
+              },
+              {
+                "id": "V-T-003"
               }
             ],
             "relevance": "unrated",
@@ -1557,6 +1284,9 @@
               },
               {
                 "id": "M-I-006"
+              },
+              {
+                "id": "M-I-004"
               }
             ],
             "proposedVerifications": [
@@ -1565,6 +1295,9 @@
               },
               {
                 "id": "V-I-001"
+              },
+              {
+                "id": "V-I-003"
               }
             ],
             "relevance": "unrated",
@@ -2122,8 +1855,8 @@
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker blocks or corrupts the data flow causing dependent components to lose communication",
-            "causeDescription": "No redundancy or timeout protection — disruption causes loss of communication",
+            "attackDescription": "Attacker cuts or disconnects the field cable, causing complete loss of the data flow",
+            "causeDescription": "Data flow uses a single field cable with no redundant path",
             "created": "2026-10-02T11:19:01.385Z",
             "dataFlow": null,
             "displayId": "DF1-D-1",
@@ -2142,6 +1875,12 @@
             },
             "proposedMitigations": [
               {
+                "id": "M-D-007"
+              },
+              {
+                "id": "M-D-008"
+              },
+              {
                 "id": "M-D-001"
               },
               {
@@ -2149,6 +1888,9 @@
               }
             ],
             "proposedVerifications": [
+              {
+                "id": "V-D-006"
+              },
               {
                 "id": "V-D-001"
               },
@@ -2158,12 +1900,18 @@
             ],
             "relevance": "unrated",
             "relevanceOverridden": false,
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:58:41.100Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:cianaaa",
             "strideCategory": "D",
-            "templateId": "D-003",
+            "templateId": "D-004",
             "threatActor": "external",
-            "threatDescription": "Data flow disruption — attacker blocks or delays the data flow",
+            "threatDescription": "Cable disconnection causing loss of availability — no redundant path for field cable",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
@@ -2451,8 +2199,8 @@
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker applies excessive electrical input or flooding signals to the interface causing it to fail",
-            "causeDescription": "Interface has no protection against electrical stress or signal flooding — it can be disabled by physical or signal attack",
+            "attackDescription": "Attacker plugs in a device that charges up and discharges high voltage onto the data and power lines (a “USB killer”) and permanently destroys the interface or the controller behind it",
+            "causeDescription": "The USB port has no protection against electrical overstress — no overvoltage, surge or isolation stage between connector and the main board",
             "created": "2026-10-02T11:19:01.386Z",
             "dataFlow": null,
             "displayId": "ENC-IF1-D-1",
@@ -2468,6 +2216,9 @@
             },
             "proposedMitigations": [
               {
+                "id": "M-IF-D-005"
+              },
+              {
                 "id": "M-IF-D-001"
               },
               {
@@ -2476,17 +2227,26 @@
             ],
             "proposedVerifications": [
               {
+                "id": "V-IF-D-002"
+              },
+              {
                 "id": "V-IF-D-001"
               }
             ],
             "relevance": "unrated",
             "relevanceOverridden": false,
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:58:41.101Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "D",
-            "templateId": "D-006",
+            "templateId": "D-010",
             "threatActor": "external",
-            "threatDescription": "Interface denial of service — attacker renders the interface unavailable",
+            "threatDescription": "Electrical damage through the USB port — a malicious device destroys the board behind the port",
             "trustBoundaryDisplayId": "ENC",
             "trustBoundaryId": "Y_GD3hm1UADHv5-dnTFx-1",
             "trustBoundaryName": "Physical Device Enclosure [ENC]",
@@ -2541,6 +2301,240 @@
             "templateId": "E-004",
             "threatActor": "external",
             "threatDescription": "Interface privilege escalation — attacker uses the interface to gain elevated access or inject unauthorized firmware",
+            "trustBoundaryDisplayId": "ENC",
+            "trustBoundaryId": "Y_GD3hm1UADHv5-dnTFx-1",
+            "trustBoundaryName": "Physical Device Enclosure [ENC]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker opens the enclosure without triggering any alarm, gaining access to internal components",
+            "causeDescription": "No tamper detection mechanism — unauthorized opening is undetected",
+            "created": "2026-10-02T11:19:01.384Z",
+            "dataFlow": null,
+            "displayId": "ENC-T-1",
+            "id": "55351a7b-30fc-4e1c-9508-60a2777d36d4",
+            "isTextCustomized": false,
+            "lastModified": "2026-10-02T11:19:01.384Z",
+            "linkedAssetIds": [],
+            "linkedElement": {
+              "displayId": "ENC",
+              "elementId": "Y_GD3hm1UADHv5-dnTFx-1",
+              "elementName": "Physical Device Enclosure [ENC]",
+              "elementType": "PhysicalBoundary"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-T-001"
+              },
+              {
+                "id": "M-IF-T-001"
+              },
+              {
+                "id": "M-IF-T-003"
+              },
+              {
+                "id": "M-PB-T-001"
+              },
+              {
+                "id": "M-PB-T-006"
+              },
+              {
+                "id": "M-PB-T-002"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-T-001"
+              },
+              {
+                "id": "V-IF-T-001"
+              },
+              {
+                "id": "V-PB-T-001"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "review": {
+              "reasons": [
+                "boundary"
+              ],
+              "since": "2026-12-24T08:58:41.101Z"
+            },
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "T",
+            "templateId": "T-001",
+            "threatActor": "external",
+            "threatDescription": "Physical boundary tampering — unauthorized physical access to boundary interior",
+            "trustBoundaryDisplayId": "ENC",
+            "trustBoundaryId": "Y_GD3hm1UADHv5-dnTFx-1",
+            "trustBoundaryName": "Physical Device Enclosure [ENC]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker measures power consumption or EM emissions and extracts cryptographic keys",
+            "causeDescription": "Physical boundary provides no electromagnetic shielding — internal operations are observable",
+            "created": "2026-10-02T11:19:01.384Z",
+            "dataFlow": null,
+            "displayId": "ENC-I-1",
+            "id": "6ad4d18c-7eb3-4fac-bc9f-c2c22c74d5f9",
+            "isTextCustomized": false,
+            "lastModified": "2026-10-02T11:19:01.384Z",
+            "linkedAssetIds": [],
+            "linkedElement": {
+              "displayId": "ENC",
+              "elementId": "Y_GD3hm1UADHv5-dnTFx-1",
+              "elementName": "Physical Device Enclosure [ENC]",
+              "elementType": "PhysicalBoundary"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-I-001"
+              },
+              {
+                "id": "M-IF-I-001"
+              },
+              {
+                "id": "M-CB-I-001"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-I-001"
+              },
+              {
+                "id": "V-IF-I-001"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "review": {
+              "reasons": [
+                "boundary"
+              ],
+              "since": "2026-12-24T08:58:41.101Z"
+            },
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "I",
+            "templateId": "I-005",
+            "threatActor": "external",
+            "threatDescription": "Side-channel observation — sensitive data extracted via physical measurements",
+            "trustBoundaryDisplayId": "ENC",
+            "trustBoundaryId": "Y_GD3hm1UADHv5-dnTFx-1",
+            "trustBoundaryName": "Physical Device Enclosure [ENC]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker physically damages the device or cuts power, causing immediate loss of availability",
+            "causeDescription": "No physical protection or anchoring — device can be damaged, unplugged, or destroyed",
+            "created": "2026-10-02T11:19:01.384Z",
+            "dataFlow": null,
+            "displayId": "ENC-D-1",
+            "id": "e53b45dd-e94f-4852-b43b-814928aa6c5a",
+            "isTextCustomized": false,
+            "lastModified": "2026-10-02T11:19:01.384Z",
+            "linkedAssetIds": [],
+            "linkedElement": {
+              "displayId": "ENC",
+              "elementId": "Y_GD3hm1UADHv5-dnTFx-1",
+              "elementName": "Physical Device Enclosure [ENC]",
+              "elementType": "PhysicalBoundary"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-D-001"
+              },
+              {
+                "id": "M-D-002"
+              },
+              {
+                "id": "M-PB-D-001"
+              },
+              {
+                "id": "M-PB-T-006"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-D-001"
+              },
+              {
+                "id": "V-IF-T-001"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "review": {
+              "reasons": [
+                "boundary"
+              ],
+              "since": "2026-12-24T08:58:41.101Z"
+            },
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "D",
+            "templateId": "D-007",
+            "threatActor": "external",
+            "threatDescription": "Physical destruction or power disruption — device rendered unavailable by physical attack",
+            "trustBoundaryDisplayId": "ENC",
+            "trustBoundaryId": "Y_GD3hm1UADHv5-dnTFx-1",
+            "trustBoundaryName": "Physical Device Enclosure [ENC]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker opens the physical boundary and connects to internal debug interface, bypassing all software authentication",
+            "causeDescription": "Physical access to device interior grants debug/hardware access — logical security can be bypassed",
+            "created": "2026-10-02T11:19:01.384Z",
+            "dataFlow": null,
+            "displayId": "ENC-E-1",
+            "id": "d2e407f2-864d-4700-bc32-b05927738a1d",
+            "isTextCustomized": false,
+            "lastModified": "2026-10-02T11:19:01.384Z",
+            "linkedAssetIds": [],
+            "linkedElement": {
+              "displayId": "ENC",
+              "elementId": "Y_GD3hm1UADHv5-dnTFx-1",
+              "elementName": "Physical Device Enclosure [ENC]",
+              "elementType": "PhysicalBoundary"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-E-001"
+              },
+              {
+                "id": "M-CB-E-001"
+              },
+              {
+                "id": "M-PB-T-001"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-E-001"
+              },
+              {
+                "id": "V-CB-E-001"
+              },
+              {
+                "id": "V-PB-T-001"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "review": {
+              "reasons": [
+                "boundary"
+              ],
+              "since": "2026-12-24T08:58:41.101Z"
+            },
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "E",
+            "templateId": "E-010",
+            "threatActor": "external",
+            "threatDescription": "Physical privilege escalation — attacker gains elevated system access via physical boundary breach",
             "trustBoundaryDisplayId": "ENC",
             "trustBoundaryId": "Y_GD3hm1UADHv5-dnTFx-1",
             "trustBoundaryName": "Physical Device Enclosure [ENC]",
