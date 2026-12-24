@@ -419,7 +419,24 @@
     "lastModified": "2026-10-02T11:27:24.232Z"
   },
   "attackTrees": null,
-  "audit": null,
+  "audit": {
+    "config": {
+      "auth": {
+        "method": "ssh"
+      },
+      "customRoundNames": [],
+      "defaultBranch": "main",
+      "gpg": {
+        "enabled": false
+      },
+      "provider": "github",
+      "remoteUrl": "git@github.com:TARAflow/TARAflow_Examples.git",
+      "signing": {
+        "enabled": false,
+        "format": "ssh"
+      }
+    }
+  },
   "dfd": {
     "assets": [],
     "connections": [
@@ -816,7 +833,7 @@
     "created": "2026-10-02T06:14:02.241Z",
     "description": "Review cases: changed basis of a decision, missing rationale, unassessed asset.",
     "isHighImpact": false,
-    "lastModified": "2026-12-24T08:59:09.999Z",
+    "lastModified": "2026-12-24T08:59:20.249Z",
     "name": "TARAflow Example – Simple Controller – 03 Goals need review",
     "responsible": "JPM",
     "safetyRelevant": false,
