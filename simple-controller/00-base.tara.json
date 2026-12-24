@@ -351,7 +351,7 @@
     "created": "2026-10-02T06:14:02.241Z",
     "description": "Minimal reference model for the TARAflow examples: one operator, a controller with an update service, a configuration store, a service port and the device enclosure. Each example in this folder starts from this model and changes one aspect.",
     "isHighImpact": false,
-    "lastModified": "2026-10-02T06:23:16.177Z",
+    "lastModified": "2026-12-24T08:57:24.570Z",
     "name": "TARAflow Example – Simple Controller",
     "responsible": "JPM",
     "safetyRelevant": false,
@@ -373,7 +373,7 @@
   "integration": null,
   "methodSelected": false,
   "phaseStatus": {
-    "0": "not-started",
+    "0": "complete",
     "1": "in-progress",
     "2": "not-started",
     "3": "not-started",
@@ -385,7 +385,7 @@
     "9": "not-started"
   },
   "risks": null,
-  "schemaVersion": 14,
+  "schemaVersion": 15,
   "settings": {
     "autoSave": true,
     "autoSaveInterval": 2,
