@@ -730,7 +730,7 @@
     "created": "2026-10-02T06:14:02.241Z",
     "description": "Analyst decisions on DA-001: I adjusted, AuthZ added, C excluded — each with a rationale.",
     "isHighImpact": false,
-    "lastModified": "2026-10-02T06:23:16.177Z",
+    "lastModified": "2026-12-24T08:58:05.874Z",
     "name": "TARAflow Example – Simple Controller – 02 Goals decided",
     "responsible": "JPM",
     "safetyRelevant": false,
@@ -752,7 +752,7 @@
   "integration": null,
   "methodSelected": false,
   "phaseStatus": {
-    "0": "not-started",
+    "0": "complete",
     "1": "in-progress",
     "2": "not-started",
     "3": "not-started",
@@ -764,7 +764,7 @@
     "9": "not-started"
   },
   "risks": null,
-  "schemaVersion": 14,
+  "schemaVersion": 15,
   "settings": {
     "autoSave": true,
     "autoSaveInterval": 2,
