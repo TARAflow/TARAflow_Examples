@@ -39,6 +39,7 @@
         "numericId": 1,
         "overallImpact": 4,
         "physicalImpact": "fatal",
+        "physicalImpactRationale": "Fatal: an unintended switch-off of the headlamp during night driving can lead to a frontal collision with an unlit obstacle; the lamp request is the signal that switches it.",
         "physicalImpactSource": "manual",
         "properties": {
           "dataType": [
@@ -238,12 +239,14 @@
           {
             "formalDescription": "The configuration of the headlamp on/off function shall be protected against disclosure.",
             "level": "medium",
+            "rationale": "Medium: the function's configuration (switching thresholds, light-sensor calibration) helps an attacker to forge plausible lamp requests; disclosure alone causes no harm.",
             "source": "manual",
             "type": "C"
           },
           {
             "formalDescription": "The headlamp on/off function shall only act on authentic lamp requests.",
             "level": "medium",
+            "rationale": "Medium: the function must act only on authentic lamp requests; the safety effect of a forged request is rated on the lamp request itself (DA-001).",
             "source": "manual",
             "type": "I"
           },
@@ -251,6 +254,7 @@
             "consequence": "Headlamp function unavailable while parked — operational annoyance, no direct safety effect.",
             "formalDescription": "The headlamp on/off function shall remain available against flooding of the vehicle bus.",
             "level": "medium",
+            "rationale": "Medium: losing the function while parked is an operational annoyance without a direct safety effect (see consequence); loss while driving is covered by DA-001.",
             "source": "manual",
             "type": "A"
           },
@@ -4256,7 +4260,7 @@
           "securitySummary": "Central vehicle gateway with firewall, developed as CAL4 per ISO/SAE 21434 Table H.1 assumption. Trust choke point between the connectivity domain (Navigation ECU, OBD-II) and the headlamp item on the internal bus.",
           "systemClass": "gateway",
           "tlsTermination": [
-            "mutual"
+            "none"
           ],
           "updateMechanism": "signed_ota"
         },
@@ -4758,7 +4762,7 @@
     "created": "2026-09-12T00:00:00.000Z",
     "description": "ISO/SAE 21434 TARA example — automotive headlamp system (based on the worked example in Annex H). Exercises the iso-21434 preset: SFOP damage-scenario impact, per-element STRIDE (per-interaction disabled), attack-tree attack-potential feasibility, and R = I x L.",
     "isHighImpact": true,
-    "lastModified": "2026-12-24T07:49:11.518Z",
+    "lastModified": "2026-12-24T08:39:59.961Z",
     "name": "Headlamp System (ISO/SAE 21434)",
     "responsible": "TARAflow Example",
     "safetyRelevant": false,
@@ -9039,7 +9043,7 @@
       "showThreatActor": false,
       "zeroTrustMode": false
     },
-    "lastModified": "2026-12-24T07:49:11.088Z",
+    "lastModified": "2026-12-24T08:39:59.961Z",
     "perElementTables": [
       {
         "displayIdentifier": "[OE]",
@@ -9083,12 +9087,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "template"
-              ],
-              "since": "2026-12-24T07:49:11.082Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "S",
@@ -9764,12 +9762,6 @@
               }
             ],
             "relevance": "relevant",
-            "review": {
-              "reasons": [
-                "template"
-              ],
-              "since": "2026-12-24T07:49:11.084Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:cianaaa",
             "strideCategory": "T",
@@ -10045,12 +10037,6 @@
             ],
             "relevance": "relevant",
             "relevanceOverridden": false,
-            "review": {
-              "reasons": [
-                "template"
-              ],
-              "since": "2026-12-24T07:49:11.085Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:cianaaa",
             "strideCategory": "T",
@@ -10149,12 +10135,6 @@
             ],
             "relevance": "not_relevant",
             "relevanceOverridden": false,
-            "review": {
-              "reasons": [
-                "template"
-              ],
-              "since": "2026-10-25T10:34:12.867Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "T",
@@ -10290,12 +10270,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "template"
-              ],
-              "since": "2026-10-25T10:34:12.867Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "T",
@@ -10437,12 +10411,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "template"
-              ],
-              "since": "2026-10-25T10:34:12.867Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "T",
@@ -10593,12 +10561,6 @@
               }
             ],
             "relevance": "relevant",
-            "review": {
-              "reasons": [
-                "template"
-              ],
-              "since": "2026-10-25T10:34:12.867Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:cianaaa",
             "strideCategory": "T",
@@ -10658,12 +10620,6 @@
               }
             ],
             "relevance": "relevant",
-            "review": {
-              "reasons": [
-                "template"
-              ],
-              "since": "2026-12-24T07:49:11.087Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:cianaaa",
             "strideCategory": "D",
@@ -10720,12 +10676,6 @@
               }
             ],
             "relevance": "relevant",
-            "review": {
-              "reasons": [
-                "template"
-              ],
-              "since": "2026-10-25T10:34:12.867Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:cianaaa",
             "strideCategory": "T",
@@ -10785,12 +10735,6 @@
               }
             ],
             "relevance": "relevant",
-            "review": {
-              "reasons": [
-                "template"
-              ],
-              "since": "2026-12-24T07:49:11.087Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:cianaaa",
             "strideCategory": "D",
@@ -11455,12 +11399,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "template"
-              ],
-              "since": "2026-10-25T10:34:12.867Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "T",
@@ -11596,12 +11534,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "template"
-              ],
-              "since": "2026-10-25T10:34:12.867Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "T",
@@ -11737,12 +11669,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "template"
-              ],
-              "since": "2026-10-25T10:34:12.867Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "T",
@@ -12811,12 +12737,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "T",
@@ -12864,12 +12784,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "I",
@@ -12920,12 +12834,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "D",
@@ -12976,12 +12884,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "E",
@@ -13488,12 +13390,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "T",
@@ -13541,12 +13437,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "I",
@@ -13597,12 +13487,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "D",
@@ -13653,12 +13537,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "E",
@@ -13725,12 +13603,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "T",
@@ -13778,12 +13650,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "I",
@@ -13834,12 +13700,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "D",
@@ -13890,12 +13750,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "E",
@@ -13962,12 +13816,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "T",
@@ -14015,12 +13863,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "I",
@@ -14071,12 +13913,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "D",
@@ -14127,12 +13963,6 @@
               }
             ],
             "relevance": "not_relevant",
-            "review": {
-              "reasons": [
-                "boundary"
-              ],
-              "since": "2026-10-25T10:34:12.868Z"
-            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "E",
