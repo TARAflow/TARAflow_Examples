@@ -145,7 +145,7 @@
         "physicalImpactSource": "hazard",
         "properties": {
           "description": "",
-          "exposure": "internal"
+          "notes": "Retired in 0.21: exposure = internal"
         },
         "securityGoals": [
           {
@@ -638,12 +638,6 @@
         "targetAssetId": "56fe0b45-9bfc-457b-8637-ce529dc92038"
       },
       {
-        "id": "219b16cd-c55d-4048-93b9-bb74468699be",
-        "relationType": "required_by",
-        "sourceAssetId": "fb4343f3-5605-499e-9af2-b7cd7c1cbddb",
-        "targetAssetId": "62558929-8ac8-42ad-942b-31266dd7ede8"
-      },
-      {
         "id": "3c1f7a52-0e6d-4b8a-9f21-7d4c2b6e8a11",
         "relationType": "implemented_by",
         "sourceAssetId": "62558929-8ac8-42ad-942b-31266dd7ede8",
@@ -656,16 +650,22 @@
         "targetAssetId": "6f0c2a7e-3d1b-4c55-9a8e-2b7d4e1f5a01"
       },
       {
+        "id": "6f4cad85-3b9a-4ebd-8c54-a07f5e9b1d44",
+        "relationType": "controlled_by",
+        "sourceAssetId": "6f0c2a7e-3d1b-4c55-9a8e-2b7d4e1f5a01",
+        "targetAssetId": "56fe0b45-9bfc-457b-8637-ce529dc92038"
+      },
+      {
         "id": "5e3b9c74-2a8f-4dac-9b43-9f6e4d8a0c33",
         "relationType": "configures",
         "sourceAssetId": "ac70a321-b04e-4df2-bc51-1fd5b5179857",
         "targetAssetId": "62558929-8ac8-42ad-942b-31266dd7ede8"
       },
       {
-        "id": "6f4cad85-3b9a-4ebd-8c54-a07f5e9b1d44",
-        "relationType": "controlled_by",
-        "sourceAssetId": "6f0c2a7e-3d1b-4c55-9a8e-2b7d4e1f5a01",
-        "targetAssetId": "56fe0b45-9bfc-457b-8637-ce529dc92038"
+        "id": "219b16cd-c55d-4048-93b9-bb74468699be",
+        "relationType": "required_by",
+        "sourceAssetId": "fb4343f3-5605-499e-9af2-b7cd7c1cbddb",
+        "targetAssetId": "62558929-8ac8-42ad-942b-31266dd7ede8"
       }
     ]
   },
@@ -2243,7 +2243,7 @@
     "created": "2026-05-22T11:53:20.822Z",
     "description": "Small machine controller with a safety function (E-Stop). The trust boundary MTB is the safety zone: the flows crossing it and the interfaces they pass are EN 50742 relevant and get exposure level, attacker capability and an SRSL next to likelihood × impact; the other risks are rated as usual. Standard method + EN 50742 Approach A. The E-Stop is modelled as a safety function (0.21): SF-01, it mitigates the hazard HZ-01 \"Crushing by the moving axis\" that endangers the operator, it is implemented by the system and by the E-stop button (a physical device) and configured by the config data — the reference for safety functions as barriers.",
     "isHighImpact": false,
-    "lastModified": "2026-11-25T19:02:05.353Z",
+    "lastModified": "2026-12-24T08:56:17.676Z",
     "name": "EN 50742 Approach A (safety zone)",
     "responsible": "JPM",
     "safetyRelevant": true,
@@ -2313,14 +2313,14 @@
           "weight": 1
         },
         {
-          "autoEnabled": false,
-          "enabled": false,
+          "autoEnabled": true,
+          "enabled": true,
           "factorId": "attacker_capability",
           "weight": 1
         },
         {
-          "autoEnabled": false,
-          "enabled": false,
+          "autoEnabled": true,
+          "enabled": true,
           "factorId": "exposure_level",
           "weight": 1
         },
@@ -2427,7 +2427,7 @@
         "MED+": 2
       },
       "customFactors": [],
-      "likelihoodMethod": "weighted-mean",
+      "likelihoodMethod": "en-50742-a",
       "method": "complex",
       "roundingMethod": "round",
       "scale": "4-level",
@@ -2435,14 +2435,17 @@
       "useAssetImpact": true,
       "windowOfOpportunity": "moderately_restricted"
     },
-    "lastModified": "2026-11-25T19:02:05.353Z",
+    "lastModified": "2026-12-24T08:56:14.708Z",
     "risks": [
       {
         "attackDescription": "Attacker injects requests pretending to be a legitimate caller",
-        "calculatedImpact": 2.2,
+        "calculatedApBand": null,
+        "calculatedApScore": null,
+        "calculatedImpact": 2.5,
         "calculatedLikelihood": 2,
         "calculatedRiskAfterMitigation": 2.2,
-        "calculatedRiskBeforeMitigation": 4.3,
+        "calculatedRiskBeforeMitigation": 5,
+        "calculatedSrsl": null,
         "causeDescription": "Insufficient process authentication — callers are not required to prove their identity",
         "created": "2026-07-23T11:59:28.531Z",
         "factorRatings": [
@@ -2469,6 +2472,16 @@
           {
             "factorId": "deployment_scope",
             "value": 2,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -2507,15 +2520,15 @@
             "weight": 1
           },
           {
-            "derivedValue": 2,
+            "derivedValue": 4,
             "factorId": "safety",
             "source": "derived",
-            "value": 2,
+            "value": 4,
             "weight": 1
           }
         ],
         "id": "R-7323dad1-8b91-45f9-9ab6-a459417d5be0",
-        "lastModified": "2026-11-25T19:02:04.274Z",
+        "lastModified": "2026-12-24T08:56:14.707Z",
         "linkedAssetIds": [
           "ac70a321-b04e-4df2-bc51-1fd5b5179857",
           "56fe0b45-9bfc-457b-8637-ce529dc92038"
@@ -2544,6 +2557,16 @@
           {
             "factorId": "deployment_scope",
             "value": 1,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -2639,10 +2662,13 @@
           "strideCategory": "T",
           "treeId": "at-1784816494974-wpzuxkujo"
         },
-        "calculatedImpact": 2.2,
+        "calculatedApBand": null,
+        "calculatedApScore": null,
+        "calculatedImpact": 2.7,
         "calculatedLikelihood": 2.2,
         "calculatedRiskAfterMitigation": 2.2,
-        "calculatedRiskBeforeMitigation": 4.7,
+        "calculatedRiskBeforeMitigation": 5.8,
+        "calculatedSrsl": null,
         "causeDescription": "No deterministic fail-safe output state defined — actuator outputs are unpredictable under fault",
         "created": "2026-07-23T11:59:28.531Z",
         "factorRatings": [
@@ -2672,6 +2698,16 @@
             "weight": 1
           },
           {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
+            "weight": 1
+          },
+          {
             "derivedValue": 2,
             "factorId": "financial_damage",
             "source": "derived",
@@ -2679,10 +2715,10 @@
             "weight": 1
           },
           {
-            "derivedValue": 1,
+            "derivedValue": 2,
             "factorId": "regulatory_compliance",
             "source": "derived",
-            "value": 1,
+            "value": 2,
             "weight": 1
           },
           {
@@ -2707,10 +2743,10 @@
             "weight": 1
           },
           {
-            "derivedValue": 2,
+            "derivedValue": 4,
             "factorId": "safety",
             "source": "derived",
-            "value": 2,
+            "value": 4,
             "weight": 1
           },
           {
@@ -2721,10 +2757,11 @@
           }
         ],
         "id": "R-fded5d2a-e9c9-47b5-914a-4da5fd4e41e0",
-        "lastModified": "2026-11-25T19:02:04.278Z",
+        "lastModified": "2026-12-24T08:56:14.708Z",
         "linkedAssetIds": [
           "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-          "56fe0b45-9bfc-457b-8637-ce529dc92038"
+          "56fe0b45-9bfc-457b-8637-ce529dc92038",
+          "62558929-8ac8-42ad-942b-31266dd7ede8"
         ],
         "mitigatedFactorRatings": [
           {
@@ -2750,6 +2787,16 @@
           {
             "factorId": "deployment_scope",
             "value": 1,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -2794,6 +2841,16 @@
             "id": "M-T-001",
             "isCustom": false,
             "text": "Implement integrity controls and checksums"
+          },
+          {
+            "id": "M-T-002",
+            "isCustom": false,
+            "text": "Use digital signatures for data integrity"
+          },
+          {
+            "id": "M-T-004",
+            "isCustom": false,
+            "text": "Implement input validation and data sanitization"
           }
         ],
         "proposedVerifications": [
@@ -2806,6 +2863,11 @@
             "id": "V-T-001",
             "isCustom": false,
             "text": "Integrity check validation testing"
+          },
+          {
+            "id": "V-T-004",
+            "isCustom": false,
+            "text": "Code review for buffer overflow vulnerabilities"
           }
         ],
         "riskAfterRationale": "",
@@ -2832,10 +2894,13 @@
       },
       {
         "attackDescription": "Process or its operator denies having executed a command that affected the system",
+        "calculatedApBand": null,
+        "calculatedApScore": null,
         "calculatedImpact": 2.2,
         "calculatedLikelihood": 2,
         "calculatedRiskAfterMitigation": 2.2,
         "calculatedRiskBeforeMitigation": 4.3,
+        "calculatedSrsl": null,
         "causeDescription": "Audit log is absent, incomplete, or not tamper-proof",
         "created": "2026-07-23T11:59:28.531Z",
         "factorRatings": [
@@ -2862,6 +2927,16 @@
           {
             "factorId": "deployment_scope",
             "value": 2,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -2908,10 +2983,11 @@
           }
         ],
         "id": "R-cea7007d-b4b9-4a34-b3cf-11b1729cb15f",
-        "lastModified": "2026-11-25T19:02:04.275Z",
+        "lastModified": "2026-12-24T08:56:14.707Z",
         "linkedAssetIds": [
           "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-          "56fe0b45-9bfc-457b-8637-ce529dc92038"
+          "56fe0b45-9bfc-457b-8637-ce529dc92038",
+          "62558929-8ac8-42ad-942b-31266dd7ede8"
         ],
         "mitigatedFactorRatings": [
           {
@@ -2937,6 +3013,16 @@
           {
             "factorId": "deployment_scope",
             "value": 1,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -2993,6 +3079,11 @@
             "id": "V-R-003",
             "isCustom": false,
             "text": "Timestamp accuracy and source verification"
+          },
+          {
+            "id": "V-R-002",
+            "isCustom": false,
+            "text": "Verify digital signature implementation"
           }
         ],
         "riskAfterRationale": "",
@@ -3019,12 +3110,15 @@
         "wontJustification": ""
       },
       {
-        "attackDescription": "Attacker observes process output and extracts sensitive configuration data, credentials, or business information",
-        "calculatedImpact": 2.2,
+        "attackDescription": "Attacker uses debug interface or firmware extraction to read memory and recover cryptographic keys",
+        "calculatedApBand": null,
+        "calculatedApScore": null,
+        "calculatedImpact": 2.3,
         "calculatedLikelihood": 2,
         "calculatedRiskAfterMitigation": 2.2,
-        "calculatedRiskBeforeMitigation": 4.3,
-        "causeDescription": "Process outputs or error messages contain sensitive information — no output filtering applied",
+        "calculatedRiskBeforeMitigation": 4.7,
+        "calculatedSrsl": null,
+        "causeDescription": "Authenticator storage is software-only — keys reside in flash or RAM without hardware protection",
         "created": "2026-07-23T11:59:28.531Z",
         "factorRatings": [
           {
@@ -3053,6 +3147,16 @@
             "weight": 1
           },
           {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
+            "weight": 1
+          },
+          {
             "derivedValue": 2,
             "factorId": "financial_damage",
             "source": "derived",
@@ -3060,17 +3164,17 @@
             "weight": 1
           },
           {
-            "derivedValue": 1,
+            "derivedValue": 2,
             "factorId": "regulatory_compliance",
             "source": "derived",
-            "value": 1,
+            "value": 2,
             "weight": 1
           },
           {
-            "derivedValue": 3,
+            "derivedValue": 2,
             "factorId": "operational",
             "source": "derived",
-            "value": 3,
+            "value": 2,
             "weight": 1
           },
           {
@@ -3081,25 +3185,26 @@
             "weight": 1
           },
           {
-            "derivedValue": 3,
+            "derivedValue": 2,
             "factorId": "affected_users",
             "source": "derived",
-            "value": 3,
+            "value": 2,
             "weight": 1
           },
           {
-            "derivedValue": 2,
+            "derivedValue": 4,
             "factorId": "safety",
             "source": "derived",
-            "value": 2,
+            "value": 4,
             "weight": 1
           }
         ],
         "id": "R-f46fe30c-2149-4eae-8e2d-ad6f25d4633b",
-        "lastModified": "2026-11-25T19:02:04.275Z",
+        "lastModified": "2026-12-24T08:56:14.708Z",
         "linkedAssetIds": [
           "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-          "56fe0b45-9bfc-457b-8637-ce529dc92038"
+          "56fe0b45-9bfc-457b-8637-ce529dc92038",
+          "62558929-8ac8-42ad-942b-31266dd7ede8"
         ],
         "mitigatedFactorRatings": [
           {
@@ -3125,6 +3230,16 @@
           {
             "factorId": "deployment_scope",
             "value": 1,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -3160,6 +3275,11 @@
         ],
         "moscowPriority": "should",
         "proposedMitigations": [
+          {
+            "id": "M-I-006",
+            "isCustom": false,
+            "text": "Store cryptographic keys and credentials in hardware-protected storage (TPM, Secure Element, HSM)"
+          },
           {
             "id": "M-I-002",
             "isCustom": false,
@@ -3198,7 +3318,7 @@
         "selectedVerifications": [],
         "sourceStrideMethod": "per-element",
         "strideCategory": "I",
-        "threatDescription": "Process data leakage — sensitive data processed by the process is exposed",
+        "threatDescription": "Cryptographic keys in software-only storage — extractable via memory dump or debug access",
         "threatDisplayId": "P1-I-1",
         "threatId": "f46fe30c-2149-4eae-8e2d-ad6f25d4633b",
         "threatRelevance": "relevant",
@@ -3208,10 +3328,13 @@
       },
       {
         "attackDescription": "Attacker sends high volume of requests consuming all available CPU, memory, or file handles",
-        "calculatedImpact": 2,
+        "calculatedApBand": null,
+        "calculatedApScore": null,
+        "calculatedImpact": 2.3,
         "calculatedLikelihood": 2,
         "calculatedRiskAfterMitigation": 2,
-        "calculatedRiskBeforeMitigation": 4,
+        "calculatedRiskBeforeMitigation": 4.7,
+        "calculatedSrsl": null,
         "causeDescription": "No resource limits or rate limiting — process allocates unbounded resources in response to requests",
         "created": "2026-07-23T11:59:28.532Z",
         "factorRatings": [
@@ -3241,41 +3364,64 @@
             "weight": 1
           },
           {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "derivedValue": 2,
             "factorId": "financial_damage",
-            "value": 0,
-            "weight": 1
-          },
-          {
-            "factorId": "regulatory_compliance",
-            "value": 0,
-            "weight": 1
-          },
-          {
-            "factorId": "operational",
+            "source": "derived",
             "value": 2,
             "weight": 1
           },
           {
+            "derivedValue": 2,
+            "factorId": "regulatory_compliance",
+            "source": "derived",
+            "value": 2,
+            "weight": 1
+          },
+          {
+            "derivedValue": 2,
+            "factorId": "operational",
+            "source": "derived",
+            "value": 2,
+            "weight": 1
+          },
+          {
+            "derivedValue": 2,
             "factorId": "recoverability",
-            "value": 0,
+            "source": "derived",
+            "value": 2,
             "weight": 1
           },
           {
+            "derivedValue": 2,
             "factorId": "affected_users",
-            "value": 0,
+            "source": "derived",
+            "value": 2,
             "weight": 1
           },
           {
+            "derivedValue": 4,
             "factorId": "safety",
-            "value": 0,
+            "source": "derived",
+            "value": 4,
             "weight": 1
           }
         ],
         "id": "R-7c60946a-04df-4996-9bf9-bcc833a0e7be",
-        "lastModified": "2026-11-25T19:02:04.276Z",
+        "lastModified": "2026-12-24T08:56:14.708Z",
         "linkedAssetIds": [
           "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-          "56fe0b45-9bfc-457b-8637-ce529dc92038"
+          "56fe0b45-9bfc-457b-8637-ce529dc92038",
+          "62558929-8ac8-42ad-942b-31266dd7ede8"
         ],
         "mitigatedFactorRatings": [
           {
@@ -3301,6 +3447,16 @@
           {
             "factorId": "deployment_scope",
             "value": 1,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -3427,6 +3583,16 @@
             "weight": 1
           },
           {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
+            "weight": 1
+          },
+          {
             "factorId": "financial_damage",
             "value": 0,
             "weight": 1
@@ -3458,7 +3624,7 @@
           }
         ],
         "id": "R-3e884df4-4b5d-4afe-953e-89f2630e5c65",
-        "lastModified": "2026-11-25T19:02:04.276Z",
+        "lastModified": "2026-12-24T08:56:08.216Z",
         "linkedAssetIds": [],
         "mitigatedFactorRatings": [
           {
@@ -3484,6 +3650,16 @@
           {
             "factorId": "deployment_scope",
             "value": 1,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -3566,12 +3742,15 @@
         "wontJustification": ""
       },
       {
-        "attackDescription": "Attacker intercepts and modifies values before they reach the destination",
+        "attackDescription": "Attacker splices in a tap device or signal injector and manipulates data in transit without triggering any alarm",
+        "calculatedApBand": null,
+        "calculatedApScore": null,
         "calculatedImpact": 2.2,
         "calculatedLikelihood": 3,
         "calculatedRiskAfterMitigation": 4.3,
         "calculatedRiskBeforeMitigation": 6.5,
-        "causeDescription": "Data flow is unprotected — no integrity check or encryption prevents modification",
+        "calculatedSrsl": null,
+        "causeDescription": "Data flow runs through a physically accessible cable without physical protection",
         "created": "2026-09-02T05:47:55.934Z",
         "factorRatings": [
           {
@@ -3597,6 +3776,18 @@
           {
             "factorId": "deployment_scope",
             "value": 3,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "derivedValue": 4,
+            "factorId": "exposure_level",
+            "source": "derived",
+            "value": 4,
             "weight": 1
           },
           {
@@ -3643,7 +3834,7 @@
           }
         ],
         "id": "R-97c656be-6bba-49c2-9768-b87d363aae1e",
-        "lastModified": "2026-11-25T19:02:04.276Z",
+        "lastModified": "2026-12-24T08:56:14.708Z",
         "linkedAssetIds": [
           "ac70a321-b04e-4df2-bc51-1fd5b5179857"
         ],
@@ -3671,6 +3862,16 @@
           {
             "factorId": "deployment_scope",
             "value": 2,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -3707,6 +3908,16 @@
         "moscowPriority": "should",
         "proposedMitigations": [
           {
+            "id": "M-T-008",
+            "isCustom": false,
+            "text": "Protect physical cable routing with cable duct, conduit, or armored cable to prevent tap and tampering"
+          },
+          {
+            "id": "M-T-009",
+            "isCustom": false,
+            "text": "Secure cable access points with tamper-evident seals or locked enclosures to prevent undetected splicing"
+          },
+          {
             "id": "M-T-001",
             "isCustom": false,
             "text": "Implement integrity controls and checksums"
@@ -3718,6 +3929,11 @@
           }
         ],
         "proposedVerifications": [
+          {
+            "id": "V-T-006",
+            "isCustom": false,
+            "text": "Inspect and document physical cable routing protection (duct, conduit, armoring) — photo evidence required"
+          },
           {
             "id": "V-T-001",
             "isCustom": false,
@@ -3740,7 +3956,7 @@
         "selectedVerifications": [],
         "sourceStrideMethod": "per-element",
         "strideCategory": "T",
-        "threatDescription": "Data flow tampering — attacker modifies data in transit between components",
+        "threatDescription": "Physical cable tampering — data flow manipulated via accessible cable or connector",
         "threatDisplayId": "DF3-T-1",
         "threatId": "97c656be-6bba-49c2-9768-b87d363aae1e",
         "threatRelevance": "relevant",
@@ -3750,10 +3966,13 @@
       },
       {
         "attackDescription": "Attacker passively monitors the data flow and captures sensitive data",
+        "calculatedApBand": null,
+        "calculatedApScore": null,
         "calculatedImpact": 2.2,
         "calculatedLikelihood": 3,
         "calculatedRiskAfterMitigation": 4.3,
         "calculatedRiskBeforeMitigation": 6.5,
+        "calculatedSrsl": null,
         "causeDescription": "Data flow is unencrypted — sensitive payload is transmitted in plaintext",
         "created": "2026-09-02T05:47:55.934Z",
         "factorRatings": [
@@ -3780,6 +3999,18 @@
           {
             "factorId": "deployment_scope",
             "value": 3,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "derivedValue": 4,
+            "factorId": "exposure_level",
+            "source": "derived",
+            "value": 4,
             "weight": 1
           },
           {
@@ -3826,7 +4057,7 @@
           }
         ],
         "id": "R-e6a55d89-9e0a-4cce-92f9-902e73a97be7",
-        "lastModified": "2026-11-25T19:02:04.276Z",
+        "lastModified": "2026-12-24T08:56:14.708Z",
         "linkedAssetIds": [
           "ac70a321-b04e-4df2-bc51-1fd5b5179857"
         ],
@@ -3854,6 +4085,16 @@
           {
             "factorId": "deployment_scope",
             "value": 2,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -3937,10 +4178,13 @@
       },
       {
         "attackDescription": "Attacker blocks or corrupts the data flow causing dependent components to lose communication",
+        "calculatedApBand": null,
+        "calculatedApScore": null,
         "calculatedImpact": 2.2,
         "calculatedLikelihood": 3,
         "calculatedRiskAfterMitigation": 6.5,
         "calculatedRiskBeforeMitigation": 6.5,
+        "calculatedSrsl": null,
         "causeDescription": "No redundancy or timeout protection — disruption causes loss of communication",
         "created": "2026-09-02T05:47:55.934Z",
         "factorRatings": [
@@ -3967,6 +4211,18 @@
           {
             "factorId": "deployment_scope",
             "value": 3,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "derivedValue": 4,
+            "factorId": "exposure_level",
+            "source": "derived",
+            "value": 4,
             "weight": 1
           },
           {
@@ -4013,7 +4269,7 @@
           }
         ],
         "id": "R-81df64f7-0638-40e6-b2a5-a926105118c3",
-        "lastModified": "2026-11-25T19:02:04.276Z",
+        "lastModified": "2026-12-24T08:56:14.708Z",
         "linkedAssetIds": [
           "ac70a321-b04e-4df2-bc51-1fd5b5179857"
         ],
@@ -4041,6 +4297,16 @@
           {
             "factorId": "deployment_scope",
             "value": 3,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -4122,12 +4388,12 @@
         "treatmentJustification": ""
       },
       {
-        "attackDescription": "Attacker intercepts and modifies values before they reach the destination",
+        "attackDescription": "Attacker attaches a hardware probe to the embedded bus and injects or modifies transmitted data",
         "calculatedImpact": 2,
         "calculatedLikelihood": 3,
         "calculatedRiskAfterMitigation": 4,
         "calculatedRiskBeforeMitigation": 6,
-        "causeDescription": "Data flow is unprotected — no integrity check or encryption prevents modification",
+        "causeDescription": "Embedded bus communication carries no integrity protection or authentication",
         "created": "2026-09-02T05:47:55.934Z",
         "factorRatings": [
           {
@@ -4153,6 +4419,16 @@
           {
             "factorId": "deployment_scope",
             "value": 3,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -4187,7 +4463,7 @@
           }
         ],
         "id": "R-e3296e2d-2806-4e3c-9581-81785b0e5e3c",
-        "lastModified": "2026-11-25T19:02:04.277Z",
+        "lastModified": "2026-12-24T08:56:08.216Z",
         "linkedAssetIds": [],
         "mitigatedFactorRatings": [
           {
@@ -4213,6 +4489,16 @@
           {
             "factorId": "deployment_scope",
             "value": 2,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -4257,6 +4543,11 @@
             "id": "M-T-002",
             "isCustom": false,
             "text": "Use digital signatures for data integrity"
+          },
+          {
+            "id": "M-T-008",
+            "isCustom": false,
+            "text": "Protect physical cable routing with cable duct, conduit, or armored cable to prevent tap and tampering"
           }
         ],
         "proposedVerifications": [
@@ -4286,7 +4577,7 @@
         "selectedVerifications": [],
         "sourceStrideMethod": "per-element",
         "strideCategory": "T",
-        "threatDescription": "Data flow tampering — attacker modifies data in transit between components",
+        "threatDescription": "Embedded bus data tampering — attacker modifies communication on internal bus",
         "threatDisplayId": "DF4-T-1",
         "threatId": "e3296e2d-2806-4e3c-9581-81785b0e5e3c",
         "threatRelevance": "relevant",
@@ -4329,6 +4620,16 @@
             "weight": 1
           },
           {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
+            "weight": 1
+          },
+          {
             "factorId": "financial_damage",
             "value": 0,
             "weight": 1
@@ -4360,7 +4661,7 @@
           }
         ],
         "id": "R-6cbf13bb-d9da-4d78-8856-08a0478adb7f",
-        "lastModified": "2026-11-25T19:02:04.277Z",
+        "lastModified": "2026-12-24T08:56:08.216Z",
         "linkedAssetIds": [],
         "mitigatedFactorRatings": [
           {
@@ -4386,6 +4687,16 @@
           {
             "factorId": "deployment_scope",
             "value": 2,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -4468,12 +4779,12 @@
         "wontJustification": ""
       },
       {
-        "attackDescription": "Attacker blocks or corrupts the data flow causing dependent components to lose communication",
+        "attackDescription": "Attacker cuts or disconnects the field cable, causing complete loss of the data flow",
         "calculatedImpact": 2,
         "calculatedLikelihood": 3,
         "calculatedRiskAfterMitigation": 4,
         "calculatedRiskBeforeMitigation": 6,
-        "causeDescription": "No redundancy or timeout protection — disruption causes loss of communication",
+        "causeDescription": "Data flow uses a single field cable with no redundant path",
         "created": "2026-09-02T05:47:55.934Z",
         "factorRatings": [
           {
@@ -4499,6 +4810,16 @@
           {
             "factorId": "deployment_scope",
             "value": 3,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -4533,7 +4854,7 @@
           }
         ],
         "id": "R-4a3e5cda-0e17-4e33-9b72-b17a58f65821",
-        "lastModified": "2026-11-25T19:02:04.277Z",
+        "lastModified": "2026-12-24T08:56:08.216Z",
         "linkedAssetIds": [],
         "mitigatedFactorRatings": [
           {
@@ -4559,6 +4880,16 @@
           {
             "factorId": "deployment_scope",
             "value": 2,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -4595,6 +4926,16 @@
         "moscowPriority": "should",
         "proposedMitigations": [
           {
+            "id": "M-D-007",
+            "isCustom": false,
+            "text": "Use secured connectors (M12 locking, screw terminals) and cable strain relief to prevent accidental or deliberate disconnection"
+          },
+          {
+            "id": "M-D-008",
+            "isCustom": false,
+            "text": "Implement redundant, independent communication path for safety-critical data flows (IEC 61508)"
+          },
+          {
             "id": "M-D-001",
             "isCustom": false,
             "text": "Implement rate limiting and throttling"
@@ -4606,6 +4947,11 @@
           }
         ],
         "proposedVerifications": [
+          {
+            "id": "V-D-006",
+            "isCustom": false,
+            "text": "Test physical cable disconnection resilience — verify system behavior on connector pull and restoration"
+          },
           {
             "id": "V-D-001",
             "isCustom": false,
@@ -4632,7 +4978,7 @@
         "selectedVerifications": [],
         "sourceStrideMethod": "per-element",
         "strideCategory": "D",
-        "threatDescription": "Data flow disruption — attacker blocks or delays the data flow",
+        "threatDescription": "Cable disconnection causing loss of availability — no redundant path for field cable",
         "threatDisplayId": "DF4-D-1",
         "threatId": "4a3e5cda-0e17-4e33-9b72-b17a58f65821",
         "threatRelevance": "relevant",
@@ -4654,10 +5000,13 @@
           "strideCategory": "T",
           "treeId": "at-1784807920186-rbg7dh3g2"
         },
+        "calculatedApBand": null,
+        "calculatedApScore": null,
         "calculatedImpact": 2.2,
         "calculatedLikelihood": 2,
         "calculatedRiskAfterMitigation": 2.2,
         "calculatedRiskBeforeMitigation": 4.3,
+        "calculatedSrsl": null,
         "causeDescription": "Attack path analysis (Config Data (I))",
         "created": "2026-07-23T15:06:48.858Z",
         "factorRatings": [
@@ -4684,6 +5033,16 @@
           {
             "factorId": "deployment_scope",
             "value": 2,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -4736,7 +5095,7 @@
           }
         ],
         "id": "R-AT-at-1784807920186-rbg7dh3g2-0f50241382b2-T",
-        "lastModified": "2026-11-25T19:02:04.279Z",
+        "lastModified": "2026-12-24T08:56:14.708Z",
         "linkedAssetIds": [
           "ac70a321-b04e-4df2-bc51-1fd5b5179857"
         ],
@@ -4764,6 +5123,16 @@
           {
             "factorId": "deployment_scope",
             "value": 1,
+            "weight": 1
+          },
+          {
+            "factorId": "attacker_capability",
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "factorId": "exposure_level",
+            "value": 0,
             "weight": 1
           },
           {
@@ -4853,16 +5222,16 @@
     "validation": {
       "errors": [],
       "isComplete": true,
-      "lastValidated": "2026-11-25T19:02:05.353Z",
+      "lastValidated": "2026-12-24T08:56:14.708Z",
       "warnings": []
     }
   },
-  "schemaVersion": 14,
+  "schemaVersion": 15,
   "settings": {
     "autoSave": true,
     "autoSaveInterval": 2,
     "dfdBadges": true,
-    "regulationPreset": "en-50742-b",
+    "regulationPreset": "en-50742-a",
     "strictMode": false
   },
   "sourceBindings": [
@@ -4877,8 +5246,12 @@
   "status": "draft",
   "strideMethod": null,
   "threats": {
+    "catalogStamp": {
+      "per-element": 2,
+      "per-interaction": 2
+    },
     "configuration": {
-      "activeMethod": "per-element",
+      "activeMethod": "per-interaction",
       "customElementTemplates": [],
       "customInteractionTemplates": [],
       "customMitigations": [],
@@ -4891,11 +5264,494 @@
       "showThreatActor": false,
       "zeroTrustMode": false
     },
-    "lastModified": "2026-11-25T18:14:01.197Z",
+    "lastModified": "2026-12-24T08:56:17.676Z",
     "perElementTables": [
       {
         "displayIdentifier": "[MTB]",
         "threats": [
+          {
+            "attackDescription": "Attacker disrupts communication; without a defined fail-safe state, outputs may drive actuators dangerously",
+            "causeDescription": "No deterministic fail-safe output state defined — actuator outputs are unpredictable under fault",
+            "created": "2026-07-02T12:06:34.981Z",
+            "dataFlow": null,
+            "displayId": "P1-T-1",
+            "id": "fded5d2a-e9c9-47b5-914a-4da5fd4e41e0",
+            "initialImpact": "high",
+            "isTextCustomized": false,
+            "lastModified": "2026-11-25T18:14:01.197Z",
+            "linkedAssetIds": [
+              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
+              "56fe0b45-9bfc-457b-8637-ce529dc92038",
+              "62558929-8ac8-42ad-942b-31266dd7ede8"
+            ],
+            "linkedElement": {
+              "displayId": "P-1",
+              "elementId": "3",
+              "elementName": "MyProcess",
+              "elementType": "Process"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-T-FSAFE-001"
+              },
+              {
+                "id": "M-T-001"
+              },
+              {
+                "id": "M-T-002"
+              },
+              {
+                "id": "M-T-004"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-T-FSAFE-001"
+              },
+              {
+                "id": "V-T-001"
+              },
+              {
+                "id": "V-T-004"
+              }
+            ],
+            "relevance": "relevant",
+            "relevanceOverridden": false,
+            "sequenceNumber": 1,
+            "source": "generated:cianaaa",
+            "strideCategory": "T",
+            "templateId": "T-001",
+            "threatActor": "external",
+            "threatDescription": "Undefined fail-safe output state — process outputs reach arbitrary values on communication loss",
+            "trustBoundaryDisplayId": "MTB",
+            "trustBoundaryId": "2",
+            "trustBoundaryName": "My Trust Boundary [MTB]",
+            "workflowStatus": "reviewed"
+          },
+          {
+            "attackDescription": "Process or its operator denies having executed a command that affected the system",
+            "causeDescription": "Audit log is absent, incomplete, or not tamper-proof",
+            "created": "2026-07-02T12:06:34.981Z",
+            "dataFlow": null,
+            "displayId": "P1-R-1",
+            "id": "cea7007d-b4b9-4a34-b3cf-11b1729cb15f",
+            "initialImpact": "low",
+            "isTextCustomized": false,
+            "lastModified": "2026-07-31T19:51:55.598Z",
+            "linkedAssetIds": [
+              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
+              "56fe0b45-9bfc-457b-8637-ce529dc92038",
+              "62558929-8ac8-42ad-942b-31266dd7ede8"
+            ],
+            "linkedElement": {
+              "displayId": "P-1",
+              "elementId": "3",
+              "elementName": "MyProcess",
+              "elementType": "Process"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-R-001"
+              },
+              {
+                "id": "M-R-002"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-R-001"
+              },
+              {
+                "id": "V-R-003"
+              },
+              {
+                "id": "V-R-002"
+              }
+            ],
+            "relevance": "relevant",
+            "sequenceNumber": 1,
+            "source": "generated:cianaaa",
+            "strideCategory": "R",
+            "templateId": "R-002",
+            "threatActor": "external",
+            "threatDescription": "Process action repudiation — process denies having performed an action",
+            "trustBoundaryDisplayId": "MTB",
+            "trustBoundaryId": "2",
+            "trustBoundaryName": "My Trust Boundary [MTB]",
+            "workflowStatus": "reviewed"
+          },
+          {
+            "attackDescription": "Attacker uses debug interface or firmware extraction to read memory and recover cryptographic keys",
+            "causeDescription": "Authenticator storage is software-only — keys reside in flash or RAM without hardware protection",
+            "created": "2026-07-02T12:06:34.981Z",
+            "dataFlow": null,
+            "displayId": "P1-I-1",
+            "id": "f46fe30c-2149-4eae-8e2d-ad6f25d4633b",
+            "initialImpact": "medium",
+            "isTextCustomized": false,
+            "lastModified": "2026-07-31T19:51:55.598Z",
+            "linkedAssetIds": [
+              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
+              "56fe0b45-9bfc-457b-8637-ce529dc92038",
+              "62558929-8ac8-42ad-942b-31266dd7ede8"
+            ],
+            "linkedElement": {
+              "displayId": "P-1",
+              "elementId": "3",
+              "elementName": "MyProcess",
+              "elementType": "Process"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-I-006"
+              },
+              {
+                "id": "M-I-002"
+              },
+              {
+                "id": "M-I-005"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-I-001"
+              },
+              {
+                "id": "V-I-004"
+              }
+            ],
+            "relevance": "relevant",
+            "sequenceNumber": 1,
+            "source": "generated:cianaaa",
+            "strideCategory": "I",
+            "templateId": "I-001",
+            "threatActor": "external",
+            "threatDescription": "Cryptographic keys in software-only storage — extractable via memory dump or debug access",
+            "trustBoundaryDisplayId": "MTB",
+            "trustBoundaryId": "2",
+            "trustBoundaryName": "My Trust Boundary [MTB]",
+            "workflowStatus": "reviewed"
+          },
+          {
+            "attackDescription": "Attacker sends high volume of requests consuming all available CPU, memory, or file handles",
+            "causeDescription": "No resource limits or rate limiting — process allocates unbounded resources in response to requests",
+            "created": "2026-07-02T12:06:34.981Z",
+            "dataFlow": null,
+            "displayId": "P1-D-1",
+            "id": "7c60946a-04df-4996-9bf9-bcc833a0e7be",
+            "initialImpact": "high",
+            "isTextCustomized": false,
+            "lastModified": "2026-07-31T19:51:55.598Z",
+            "linkedAssetIds": [
+              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
+              "56fe0b45-9bfc-457b-8637-ce529dc92038",
+              "62558929-8ac8-42ad-942b-31266dd7ede8"
+            ],
+            "linkedElement": {
+              "displayId": "P-1",
+              "elementId": "3",
+              "elementName": "MyProcess",
+              "elementType": "Process"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-D-001"
+              },
+              {
+                "id": "M-D-002"
+              },
+              {
+                "id": "M-D-005"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-D-001"
+              },
+              {
+                "id": "V-D-002"
+              },
+              {
+                "id": "V-D-003"
+              }
+            ],
+            "relevance": "relevant",
+            "sequenceNumber": 1,
+            "source": "generated:cianaaa",
+            "strideCategory": "D",
+            "templateId": "D-001",
+            "threatActor": "external",
+            "threatDescription": "Process resource exhaustion — attacker exhausts process resources causing denial of service",
+            "trustBoundaryDisplayId": "MTB",
+            "trustBoundaryId": "2",
+            "trustBoundaryName": "My Trust Boundary [MTB]",
+            "workflowStatus": "reviewed"
+          },
+          {
+            "attackDescription": "Attacker uses debug interface to modify firmware, configuration, or calibration data",
+            "causeDescription": "Flash/EEPROM/NVRAM storage lacks access control or integrity protection",
+            "created": "2026-07-02T12:06:34.981Z",
+            "dataFlow": null,
+            "displayId": "DS1-T-1",
+            "id": "4338698e-c65b-41f7-9890-0194f6b4a167",
+            "initialImpact": "high",
+            "isTextCustomized": false,
+            "lastModified": "2026-07-02T12:06:34.981Z",
+            "linkedAssetIds": [
+              "ac70a321-b04e-4df2-bc51-1fd5b5179857"
+            ],
+            "linkedElement": {
+              "displayId": "DS-1",
+              "elementId": "11",
+              "elementName": "Flash",
+              "elementType": "DataStore"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-CB-T-002"
+              },
+              {
+                "id": "M-T-001"
+              },
+              {
+                "id": "M-T-003"
+              },
+              {
+                "id": "M-I-008"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-CB-T-002"
+              },
+              {
+                "id": "V-T-001"
+              },
+              {
+                "id": "V-T-003"
+              }
+            ],
+            "relevance": "unrated",
+            "sequenceNumber": 1,
+            "source": "generated:cianaaa",
+            "strideCategory": "T",
+            "templateId": "T-005",
+            "threatActor": "external",
+            "threatDescription": "Embedded storage tampering — attacker modifies data in non-volatile memory",
+            "trustBoundaryDisplayId": "MTB",
+            "trustBoundaryId": "2",
+            "trustBoundaryName": "My Trust Boundary [MTB]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker accesses the data store and denies having done so because no log entry exists",
+            "causeDescription": "No access logging on the data store",
+            "created": "2026-07-02T12:06:34.981Z",
+            "dataFlow": null,
+            "displayId": "DS1-R-1",
+            "id": "eb618a97-a039-46ee-b834-a14f26b11991",
+            "initialImpact": "low",
+            "isTextCustomized": false,
+            "lastModified": "2026-07-02T12:06:34.981Z",
+            "linkedAssetIds": [
+              "ac70a321-b04e-4df2-bc51-1fd5b5179857"
+            ],
+            "linkedElement": {
+              "displayId": "DS-1",
+              "elementId": "11",
+              "elementName": "Flash",
+              "elementType": "DataStore"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-R-001"
+              },
+              {
+                "id": "M-R-002"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-R-001"
+              },
+              {
+                "id": "V-R-002"
+              }
+            ],
+            "relevance": "unrated",
+            "sequenceNumber": 1,
+            "source": "generated:cianaaa",
+            "strideCategory": "R",
+            "templateId": "R-004",
+            "threatActor": "external",
+            "threatDescription": "Data store access repudiation — access to the data store cannot be attributed",
+            "trustBoundaryDisplayId": "MTB",
+            "trustBoundaryId": "2",
+            "trustBoundaryName": "My Trust Boundary [MTB]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker modifies values on the safety data flow causing the safety function to operate on false data",
+            "causeDescription": "Safety-critical data flow carries no end-to-end integrity protection",
+            "created": "2026-07-02T12:06:34.982Z",
+            "dataFlow": null,
+            "displayId": "DF2-T-1",
+            "id": "0baf849f-abf1-4190-a07c-e0978dd283c0",
+            "isTextCustomized": false,
+            "lastModified": "2026-07-02T12:06:34.982Z",
+            "linkedAssetIds": [],
+            "linkedElement": {
+              "displayId": "DF-2",
+              "elementId": "13",
+              "elementName": "write config data",
+              "elementType": "DataFlow"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-T-011"
+              },
+              {
+                "id": "M-T-001"
+              },
+              {
+                "id": "M-T-002"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-T-007"
+              },
+              {
+                "id": "V-T-001"
+              },
+              {
+                "id": "V-T-002"
+              }
+            ],
+            "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:07.917Z"
+            },
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "T",
+            "templateId": "T-010",
+            "threatActor": "external",
+            "threatDescription": "Integrity attack on safety-relevant data flow — false values reach safety function",
+            "trustBoundaryDisplayId": "MTB",
+            "trustBoundaryId": "2",
+            "trustBoundaryName": "My Trust Boundary [MTB]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker passively monitors the data flow and captures sensitive data",
+            "causeDescription": "Data flow is unencrypted — sensitive payload is transmitted in plaintext",
+            "created": "2026-07-02T12:06:34.982Z",
+            "dataFlow": null,
+            "displayId": "DF2-I-1",
+            "id": "69d2ee08-da00-45e1-8774-0c960bec0e9c",
+            "isTextCustomized": false,
+            "lastModified": "2026-07-02T12:06:34.982Z",
+            "linkedAssetIds": [],
+            "linkedElement": {
+              "displayId": "DF-2",
+              "elementId": "13",
+              "elementName": "write config data",
+              "elementType": "DataFlow"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-I-001"
+              },
+              {
+                "id": "M-I-002"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-I-001"
+              },
+              {
+                "id": "V-I-002"
+              }
+            ],
+            "relevance": "unrated",
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "I",
+            "templateId": "I-003",
+            "threatActor": "external",
+            "threatDescription": "Data flow eavesdropping — attacker intercepts sensitive data on the data flow",
+            "trustBoundaryDisplayId": "MTB",
+            "trustBoundaryId": "2",
+            "trustBoundaryName": "My Trust Boundary [MTB]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker floods or physically disrupts the safety-critical data flow, preventing safety commands or signals (an emergency stop, a fire alarm) from reaching their destination",
+            "causeDescription": "Safety-critical data flow has no redundant path — disruption directly prevents the safety function from operating",
+            "created": "2026-07-02T12:06:34.982Z",
+            "dataFlow": null,
+            "displayId": "DF2-D-1",
+            "id": "74b7c29e-c7d9-4e3b-a9d2-2a21849df475",
+            "isTextCustomized": false,
+            "lastModified": "2026-07-02T12:06:34.982Z",
+            "linkedAssetIds": [],
+            "linkedElement": {
+              "displayId": "DF-2",
+              "elementId": "13",
+              "elementName": "write config data",
+              "elementType": "DataFlow"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-D-008"
+              },
+              {
+                "id": "M-D-001"
+              },
+              {
+                "id": "M-D-007"
+              },
+              {
+                "id": "M-D-003"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-D-007"
+              },
+              {
+                "id": "V-D-006"
+              },
+              {
+                "id": "V-D-001"
+              },
+              {
+                "id": "V-D-003"
+              }
+            ],
+            "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:07.918Z"
+            },
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "D",
+            "templateId": "D-005",
+            "threatActor": "external",
+            "threatDescription": "Disruption of safety-critical data flow — safety function unavailable on demand",
+            "trustBoundaryDisplayId": "MTB",
+            "trustBoundaryId": "2",
+            "trustBoundaryName": "My Trust Boundary [MTB]",
+            "workflowStatus": "open"
+          },
           {
             "attackDescription": "Attacker injects requests pretending to be a legitimate caller",
             "causeDescription": "Insufficient process authentication — callers are not required to prove their identity",
@@ -4947,303 +5803,6 @@
             "trustBoundaryId": "2",
             "trustBoundaryName": "My Trust Boundary [MTB]",
             "workflowStatus": "reviewed"
-          },
-          {
-            "attackDescription": "Attacker disrupts communication; without a defined fail-safe state, outputs may drive actuators dangerously",
-            "causeDescription": "No deterministic fail-safe output state defined — actuator outputs are unpredictable under fault",
-            "created": "2026-07-02T12:06:34.981Z",
-            "dataFlow": null,
-            "displayId": "P1-T-1",
-            "id": "fded5d2a-e9c9-47b5-914a-4da5fd4e41e0",
-            "isTextCustomized": false,
-            "lastModified": "2026-11-25T18:14:01.197Z",
-            "linkedAssetIds": [
-              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
-            ],
-            "linkedElement": {
-              "displayId": "P-1",
-              "elementId": "3",
-              "elementName": "MyProcess",
-              "elementType": "Process"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-T-FSAFE-001"
-              },
-              {
-                "id": "M-T-001"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-T-FSAFE-001"
-              },
-              {
-                "id": "V-T-001"
-              }
-            ],
-            "relevance": "relevant",
-            "relevanceOverridden": false,
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "T",
-            "templateId": "T-001",
-            "threatActor": "external",
-            "threatDescription": "Undefined fail-safe output state — process outputs reach arbitrary values on communication loss",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "reviewed"
-          },
-          {
-            "attackDescription": "Process or its operator denies having executed a command that affected the system",
-            "causeDescription": "Audit log is absent, incomplete, or not tamper-proof",
-            "created": "2026-07-02T12:06:34.981Z",
-            "dataFlow": null,
-            "displayId": "P1-R-1",
-            "id": "cea7007d-b4b9-4a34-b3cf-11b1729cb15f",
-            "isTextCustomized": false,
-            "lastModified": "2026-07-31T19:51:55.598Z",
-            "linkedAssetIds": [
-              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
-            ],
-            "linkedElement": {
-              "displayId": "P-1",
-              "elementId": "3",
-              "elementName": "MyProcess",
-              "elementType": "Process"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-R-001"
-              },
-              {
-                "id": "M-R-002"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-R-001"
-              },
-              {
-                "id": "V-R-003"
-              }
-            ],
-            "relevance": "relevant",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "R",
-            "templateId": "R-002",
-            "threatActor": "external",
-            "threatDescription": "Process action repudiation — process denies having performed an action",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "reviewed"
-          },
-          {
-            "attackDescription": "Attacker observes process output and extracts sensitive configuration data, credentials, or business information",
-            "causeDescription": "Process outputs or error messages contain sensitive information — no output filtering applied",
-            "created": "2026-07-02T12:06:34.981Z",
-            "dataFlow": null,
-            "displayId": "P1-I-1",
-            "id": "f46fe30c-2149-4eae-8e2d-ad6f25d4633b",
-            "isTextCustomized": false,
-            "lastModified": "2026-07-31T19:51:55.598Z",
-            "linkedAssetIds": [
-              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
-            ],
-            "linkedElement": {
-              "displayId": "P-1",
-              "elementId": "3",
-              "elementName": "MyProcess",
-              "elementType": "Process"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-I-002"
-              },
-              {
-                "id": "M-I-005"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-I-001"
-              },
-              {
-                "id": "V-I-004"
-              }
-            ],
-            "relevance": "relevant",
-            "retainedAfterRuleChange": {
-              "at": "2026-10-13T09:51:07.961Z",
-              "previousSource": "generated:classic"
-            },
-            "sequenceNumber": 1,
-            "source": "manual",
-            "strideCategory": "I",
-            "templateId": "I-001",
-            "threatActor": "external",
-            "threatDescription": "Process data leakage — sensitive data processed by the process is exposed",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "reviewed"
-          },
-          {
-            "attackDescription": "Attacker sends high volume of requests consuming all available CPU, memory, or file handles",
-            "causeDescription": "No resource limits or rate limiting — process allocates unbounded resources in response to requests",
-            "created": "2026-07-02T12:06:34.981Z",
-            "dataFlow": null,
-            "displayId": "P1-D-1",
-            "id": "7c60946a-04df-4996-9bf9-bcc833a0e7be",
-            "isTextCustomized": false,
-            "lastModified": "2026-07-31T19:51:55.598Z",
-            "linkedAssetIds": [
-              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
-            ],
-            "linkedElement": {
-              "displayId": "P-1",
-              "elementId": "3",
-              "elementName": "MyProcess",
-              "elementType": "Process"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-D-001"
-              },
-              {
-                "id": "M-D-002"
-              },
-              {
-                "id": "M-D-005"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-D-001"
-              },
-              {
-                "id": "V-D-002"
-              },
-              {
-                "id": "V-D-003"
-              }
-            ],
-            "relevance": "relevant",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "D",
-            "templateId": "D-001",
-            "threatActor": "external",
-            "threatDescription": "Process resource exhaustion — attacker exhausts process resources causing denial of service",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "reviewed"
-          },
-          {
-            "attackDescription": "Attacker uses debug interface to modify firmware, configuration, or calibration data",
-            "causeDescription": "Flash/EEPROM/NVRAM storage lacks access control or integrity protection",
-            "created": "2026-07-02T12:06:34.981Z",
-            "dataFlow": null,
-            "displayId": "DS1-T-1",
-            "id": "4338698e-c65b-41f7-9890-0194f6b4a167",
-            "isTextCustomized": false,
-            "lastModified": "2026-07-02T12:06:34.981Z",
-            "linkedAssetIds": [
-              "ac70a321-b04e-4df2-bc51-1fd5b5179857"
-            ],
-            "linkedElement": {
-              "displayId": "DS-1",
-              "elementId": "11",
-              "elementName": "Flash",
-              "elementType": "DataStore"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-CB-T-002"
-              },
-              {
-                "id": "M-T-001"
-              },
-              {
-                "id": "M-T-003"
-              },
-              {
-                "id": "M-I-008"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-CB-T-002"
-              },
-              {
-                "id": "V-T-001"
-              }
-            ],
-            "relevance": "unrated",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "T",
-            "templateId": "T-005",
-            "threatActor": "external",
-            "threatDescription": "Embedded storage tampering — attacker modifies data in non-volatile memory",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker accesses the data store and denies having done so because no log entry exists",
-            "causeDescription": "No access logging on the data store",
-            "created": "2026-07-02T12:06:34.981Z",
-            "dataFlow": null,
-            "displayId": "DS1-R-1",
-            "id": "eb618a97-a039-46ee-b834-a14f26b11991",
-            "isTextCustomized": false,
-            "lastModified": "2026-07-02T12:06:34.981Z",
-            "linkedAssetIds": [
-              "ac70a321-b04e-4df2-bc51-1fd5b5179857"
-            ],
-            "linkedElement": {
-              "displayId": "DS-1",
-              "elementId": "11",
-              "elementName": "Flash",
-              "elementType": "DataStore"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-R-001"
-              },
-              {
-                "id": "M-R-002"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-R-001"
-              },
-              {
-                "id": "V-R-002"
-              }
-            ],
-            "relevance": "unrated",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "R",
-            "templateId": "R-004",
-            "threatActor": "external",
-            "threatDescription": "Data store access repudiation — access to the data store cannot be attributed",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
           },
           {
             "attackDescription": "Attacker reads non-volatile memory to extract firmware, cryptographic keys, or sensitive configuration",
@@ -5348,218 +5907,91 @@
             "trustBoundaryId": "2",
             "trustBoundaryName": "My Trust Boundary [MTB]",
             "workflowStatus": "reviewed"
-          },
+          }
+        ],
+        "trustBoundaryId": "2",
+        "trustBoundaryName": "My Trust Boundary [MTB]"
+      },
+      {
+        "displayIdentifier": "[DF]",
+        "threats": [
           {
-            "attackDescription": "Attacker opens the enclosure without triggering any alarm, gaining access to internal components",
-            "causeDescription": "No tamper detection mechanism — unauthorized opening is undetected",
+            "attackDescription": "Attacker splices in a tap device or signal injector and manipulates data in transit without triggering any alarm",
+            "causeDescription": "Data flow runs through a physically accessible cable without physical protection",
             "created": "2026-07-02T12:06:34.982Z",
             "dataFlow": null,
-            "displayId": "DB-T-1",
-            "id": "1c7b0a7b-7b5f-479f-9e98-ac1e7a8e647d",
+            "displayId": "DF3-T-1",
+            "id": "97c656be-6bba-49c2-9768-b87d363aae1e",
+            "initialImpact": "high",
             "isTextCustomized": false,
-            "lastModified": "2026-07-31T20:14:48.065Z",
-            "linkedAssetIds": [],
+            "lastModified": "2026-11-25T12:50:55.630Z",
+            "linkedAssetIds": [
+              "ac70a321-b04e-4df2-bc51-1fd5b5179857"
+            ],
             "linkedElement": {
-              "displayId": "DB",
-              "elementId": "15",
-              "elementName": "Device Boundary [DB]",
-              "elementType": "PhysicalBoundary"
+              "displayId": "DF-3",
+              "elementId": "7",
+              "elementName": "push control command [cmd]",
+              "elementType": "DataFlow"
             },
             "proposedMitigations": [
+              {
+                "id": "M-T-008"
+              },
+              {
+                "id": "M-T-009"
+              },
               {
                 "id": "M-T-001"
               },
               {
-                "id": "M-IF-T-001"
-              },
-              {
-                "id": "M-IF-T-003"
-              },
-              {
-                "id": "M-PB-T-001"
+                "id": "M-T-002"
               }
             ],
             "proposedVerifications": [
+              {
+                "id": "V-T-006"
+              },
               {
                 "id": "V-T-001"
               },
               {
-                "id": "V-IF-T-001"
-              },
-              {
-                "id": "V-PB-T-001"
+                "id": "V-T-002"
               }
             ],
-            "relevance": "unrated",
+            "relevance": "relevant",
+            "relevanceOverridden": false,
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:07.917Z"
+            },
             "sequenceNumber": 1,
-            "source": "generated:classic",
+            "source": "generated:cianaaa",
             "strideCategory": "T",
-            "templateId": "T-001",
+            "templateId": "T-009",
             "threatActor": "external",
-            "threatDescription": "Physical boundary tampering — unauthorized physical access to boundary interior",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
+            "threatDescription": "Physical cable tampering — data flow manipulated via accessible cable or connector",
+            "trustBoundaryDisplayId": "",
+            "trustBoundaryId": null,
+            "trustBoundaryName": "Data Flows",
+            "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker measures power consumption or EM emissions and extracts cryptographic keys",
-            "causeDescription": "Physical boundary provides no electromagnetic shielding — internal operations are observable",
+            "attackDescription": "Attacker attaches a hardware probe to the embedded bus and injects or modifies transmitted data",
+            "causeDescription": "Embedded bus communication carries no integrity protection or authentication",
             "created": "2026-07-02T12:06:34.982Z",
             "dataFlow": null,
-            "displayId": "DB-I-1",
-            "id": "2391708c-593a-4368-aa50-8062a873e87a",
+            "displayId": "DF4-T-1",
+            "id": "e3296e2d-2806-4e3c-9581-81785b0e5e3c",
             "isTextCustomized": false,
-            "lastModified": "2026-07-31T20:14:48.065Z",
+            "lastModified": "2026-09-02T05:47:42.413Z",
             "linkedAssetIds": [],
             "linkedElement": {
-              "displayId": "DB",
-              "elementId": "15",
-              "elementName": "Device Boundary [DB]",
-              "elementType": "PhysicalBoundary"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-I-001"
-              },
-              {
-                "id": "M-IF-I-001"
-              },
-              {
-                "id": "M-CB-I-001"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-I-001"
-              },
-              {
-                "id": "V-IF-I-001"
-              }
-            ],
-            "relevance": "unrated",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "I",
-            "templateId": "I-005",
-            "threatActor": "external",
-            "threatDescription": "Side-channel observation — sensitive data extracted via physical measurements",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker physically damages the device or cuts power, causing immediate loss of availability",
-            "causeDescription": "No physical protection or anchoring — device can be damaged, unplugged, or destroyed",
-            "created": "2026-07-02T12:06:34.982Z",
-            "dataFlow": null,
-            "displayId": "DB-D-1",
-            "id": "1919d477-67fe-437e-a0a2-04e9b7f4aa8d",
-            "isTextCustomized": false,
-            "lastModified": "2026-07-31T20:14:48.065Z",
-            "linkedAssetIds": [],
-            "linkedElement": {
-              "displayId": "DB",
-              "elementId": "15",
-              "elementName": "Device Boundary [DB]",
-              "elementType": "PhysicalBoundary"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-D-001"
-              },
-              {
-                "id": "M-D-002"
-              },
-              {
-                "id": "M-PB-D-001"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-D-001"
-              },
-              {
-                "id": "V-IF-T-001"
-              }
-            ],
-            "relevance": "unrated",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "D",
-            "templateId": "D-007",
-            "threatActor": "external",
-            "threatDescription": "Physical destruction or power disruption — device rendered unavailable by physical attack",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker opens the physical boundary and connects to internal debug interface, bypassing all software authentication",
-            "causeDescription": "Physical access to device interior grants debug/hardware access — logical security can be bypassed",
-            "created": "2026-07-02T12:06:34.982Z",
-            "dataFlow": null,
-            "displayId": "DB-E-1",
-            "id": "00c8f01d-065e-49d2-aaea-4481c291be7e",
-            "isTextCustomized": false,
-            "lastModified": "2026-07-31T20:14:48.065Z",
-            "linkedAssetIds": [],
-            "linkedElement": {
-              "displayId": "DB",
-              "elementId": "15",
-              "elementName": "Device Boundary [DB]",
-              "elementType": "PhysicalBoundary"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-E-001"
-              },
-              {
-                "id": "M-CB-E-001"
-              },
-              {
-                "id": "M-PB-T-001"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-E-001"
-              },
-              {
-                "id": "V-CB-E-001"
-              },
-              {
-                "id": "V-PB-T-001"
-              }
-            ],
-            "relevance": "unrated",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "E",
-            "templateId": "E-010",
-            "threatActor": "external",
-            "threatDescription": "Physical privilege escalation — attacker gains elevated system access via physical boundary breach",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker intercepts and modifies values before they reach the destination",
-            "causeDescription": "Data flow is unprotected — no integrity check or encryption prevents modification",
-            "created": "2026-07-02T12:06:34.982Z",
-            "dataFlow": null,
-            "displayId": "DF2-T-1",
-            "id": "0baf849f-abf1-4190-a07c-e0978dd283c0",
-            "isTextCustomized": false,
-            "lastModified": "2026-07-02T12:06:34.982Z",
-            "linkedAssetIds": [],
-            "linkedElement": {
-              "displayId": "DF-2",
-              "elementId": "13",
-              "elementName": "write config data",
+              "displayId": "DF-4",
+              "elementId": "21",
+              "elementName": "push register data [cmd]",
               "elementType": "DataFlow"
             },
             "proposedMitigations": [
@@ -5568,6 +6000,9 @@
               },
               {
                 "id": "M-T-002"
+              },
+              {
+                "id": "M-T-008"
               }
             ],
             "proposedVerifications": [
@@ -5578,32 +6013,38 @@
                 "id": "V-T-002"
               }
             ],
-            "relevance": "unrated",
+            "relevance": "relevant",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:07.918Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "T",
-            "templateId": "T-003",
+            "templateId": "T-014",
             "threatActor": "external",
-            "threatDescription": "Data flow tampering — attacker modifies data in transit between components",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
+            "threatDescription": "Embedded bus data tampering — attacker modifies communication on internal bus",
+            "trustBoundaryDisplayId": "",
+            "trustBoundaryId": null,
+            "trustBoundaryName": "Data Flows",
+            "workflowStatus": "reviewed"
           },
           {
             "attackDescription": "Attacker passively monitors the data flow and captures sensitive data",
             "causeDescription": "Data flow is unencrypted — sensitive payload is transmitted in plaintext",
             "created": "2026-07-02T12:06:34.982Z",
             "dataFlow": null,
-            "displayId": "DF2-I-1",
-            "id": "69d2ee08-da00-45e1-8774-0c960bec0e9c",
+            "displayId": "DF4-I-1",
+            "id": "6cbf13bb-d9da-4d78-8856-08a0478adb7f",
             "isTextCustomized": false,
-            "lastModified": "2026-07-02T12:06:34.982Z",
+            "lastModified": "2026-09-02T05:47:44.345Z",
             "linkedAssetIds": [],
             "linkedElement": {
-              "displayId": "DF-2",
-              "elementId": "13",
-              "elementName": "write config data",
+              "displayId": "DF-4",
+              "elementId": "21",
+              "elementName": "push register data [cmd]",
               "elementType": "DataFlow"
             },
             "proposedMitigations": [
@@ -5622,35 +6063,41 @@
                 "id": "V-I-002"
               }
             ],
-            "relevance": "unrated",
+            "relevance": "relevant",
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "I",
             "templateId": "I-003",
             "threatActor": "external",
             "threatDescription": "Data flow eavesdropping — attacker intercepts sensitive data on the data flow",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
+            "trustBoundaryDisplayId": "",
+            "trustBoundaryId": null,
+            "trustBoundaryName": "Data Flows",
+            "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker blocks or corrupts the data flow causing dependent components to lose communication",
-            "causeDescription": "No redundancy or timeout protection — disruption causes loss of communication",
+            "attackDescription": "Attacker cuts or disconnects the field cable, causing complete loss of the data flow",
+            "causeDescription": "Data flow uses a single field cable with no redundant path",
             "created": "2026-07-02T12:06:34.982Z",
             "dataFlow": null,
-            "displayId": "DF2-D-1",
-            "id": "74b7c29e-c7d9-4e3b-a9d2-2a21849df475",
+            "displayId": "DF4-D-1",
+            "id": "4a3e5cda-0e17-4e33-9b72-b17a58f65821",
             "isTextCustomized": false,
-            "lastModified": "2026-07-02T12:06:34.982Z",
+            "lastModified": "2026-09-02T05:47:46.348Z",
             "linkedAssetIds": [],
             "linkedElement": {
-              "displayId": "DF-2",
-              "elementId": "13",
-              "elementName": "write config data",
+              "displayId": "DF-4",
+              "elementId": "21",
+              "elementName": "push register data [cmd]",
               "elementType": "DataFlow"
             },
             "proposedMitigations": [
+              {
+                "id": "M-D-007"
+              },
+              {
+                "id": "M-D-008"
+              },
               {
                 "id": "M-D-001"
               },
@@ -5660,73 +6107,28 @@
             ],
             "proposedVerifications": [
               {
+                "id": "V-D-006"
+              },
+              {
                 "id": "V-D-001"
               },
               {
                 "id": "V-D-003"
               }
             ],
-            "relevance": "unrated",
+            "relevance": "relevant",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:07.918Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "D",
-            "templateId": "D-003",
+            "templateId": "D-004",
             "threatActor": "external",
-            "threatDescription": "Data flow disruption — attacker blocks or delays the data flow",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
-          }
-        ],
-        "trustBoundaryId": "2",
-        "trustBoundaryName": "My Trust Boundary [MTB]"
-      },
-      {
-        "displayIdentifier": "[DF]",
-        "threats": [
-          {
-            "attackDescription": "Attacker intercepts and modifies values before they reach the destination",
-            "causeDescription": "Data flow is unprotected — no integrity check or encryption prevents modification",
-            "created": "2026-07-02T12:06:34.982Z",
-            "dataFlow": null,
-            "displayId": "DF3-T-1",
-            "id": "97c656be-6bba-49c2-9768-b87d363aae1e",
-            "isTextCustomized": false,
-            "lastModified": "2026-11-25T12:50:55.630Z",
-            "linkedAssetIds": [
-              "ac70a321-b04e-4df2-bc51-1fd5b5179857"
-            ],
-            "linkedElement": {
-              "displayId": "DF-3",
-              "elementId": "7",
-              "elementName": "push control command [cmd]",
-              "elementType": "DataFlow"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-T-001"
-              },
-              {
-                "id": "M-T-002"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-T-001"
-              },
-              {
-                "id": "V-T-002"
-              }
-            ],
-            "relevance": "relevant",
-            "relevanceOverridden": false,
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "T",
-            "templateId": "T-003",
-            "threatActor": "external",
-            "threatDescription": "Data flow tampering — attacker modifies data in transit between components",
+            "threatDescription": "Cable disconnection causing loss of availability — no redundant path for field cable",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
@@ -5823,138 +6225,6 @@
             },
             "sequenceNumber": 1,
             "source": "manual",
-            "strideCategory": "D",
-            "templateId": "D-003",
-            "threatActor": "external",
-            "threatDescription": "Data flow disruption — attacker blocks or delays the data flow",
-            "trustBoundaryDisplayId": "",
-            "trustBoundaryId": null,
-            "trustBoundaryName": "Data Flows",
-            "workflowStatus": "reviewed"
-          },
-          {
-            "attackDescription": "Attacker intercepts and modifies values before they reach the destination",
-            "causeDescription": "Data flow is unprotected — no integrity check or encryption prevents modification",
-            "created": "2026-07-02T12:06:34.982Z",
-            "dataFlow": null,
-            "displayId": "DF4-T-1",
-            "id": "e3296e2d-2806-4e3c-9581-81785b0e5e3c",
-            "isTextCustomized": false,
-            "lastModified": "2026-09-02T05:47:42.413Z",
-            "linkedAssetIds": [],
-            "linkedElement": {
-              "displayId": "DF-4",
-              "elementId": "21",
-              "elementName": "push register data [cmd]",
-              "elementType": "DataFlow"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-T-001"
-              },
-              {
-                "id": "M-T-002"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-T-001"
-              },
-              {
-                "id": "V-T-002"
-              }
-            ],
-            "relevance": "relevant",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "T",
-            "templateId": "T-003",
-            "threatActor": "external",
-            "threatDescription": "Data flow tampering — attacker modifies data in transit between components",
-            "trustBoundaryDisplayId": "",
-            "trustBoundaryId": null,
-            "trustBoundaryName": "Data Flows",
-            "workflowStatus": "reviewed"
-          },
-          {
-            "attackDescription": "Attacker passively monitors the data flow and captures sensitive data",
-            "causeDescription": "Data flow is unencrypted — sensitive payload is transmitted in plaintext",
-            "created": "2026-07-02T12:06:34.982Z",
-            "dataFlow": null,
-            "displayId": "DF4-I-1",
-            "id": "6cbf13bb-d9da-4d78-8856-08a0478adb7f",
-            "isTextCustomized": false,
-            "lastModified": "2026-09-02T05:47:44.345Z",
-            "linkedAssetIds": [],
-            "linkedElement": {
-              "displayId": "DF-4",
-              "elementId": "21",
-              "elementName": "push register data [cmd]",
-              "elementType": "DataFlow"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-I-001"
-              },
-              {
-                "id": "M-I-002"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-I-001"
-              },
-              {
-                "id": "V-I-002"
-              }
-            ],
-            "relevance": "relevant",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "I",
-            "templateId": "I-003",
-            "threatActor": "external",
-            "threatDescription": "Data flow eavesdropping — attacker intercepts sensitive data on the data flow",
-            "trustBoundaryDisplayId": "",
-            "trustBoundaryId": null,
-            "trustBoundaryName": "Data Flows",
-            "workflowStatus": "reviewed"
-          },
-          {
-            "attackDescription": "Attacker blocks or corrupts the data flow causing dependent components to lose communication",
-            "causeDescription": "No redundancy or timeout protection — disruption causes loss of communication",
-            "created": "2026-07-02T12:06:34.982Z",
-            "dataFlow": null,
-            "displayId": "DF4-D-1",
-            "id": "4a3e5cda-0e17-4e33-9b72-b17a58f65821",
-            "isTextCustomized": false,
-            "lastModified": "2026-09-02T05:47:46.348Z",
-            "linkedAssetIds": [],
-            "linkedElement": {
-              "displayId": "DF-4",
-              "elementId": "21",
-              "elementName": "push register data [cmd]",
-              "elementType": "DataFlow"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-D-001"
-              },
-              {
-                "id": "M-D-003"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-D-001"
-              },
-              {
-                "id": "V-D-003"
-              }
-            ],
-            "relevance": "relevant",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
             "strideCategory": "D",
             "templateId": "D-003",
             "threatActor": "external",
@@ -6195,7 +6465,7 @@
             "relevance": "unrated",
             "relevanceOverridden": false,
             "sequenceNumber": 1,
-            "source": "generated:properties",
+            "source": "generated:classic",
             "strideCategory": "S",
             "templateId": "S-005",
             "threatActor": "external",
@@ -6242,7 +6512,7 @@
             ],
             "relevance": "unrated",
             "sequenceNumber": 1,
-            "source": "generated:properties",
+            "source": "generated:classic",
             "strideCategory": "T",
             "templateId": "T-007",
             "threatActor": "external",
@@ -6280,7 +6550,7 @@
             ],
             "relevance": "unrated",
             "sequenceNumber": 1,
-            "source": "generated:properties",
+            "source": "generated:classic",
             "strideCategory": "R",
             "templateId": "R-005",
             "threatActor": "external",
@@ -6321,7 +6591,7 @@
             ],
             "relevance": "unrated",
             "sequenceNumber": 1,
-            "source": "generated:properties",
+            "source": "generated:classic",
             "strideCategory": "I",
             "templateId": "I-007",
             "threatActor": "external",
@@ -6332,8 +6602,8 @@
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker applies excessive electrical input or flooding signals to the interface causing it to fail",
-            "causeDescription": "Interface has no protection against electrical stress or signal flooding — it can be disabled by physical or signal attack",
+            "attackDescription": "Attacker plugs in a device that charges up and discharges high voltage onto the data and power lines (a “USB killer”) and permanently destroys the interface or the controller behind it",
+            "causeDescription": "The USB port has no protection against electrical overstress — no overvoltage, surge or isolation stage between connector and the main board",
             "created": "2026-07-02T12:06:34.983Z",
             "dataFlow": null,
             "displayId": "DB-IF1-D-1",
@@ -6349,6 +6619,9 @@
             },
             "proposedMitigations": [
               {
+                "id": "M-IF-D-005"
+              },
+              {
                 "id": "M-IF-D-001"
               },
               {
@@ -6357,24 +6630,33 @@
             ],
             "proposedVerifications": [
               {
+                "id": "V-IF-D-002"
+              },
+              {
                 "id": "V-IF-D-001"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:07.919Z"
+            },
             "sequenceNumber": 1,
-            "source": "generated:properties",
+            "source": "generated:classic",
             "strideCategory": "D",
-            "templateId": "D-006",
+            "templateId": "D-010",
             "threatActor": "external",
-            "threatDescription": "Interface denial of service — attacker renders the interface unavailable",
+            "threatDescription": "Electrical damage through the USB port — a malicious device destroys the board behind the port",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": "15",
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker exploits the interface to access privileged commands or bypass software-level access controls",
-            "causeDescription": "Interface provides access to privileged functions without sufficient authentication or authorization",
+            "attackDescription": "Attacker exploits the interface to run privileged commands and bypass access controls, or uploads unsigned malicious firmware that disables security controls or installs a persistent backdoor",
+            "causeDescription": "Interface exposes privileged functions without sufficient authentication and accepts firmware updates without signature verification",
             "created": "2026-07-02T12:06:34.983Z",
             "dataFlow": null,
             "displayId": "DB-IF1-E-1",
@@ -6415,11 +6697,11 @@
             ],
             "relevance": "unrated",
             "sequenceNumber": 1,
-            "source": "generated:properties",
+            "source": "generated:classic",
             "strideCategory": "E",
             "templateId": "E-004",
             "threatActor": "external",
-            "threatDescription": "Interface privilege escalation — attacker uses interface to gain elevated system access",
+            "threatDescription": "Interface privilege escalation — attacker uses the interface to gain elevated access or inject unauthorized firmware",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": "15",
             "trustBoundaryName": "Device Boundary [DB]",
@@ -6637,8 +6919,8 @@
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker exploits the interface to access privileged commands or bypass software-level access controls",
-            "causeDescription": "Interface provides access to privileged functions without sufficient authentication or authorization",
+            "attackDescription": "Attacker exploits the interface to run privileged commands and bypass access controls, or uploads unsigned malicious firmware that disables security controls or installs a persistent backdoor",
+            "causeDescription": "Interface exposes privileged functions without sufficient authentication and accepts firmware updates without signature verification",
             "created": "2026-07-02T12:06:34.983Z",
             "dataFlow": null,
             "displayId": "DB-IF2-E-1",
@@ -6683,7 +6965,237 @@
             "strideCategory": "E",
             "templateId": "E-004",
             "threatActor": "external",
-            "threatDescription": "Interface privilege escalation — attacker uses interface to gain elevated system access",
+            "threatDescription": "Interface privilege escalation — attacker uses the interface to gain elevated access or inject unauthorized firmware",
+            "trustBoundaryDisplayId": "DB",
+            "trustBoundaryId": "15",
+            "trustBoundaryName": "Device Boundary [DB]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker opens the enclosure without triggering any alarm, gaining access to internal components",
+            "causeDescription": "No tamper detection mechanism — unauthorized opening is undetected",
+            "created": "2026-07-02T12:06:34.982Z",
+            "dataFlow": null,
+            "displayId": "DB-T-1",
+            "id": "1c7b0a7b-7b5f-479f-9e98-ac1e7a8e647d",
+            "isTextCustomized": false,
+            "lastModified": "2026-07-31T20:14:48.065Z",
+            "linkedAssetIds": [],
+            "linkedElement": {
+              "displayId": "DB",
+              "elementId": "15",
+              "elementName": "Device Boundary [DB]",
+              "elementType": "PhysicalBoundary"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-T-001"
+              },
+              {
+                "id": "M-IF-T-001"
+              },
+              {
+                "id": "M-IF-T-003"
+              },
+              {
+                "id": "M-PB-T-001"
+              },
+              {
+                "id": "M-PB-T-006"
+              },
+              {
+                "id": "M-PB-T-002"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-T-001"
+              },
+              {
+                "id": "V-IF-T-001"
+              },
+              {
+                "id": "V-PB-T-001"
+              }
+            ],
+            "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "boundary"
+              ],
+              "since": "2026-12-24T08:56:07.919Z"
+            },
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "T",
+            "templateId": "T-001",
+            "threatActor": "external",
+            "threatDescription": "Physical boundary tampering — unauthorized physical access to boundary interior",
+            "trustBoundaryDisplayId": "DB",
+            "trustBoundaryId": "15",
+            "trustBoundaryName": "Device Boundary [DB]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker measures power consumption or EM emissions and extracts cryptographic keys",
+            "causeDescription": "Physical boundary provides no electromagnetic shielding — internal operations are observable",
+            "created": "2026-07-02T12:06:34.982Z",
+            "dataFlow": null,
+            "displayId": "DB-I-1",
+            "id": "2391708c-593a-4368-aa50-8062a873e87a",
+            "isTextCustomized": false,
+            "lastModified": "2026-07-31T20:14:48.065Z",
+            "linkedAssetIds": [],
+            "linkedElement": {
+              "displayId": "DB",
+              "elementId": "15",
+              "elementName": "Device Boundary [DB]",
+              "elementType": "PhysicalBoundary"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-I-001"
+              },
+              {
+                "id": "M-IF-I-001"
+              },
+              {
+                "id": "M-CB-I-001"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-I-001"
+              },
+              {
+                "id": "V-IF-I-001"
+              }
+            ],
+            "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "boundary"
+              ],
+              "since": "2026-12-24T08:56:07.919Z"
+            },
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "I",
+            "templateId": "I-005",
+            "threatActor": "external",
+            "threatDescription": "Side-channel observation — sensitive data extracted via physical measurements",
+            "trustBoundaryDisplayId": "DB",
+            "trustBoundaryId": "15",
+            "trustBoundaryName": "Device Boundary [DB]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker physically damages the device or cuts power, causing immediate loss of availability",
+            "causeDescription": "No physical protection or anchoring — device can be damaged, unplugged, or destroyed",
+            "created": "2026-07-02T12:06:34.982Z",
+            "dataFlow": null,
+            "displayId": "DB-D-1",
+            "id": "1919d477-67fe-437e-a0a2-04e9b7f4aa8d",
+            "isTextCustomized": false,
+            "lastModified": "2026-07-31T20:14:48.065Z",
+            "linkedAssetIds": [],
+            "linkedElement": {
+              "displayId": "DB",
+              "elementId": "15",
+              "elementName": "Device Boundary [DB]",
+              "elementType": "PhysicalBoundary"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-D-001"
+              },
+              {
+                "id": "M-D-002"
+              },
+              {
+                "id": "M-PB-D-001"
+              },
+              {
+                "id": "M-PB-T-006"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-D-001"
+              },
+              {
+                "id": "V-IF-T-001"
+              }
+            ],
+            "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "boundary"
+              ],
+              "since": "2026-12-24T08:56:07.919Z"
+            },
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "D",
+            "templateId": "D-007",
+            "threatActor": "external",
+            "threatDescription": "Physical destruction or power disruption — device rendered unavailable by physical attack",
+            "trustBoundaryDisplayId": "DB",
+            "trustBoundaryId": "15",
+            "trustBoundaryName": "Device Boundary [DB]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker opens the physical boundary and connects to internal debug interface, bypassing all software authentication",
+            "causeDescription": "Physical access to device interior grants debug/hardware access — logical security can be bypassed",
+            "created": "2026-07-02T12:06:34.982Z",
+            "dataFlow": null,
+            "displayId": "DB-E-1",
+            "id": "00c8f01d-065e-49d2-aaea-4481c291be7e",
+            "isTextCustomized": false,
+            "lastModified": "2026-07-31T20:14:48.065Z",
+            "linkedAssetIds": [],
+            "linkedElement": {
+              "displayId": "DB",
+              "elementId": "15",
+              "elementName": "Device Boundary [DB]",
+              "elementType": "PhysicalBoundary"
+            },
+            "proposedMitigations": [
+              {
+                "id": "M-E-001"
+              },
+              {
+                "id": "M-CB-E-001"
+              },
+              {
+                "id": "M-PB-T-001"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-E-001"
+              },
+              {
+                "id": "V-CB-E-001"
+              },
+              {
+                "id": "V-PB-T-001"
+              }
+            ],
+            "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "boundary"
+              ],
+              "since": "2026-12-24T08:56:07.919Z"
+            },
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "E",
+            "templateId": "E-010",
+            "threatActor": "external",
+            "threatDescription": "Physical privilege escalation — attacker gains elevated system access via physical boundary breach",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": "15",
             "trustBoundaryName": "Device Boundary [DB]",
@@ -6697,8 +7209,8 @@
         "displayIdentifier": "[STM]",
         "threats": [
           {
-            "attackDescription": "Attacker loads malicious firmware that bypasses Secure Boot verification",
-            "causeDescription": "Secure Boot is not enforced — unsigned firmware can execute",
+            "attackDescription": "Attacker targets weak or deprecated cryptographic algorithms not identified during design",
+            "causeDescription": "Crypto standard compliance has not been assessed — algorithms in use may not meet current requirements",
             "created": "2026-07-02T12:06:34.983Z",
             "dataFlow": null,
             "displayId": "STM-T-1",
@@ -6714,35 +7226,62 @@
             },
             "proposedMitigations": [
               {
+                "id": "M-T-012"
+              },
+              {
                 "id": "M-CB-T-001"
               },
               {
                 "id": "M-CB-E-001"
+              },
+              {
+                "id": "M-CB-T-002"
+              },
+              {
+                "id": "M-CB-T-003"
+              },
+              {
+                "id": "M-CB-T-004"
               }
             ],
             "proposedVerifications": [
+              {
+                "id": "V-T-001"
+              },
               {
                 "id": "V-CB-T-001"
               },
               {
                 "id": "V-CB-E-001"
+              },
+              {
+                "id": "V-CB-T-002"
+              },
+              {
+                "id": "V-CB-T-003"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:07.919Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:properties",
             "strideCategory": "T",
-            "templateId": "T-001",
+            "templateId": "T-005",
             "threatActor": "external",
-            "threatDescription": "Secure Boot bypass — attacker bypasses cryptographic boot chain verification",
+            "threatDescription": "Cryptographic standard not assessed — non-compliant or weak algorithms may be in use",
             "trustBoundaryDisplayId": "STM",
             "trustBoundaryId": "16",
             "trustBoundaryName": "STM32F4 [STM]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker captures power traces during cryptographic operations and recovers the secret key via DPA",
-            "causeDescription": "No power analysis countermeasures on chip — key-correlated power signature is measurable",
+            "attackDescription": "Attacker captures power or EM traces, or measures the duration of cryptographic operations over many inputs, and recovers the key statistically; or opens the device and probes exposed bus traces between the microcontroller and memory or a secure element",
+            "causeDescription": "The microcontroller and its firmware lack side-channel countermeasures — power, near-field emission and execution time vary with key values, and security-critical bus traces are exposed",
             "created": "2026-07-02T12:06:34.983Z",
             "dataFlow": null,
             "displayId": "STM-I-1",
@@ -6762,6 +7301,24 @@
               },
               {
                 "id": "M-CB-SCA-001"
+              },
+              {
+                "id": "M-CB-SCA-002"
+              },
+              {
+                "id": "M-CB-SCA-003"
+              },
+              {
+                "id": "M-CB-SCA-004"
+              },
+              {
+                "id": "M-IF-I-002"
+              },
+              {
+                "id": "M-CB-E-001"
+              },
+              {
+                "id": "M-CB-T-002"
               }
             ],
             "proposedVerifications": [
@@ -6770,15 +7327,33 @@
               },
               {
                 "id": "V-CB-SCA-001"
+              },
+              {
+                "id": "V-CB-SCA-002"
+              },
+              {
+                "id": "V-CB-SCA-003"
+              },
+              {
+                "id": "V-CB-SCA-004"
+              },
+              {
+                "id": "V-CB-T-002"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:07.919Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:properties",
             "strideCategory": "I",
-            "templateId": "I-013",
+            "templateId": "I-015",
             "threatActor": "external",
-            "threatDescription": "Power side-channel attack — cryptographic key extracted via differential power analysis",
+            "threatDescription": "Side-channel attack on the microcontroller — key material extracted through power, electromagnetic or timing analysis, or data captured by probing the board bus",
             "trustBoundaryDisplayId": "STM",
             "trustBoundaryId": "16",
             "trustBoundaryName": "STM32F4 [STM]",
@@ -6806,6 +7381,9 @@
               },
               {
                 "id": "M-CB-E-002"
+              },
+              {
+                "id": "M-CB-T-001"
               }
             ],
             "proposedVerifications": [
@@ -6814,6 +7392,9 @@
               },
               {
                 "id": "V-CB-E-002"
+              },
+              {
+                "id": "V-CB-T-001"
               }
             ],
             "relevance": "unrated",
@@ -6837,67 +7418,6 @@
       {
         "displayIdentifier": "[MTB]",
         "threats": [
-          {
-            "attackDescription": "Attacker sets up a rogue endpoint pretending to be MyProcess, causing MyExternal to send sensitive data to the attacker",
-            "causeDescription": "Missing endpoint validation before data transmission — MyExternal cannot verify the true identity of the receiving endpoint",
-            "created": "2026-07-02T12:06:26.424Z",
-            "dataFlow": {
-              "connectionId": "7",
-              "dataFlowId": "DF-3",
-              "dataFlowName": "push control command [cmd]",
-              "sourceId": "5",
-              "sourceName": "MyExternal",
-              "sourceType": "ExternalEntity",
-              "targetId": "3",
-              "targetName": "MyProcess",
-              "targetType": "Process"
-            },
-            "displayId": "MTB-DF3-S-OUT-1",
-            "id": "bcdb797f-c0f3-4799-9929-a238bc13c905",
-            "interactionContext": {
-              "attackedRole": "target",
-              "crossesTrustBoundary": true,
-              "direction": "outgoing",
-              "victimRole": "source"
-            },
-            "isTextCustomized": false,
-            "lastModified": "2026-07-31T19:51:55.598Z",
-            "linkedAssetIds": [
-              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
-            ],
-            "linkedElement": null,
-            "proposedMitigations": [
-              {
-                "id": "M-S-001"
-              },
-              {
-                "id": "M-S-002"
-              },
-              {
-                "id": "M-S-005"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-S-001"
-              },
-              {
-                "id": "V-S-003"
-              }
-            ],
-            "relevance": "unrated",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "S",
-            "templateId": "S-002",
-            "threatActor": "external",
-            "threatDescription": "Receiver spoofing: Attacker impersonates MyProcess to intercept data from MyExternal",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
-          },
           {
             "attackDescription": "Attacker intercepts the response from MyProcess and modifies data, causing MyExternal to process falsified information",
             "causeDescription": "Missing integrity protection on the response flow from MyProcess — MyExternal cannot detect modified responses",
@@ -6925,7 +7445,8 @@
             "lastModified": "2026-07-31T19:51:55.598Z",
             "linkedAssetIds": [
               "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
+              "56fe0b45-9bfc-457b-8637-ce529dc92038",
+              "62558929-8ac8-42ad-942b-31266dd7ede8"
             ],
             "linkedElement": null,
             "proposedMitigations": [
@@ -6983,7 +7504,8 @@
             "lastModified": "2026-07-31T19:51:55.598Z",
             "linkedAssetIds": [
               "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
+              "56fe0b45-9bfc-457b-8637-ce529dc92038",
+              "62558929-8ac8-42ad-942b-31266dd7ede8"
             ],
             "linkedElement": null,
             "proposedMitigations": [
@@ -7015,249 +7537,8 @@
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker intercepts the response from MyProcess to MyExternal and reads sensitive information",
-            "causeDescription": "Unencrypted or weakly protected response channel — response data is readable in transit",
-            "created": "2026-07-02T12:06:26.426Z",
-            "dataFlow": {
-              "connectionId": "7",
-              "dataFlowId": "DF-3",
-              "dataFlowName": "push control command [cmd]",
-              "sourceId": "5",
-              "sourceName": "MyExternal",
-              "sourceType": "ExternalEntity",
-              "targetId": "3",
-              "targetName": "MyProcess",
-              "targetType": "Process"
-            },
-            "displayId": "MTB-DF3-I-OUT-1",
-            "id": "03310112-f8e5-4a6a-93c1-f72159cb3aec",
-            "interactionContext": {
-              "attackedRole": "target",
-              "crossesTrustBoundary": true,
-              "direction": "outgoing",
-              "victimRole": "source"
-            },
-            "isTextCustomized": false,
-            "lastModified": "2026-07-31T19:51:55.598Z",
-            "linkedAssetIds": [
-              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
-            ],
-            "linkedElement": null,
-            "proposedMitigations": [
-              {
-                "id": "M-I-001"
-              },
-              {
-                "id": "M-I-002"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-I-001"
-              },
-              {
-                "id": "V-I-002"
-              }
-            ],
-            "relevance": "unrated",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "I",
-            "templateId": "I-002",
-            "threatActor": "external",
-            "threatDescription": "Eavesdropping on response: Attacker intercepts sensitive response data from MyProcess",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker disrupts or delays the response channel from MyProcess, causing MyExternal to stall or fail",
-            "causeDescription": "No redundancy or timeout protection — MyExternal depends on responses from MyProcess to continue operation",
-            "created": "2026-07-02T12:06:26.426Z",
-            "dataFlow": {
-              "connectionId": "7",
-              "dataFlowId": "DF-3",
-              "dataFlowName": "push control command [cmd]",
-              "sourceId": "5",
-              "sourceName": "MyExternal",
-              "sourceType": "ExternalEntity",
-              "targetId": "3",
-              "targetName": "MyProcess",
-              "targetType": "Process"
-            },
-            "displayId": "MTB-DF3-D-OUT-1",
-            "id": "0dd492d6-5279-45da-81f9-28f46da9f14b",
-            "interactionContext": {
-              "attackedRole": "target",
-              "crossesTrustBoundary": true,
-              "direction": "outgoing",
-              "victimRole": "source"
-            },
-            "isTextCustomized": false,
-            "lastModified": "2026-07-31T19:51:55.598Z",
-            "linkedAssetIds": [
-              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
-            ],
-            "linkedElement": null,
-            "proposedMitigations": [
-              {
-                "id": "M-D-001"
-              },
-              {
-                "id": "M-D-003"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-D-001"
-              },
-              {
-                "id": "V-D-003"
-              }
-            ],
-            "relevance": "unrated",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "D",
-            "templateId": "D-002",
-            "threatActor": "external",
-            "threatDescription": "Response blocking: Attacker prevents MyExternal from receiving responses from MyProcess",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker modifies the response from MyProcess to include elevated roles or permissions, causing MyExternal to grant unauthorized access",
-            "causeDescription": "MyExternal trusts response data from MyProcess without integrity verification, enabling privilege decisions based on forged responses",
-            "created": "2026-07-02T12:06:26.427Z",
-            "dataFlow": {
-              "connectionId": "7",
-              "dataFlowId": "DF-3",
-              "dataFlowName": "push control command [cmd]",
-              "sourceId": "5",
-              "sourceName": "MyExternal",
-              "sourceType": "ExternalEntity",
-              "targetId": "3",
-              "targetName": "MyProcess",
-              "targetType": "Process"
-            },
-            "displayId": "MTB-DF3-E-OUT-1",
-            "id": "df718a47-2cca-44a5-b21f-10db391fbeb4",
-            "interactionContext": {
-              "attackedRole": "target",
-              "crossesTrustBoundary": true,
-              "direction": "outgoing",
-              "victimRole": "source"
-            },
-            "isTextCustomized": false,
-            "lastModified": "2026-07-31T19:51:55.598Z",
-            "linkedAssetIds": [
-              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
-            ],
-            "linkedElement": null,
-            "proposedMitigations": [
-              {
-                "id": "M-E-001"
-              },
-              {
-                "id": "M-E-002"
-              },
-              {
-                "id": "M-E-003"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-E-001"
-              },
-              {
-                "id": "V-E-002"
-              }
-            ],
-            "relevance": "unrated",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "E",
-            "templateId": "E-002",
-            "threatActor": "external",
-            "threatDescription": "Response manipulation for privilege escalation: Attacker manipulates response to gain elevated access in MyExternal",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker forges the identity of MyExternal and sends malicious data to MyProcess, which processes it as legitimate",
-            "causeDescription": "Missing sender authentication on incoming data flow — MyProcess cannot verify the true origin of received data",
-            "created": "2026-07-02T12:06:26.427Z",
-            "dataFlow": {
-              "connectionId": "7",
-              "dataFlowId": "DF-3",
-              "dataFlowName": "push control command [cmd]",
-              "sourceId": "5",
-              "sourceName": "MyExternal",
-              "sourceType": "ExternalEntity",
-              "targetId": "3",
-              "targetName": "MyProcess",
-              "targetType": "Process"
-            },
-            "displayId": "MTB-DF3-S-IN-1",
-            "id": "1ca9c118-1700-4062-b842-40ea1bb986b5",
-            "interactionContext": {
-              "attackedRole": "source",
-              "crossesTrustBoundary": true,
-              "direction": "incoming",
-              "victimRole": "target"
-            },
-            "isTextCustomized": false,
-            "lastModified": "2026-07-31T19:51:55.598Z",
-            "linkedAssetIds": [
-              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
-            ],
-            "linkedElement": null,
-            "proposedMitigations": [
-              {
-                "id": "M-S-001"
-              },
-              {
-                "id": "M-S-002"
-              },
-              {
-                "id": "M-S-004"
-              },
-              {
-                "id": "M-S-008"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-S-001"
-              },
-              {
-                "id": "V-S-003"
-              }
-            ],
-            "relevance": "unrated",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "S",
-            "templateId": "S-001",
-            "threatActor": "external",
-            "threatDescription": "Sender spoofing: Attacker impersonates MyExternal to deceive MyProcess",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker intercepts the data flow from MyExternal and modifies commands or payload before delivery to MyProcess",
-            "causeDescription": "Missing integrity protection on the data flow from MyExternal — data arrives without tamper evidence",
+            "attackDescription": "Attacker splices in a tap device or signal injector and manipulates data in transit without triggering any alarm",
+            "causeDescription": "Data flow runs through a physically accessible cable without physical protection",
             "created": "2026-07-02T12:06:26.427Z",
             "dataFlow": {
               "connectionId": "7",
@@ -7272,6 +7553,7 @@
             },
             "displayId": "MTB-DF3-T-IN-1",
             "id": "8307848b-c3d6-4a0a-a7a2-42655101b27a",
+            "initialImpact": "high",
             "interactionContext": {
               "attackedRole": "source",
               "crossesTrustBoundary": true,
@@ -7282,10 +7564,17 @@
             "lastModified": "2026-07-31T19:51:55.598Z",
             "linkedAssetIds": [
               "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
+              "56fe0b45-9bfc-457b-8637-ce529dc92038",
+              "62558929-8ac8-42ad-942b-31266dd7ede8"
             ],
             "linkedElement": null,
             "proposedMitigations": [
+              {
+                "id": "M-T-008"
+              },
+              {
+                "id": "M-T-009"
+              },
               {
                 "id": "M-T-001"
               },
@@ -7295,6 +7584,9 @@
             ],
             "proposedVerifications": [
               {
+                "id": "V-T-006"
+              },
+              {
                 "id": "V-T-001"
               },
               {
@@ -7302,12 +7594,18 @@
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.672Z"
+            },
             "sequenceNumber": 1,
-            "source": "generated:classic",
+            "source": "generated:cianaaa",
             "strideCategory": "T",
-            "templateId": "T-001",
+            "templateId": "T-006",
             "threatActor": "external",
-            "threatDescription": "Data tampering on incoming flow: Attacker modifies data before it reaches MyProcess",
+            "threatDescription": "Physical cable tampering — data flow manipulated via accessible cable or connector",
             "trustBoundaryDisplayId": "MTB",
             "trustBoundaryId": "2",
             "trustBoundaryName": "My Trust Boundary [MTB]",
@@ -7330,6 +7628,7 @@
             },
             "displayId": "MTB-DF3-R-IN-1",
             "id": "f80cfb41-1221-42d2-b7d1-97310c3730bc",
+            "initialImpact": "low",
             "interactionContext": {
               "attackedRole": "source",
               "crossesTrustBoundary": true,
@@ -7340,7 +7639,8 @@
             "lastModified": "2026-07-31T19:51:55.598Z",
             "linkedAssetIds": [
               "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
+              "56fe0b45-9bfc-457b-8637-ce529dc92038",
+              "62558929-8ac8-42ad-942b-31266dd7ede8"
             ],
             "linkedElement": null,
             "proposedMitigations": [
@@ -7361,188 +7661,11 @@
             ],
             "relevance": "unrated",
             "sequenceNumber": 1,
-            "source": "generated:classic",
+            "source": "generated:cianaaa",
             "strideCategory": "R",
             "templateId": "R-001",
             "threatActor": "external",
             "threatDescription": "Sender repudiation: MyExternal denies sending the request or data",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker passively monitors the data flow and reads sensitive payload transmitted from MyExternal to MyProcess",
-            "causeDescription": "Unencrypted or weakly protected communication channel between MyExternal and MyProcess",
-            "created": "2026-07-02T12:06:26.427Z",
-            "dataFlow": {
-              "connectionId": "7",
-              "dataFlowId": "DF-3",
-              "dataFlowName": "push control command [cmd]",
-              "sourceId": "5",
-              "sourceName": "MyExternal",
-              "sourceType": "ExternalEntity",
-              "targetId": "3",
-              "targetName": "MyProcess",
-              "targetType": "Process"
-            },
-            "displayId": "MTB-DF3-I-IN-1",
-            "id": "b54c09a4-e05a-4025-b179-1a80403e2fcc",
-            "interactionContext": {
-              "attackedRole": "source",
-              "crossesTrustBoundary": true,
-              "direction": "incoming",
-              "victimRole": "target"
-            },
-            "isTextCustomized": false,
-            "lastModified": "2026-07-31T19:51:55.598Z",
-            "linkedAssetIds": [
-              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
-            ],
-            "linkedElement": null,
-            "proposedMitigations": [
-              {
-                "id": "M-I-001"
-              },
-              {
-                "id": "M-I-002"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-I-001"
-              },
-              {
-                "id": "V-I-002"
-              }
-            ],
-            "relevance": "unrated",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "I",
-            "templateId": "I-001",
-            "threatActor": "external",
-            "threatDescription": "Eavesdropping on incoming data: Attacker intercepts sensitive data flowing to MyProcess",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker sends a high volume of requests via the data flow, exhausting the processing capacity of MyProcess",
-            "causeDescription": "No rate limiting or request throttling protecting MyProcess from high-volume input via MyExternal",
-            "created": "2026-07-02T12:06:26.427Z",
-            "dataFlow": {
-              "connectionId": "7",
-              "dataFlowId": "DF-3",
-              "dataFlowName": "push control command [cmd]",
-              "sourceId": "5",
-              "sourceName": "MyExternal",
-              "sourceType": "ExternalEntity",
-              "targetId": "3",
-              "targetName": "MyProcess",
-              "targetType": "Process"
-            },
-            "displayId": "MTB-DF3-D-IN-1",
-            "id": "8c523be1-a6dc-49fd-b3a3-8b8f92efde46",
-            "interactionContext": {
-              "attackedRole": "source",
-              "crossesTrustBoundary": true,
-              "direction": "incoming",
-              "victimRole": "target"
-            },
-            "isTextCustomized": false,
-            "lastModified": "2026-07-31T19:51:55.598Z",
-            "linkedAssetIds": [
-              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
-            ],
-            "linkedElement": null,
-            "proposedMitigations": [
-              {
-                "id": "M-D-001"
-              },
-              {
-                "id": "M-D-003"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-D-001"
-              },
-              {
-                "id": "V-D-003"
-              }
-            ],
-            "relevance": "unrated",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "D",
-            "templateId": "D-001",
-            "threatActor": "external",
-            "threatDescription": "Request flooding: Attacker overwhelms MyProcess with excessive incoming requests",
-            "trustBoundaryDisplayId": "MTB",
-            "trustBoundaryId": "2",
-            "trustBoundaryName": "My Trust Boundary [MTB]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker injects malicious commands or payloads into the data flow, which MyProcess executes with its own privilege level",
-            "causeDescription": "Insufficient input validation in MyProcess — incoming data from MyExternal is processed with elevated trust",
-            "created": "2026-07-02T12:06:26.427Z",
-            "dataFlow": {
-              "connectionId": "7",
-              "dataFlowId": "DF-3",
-              "dataFlowName": "push control command [cmd]",
-              "sourceId": "5",
-              "sourceName": "MyExternal",
-              "sourceType": "ExternalEntity",
-              "targetId": "3",
-              "targetName": "MyProcess",
-              "targetType": "Process"
-            },
-            "displayId": "MTB-DF3-E-IN-1",
-            "id": "ed06a7cf-4a89-44eb-9225-bca6784c2ffa",
-            "interactionContext": {
-              "attackedRole": "source",
-              "crossesTrustBoundary": true,
-              "direction": "incoming",
-              "victimRole": "target"
-            },
-            "isTextCustomized": false,
-            "lastModified": "2026-07-31T19:51:55.598Z",
-            "linkedAssetIds": [
-              "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
-            ],
-            "linkedElement": null,
-            "proposedMitigations": [
-              {
-                "id": "M-E-001"
-              },
-              {
-                "id": "M-E-002"
-              },
-              {
-                "id": "M-E-003"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-E-001"
-              },
-              {
-                "id": "V-E-002"
-              }
-            ],
-            "relevance": "unrated",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "E",
-            "templateId": "E-001",
-            "threatActor": "external",
-            "threatDescription": "Command injection: Attacker injects commands via data flow to escalate privileges in MyProcess",
             "trustBoundaryDisplayId": "MTB",
             "trustBoundaryId": "2",
             "trustBoundaryName": "My Trust Boundary [MTB]",
@@ -7575,7 +7698,8 @@
             "lastModified": "2026-07-31T19:51:55.598Z",
             "linkedAssetIds": [
               "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
+              "56fe0b45-9bfc-457b-8637-ce529dc92038",
+              "62558929-8ac8-42ad-942b-31266dd7ede8"
             ],
             "linkedElement": null,
             "proposedMitigations": [
@@ -7599,7 +7723,7 @@
             ],
             "relevance": "unrated",
             "sequenceNumber": 1,
-            "source": "generated:classic",
+            "source": "generated:cianaaa",
             "strideCategory": "S",
             "templateId": "S-002",
             "threatActor": "external",
@@ -7626,6 +7750,7 @@
             },
             "displayId": "MTB-DF2-T-OUT-1",
             "id": "5a8e044f-6957-4cc6-85d7-e46b0ded709a",
+            "initialImpact": "high",
             "interactionContext": {
               "attackedRole": "target",
               "crossesTrustBoundary": false,
@@ -7636,7 +7761,8 @@
             "lastModified": "2026-07-31T19:51:55.598Z",
             "linkedAssetIds": [
               "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
+              "56fe0b45-9bfc-457b-8637-ce529dc92038",
+              "62558929-8ac8-42ad-942b-31266dd7ede8"
             ],
             "linkedElement": null,
             "proposedMitigations": [
@@ -7657,7 +7783,7 @@
             ],
             "relevance": "unrated",
             "sequenceNumber": 1,
-            "source": "generated:classic",
+            "source": "generated:cianaaa",
             "strideCategory": "T",
             "templateId": "T-002",
             "threatActor": "external",
@@ -7684,6 +7810,7 @@
             },
             "displayId": "MTB-DF2-R-OUT-1",
             "id": "c505d1e9-cde8-476f-be70-765027e333c9",
+            "initialImpact": "low",
             "interactionContext": {
               "attackedRole": "target",
               "crossesTrustBoundary": false,
@@ -7694,7 +7821,8 @@
             "lastModified": "2026-07-31T19:51:55.598Z",
             "linkedAssetIds": [
               "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
+              "56fe0b45-9bfc-457b-8637-ce529dc92038",
+              "62558929-8ac8-42ad-942b-31266dd7ede8"
             ],
             "linkedElement": null,
             "proposedMitigations": [
@@ -7715,7 +7843,7 @@
             ],
             "relevance": "unrated",
             "sequenceNumber": 1,
-            "source": "generated:classic",
+            "source": "generated:cianaaa",
             "strideCategory": "R",
             "templateId": "R-002",
             "threatActor": "external",
@@ -7742,6 +7870,7 @@
             },
             "displayId": "MTB-DF2-I-OUT-1",
             "id": "9d8b6ef9-f858-4e9e-922b-6e79a9a38065",
+            "initialImpact": "medium",
             "interactionContext": {
               "attackedRole": "target",
               "crossesTrustBoundary": false,
@@ -7752,7 +7881,8 @@
             "lastModified": "2026-07-31T19:51:55.598Z",
             "linkedAssetIds": [
               "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
+              "56fe0b45-9bfc-457b-8637-ce529dc92038",
+              "62558929-8ac8-42ad-942b-31266dd7ede8"
             ],
             "linkedElement": null,
             "proposedMitigations": [
@@ -7773,7 +7903,7 @@
             ],
             "relevance": "unrated",
             "sequenceNumber": 1,
-            "source": "generated:classic",
+            "source": "generated:cianaaa",
             "strideCategory": "I",
             "templateId": "I-002",
             "threatActor": "external",
@@ -7800,6 +7930,7 @@
             },
             "displayId": "MTB-DF2-D-OUT-1",
             "id": "93b2a982-622e-4d63-9b35-627049b7c362",
+            "initialImpact": "high",
             "interactionContext": {
               "attackedRole": "target",
               "crossesTrustBoundary": false,
@@ -7810,7 +7941,8 @@
             "lastModified": "2026-07-31T19:51:55.598Z",
             "linkedAssetIds": [
               "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
+              "56fe0b45-9bfc-457b-8637-ce529dc92038",
+              "62558929-8ac8-42ad-942b-31266dd7ede8"
             ],
             "linkedElement": null,
             "proposedMitigations": [
@@ -7831,7 +7963,7 @@
             ],
             "relevance": "unrated",
             "sequenceNumber": 1,
-            "source": "generated:classic",
+            "source": "generated:cianaaa",
             "strideCategory": "D",
             "templateId": "D-002",
             "threatActor": "external",
@@ -7868,7 +8000,8 @@
             "lastModified": "2026-07-31T19:51:55.598Z",
             "linkedAssetIds": [
               "ac70a321-b04e-4df2-bc51-1fd5b5179857",
-              "56fe0b45-9bfc-457b-8637-ce529dc92038"
+              "56fe0b45-9bfc-457b-8637-ce529dc92038",
+              "62558929-8ac8-42ad-942b-31266dd7ede8"
             ],
             "linkedElement": null,
             "proposedMitigations": [
@@ -7892,7 +8025,7 @@
             ],
             "relevance": "unrated",
             "sequenceNumber": 1,
-            "source": "generated:classic",
+            "source": "generated:cianaaa",
             "strideCategory": "E",
             "templateId": "E-002",
             "threatActor": "external",
@@ -7971,8 +8104,8 @@
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker intercepts the data flow from Debugger and modifies commands or payload before delivery to STM32F4 [STM]",
-            "causeDescription": "Missing integrity protection on the data flow from Debugger — data arrives without tamper evidence",
+            "attackDescription": "Attacker splices in a tap device or signal injector and manipulates data in transit without triggering any alarm",
+            "causeDescription": "Data flow runs through a physically accessible cable without physical protection",
             "created": "2026-07-02T12:06:26.428Z",
             "dataFlow": {
               "connectionId": "21",
@@ -7999,6 +8132,12 @@
             "linkedElement": null,
             "proposedMitigations": [
               {
+                "id": "M-T-008"
+              },
+              {
+                "id": "M-T-009"
+              },
+              {
                 "id": "M-T-001"
               },
               {
@@ -8007,6 +8146,9 @@
             ],
             "proposedVerifications": [
               {
+                "id": "V-T-006"
+              },
+              {
                 "id": "V-T-001"
               },
               {
@@ -8014,12 +8156,18 @@
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.674Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:properties",
             "strideCategory": "T",
-            "templateId": "T-001",
+            "templateId": "T-006",
             "threatActor": "external",
-            "threatDescription": "Data tampering on incoming flow: Attacker modifies data before it reaches STM32F4 [STM]",
+            "threatDescription": "Physical cable tampering — data flow manipulated via accessible cable or connector",
             "trustBoundaryDisplayId": "STM",
             "trustBoundaryId": "16",
             "trustBoundaryName": "STM32F4 [STM]",
@@ -8136,8 +8284,8 @@
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker sends a high volume of requests via the data flow, exhausting the processing capacity of STM32F4 [STM]",
-            "causeDescription": "No rate limiting or request throttling protecting STM32F4 [STM] from high-volume input via Debugger",
+            "attackDescription": "Attacker cuts or disconnects the field cable, causing complete loss of the data flow",
+            "causeDescription": "Data flow uses a single field cable with no redundant path",
             "created": "2026-07-02T12:06:26.428Z",
             "dataFlow": {
               "connectionId": "21",
@@ -8164,6 +8312,12 @@
             "linkedElement": null,
             "proposedMitigations": [
               {
+                "id": "M-D-007"
+              },
+              {
+                "id": "M-D-008"
+              },
+              {
                 "id": "M-D-001"
               },
               {
@@ -8172,6 +8326,9 @@
             ],
             "proposedVerifications": [
               {
+                "id": "V-D-006"
+              },
+              {
                 "id": "V-D-001"
               },
               {
@@ -8179,12 +8336,18 @@
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.674Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:properties",
             "strideCategory": "D",
-            "templateId": "D-001",
+            "templateId": "D-003",
             "threatActor": "external",
-            "threatDescription": "Request flooding: Attacker overwhelms STM32F4 [STM] with excessive incoming requests",
+            "threatDescription": "Cable disconnection causing loss of availability — no redundant path for field cable",
             "trustBoundaryDisplayId": "STM",
             "trustBoundaryId": "16",
             "trustBoundaryName": "STM32F4 [STM]",
@@ -8256,11 +8419,11 @@
         "displayIdentifier": "[DB]",
         "threats": [
           {
-            "attackDescription": "Attacker forges the identity of USB and sends malicious data to USB, which processes it as legitimate",
-            "causeDescription": "Missing sender authentication on incoming data flow — USB cannot verify the true origin of received data",
+            "attackDescription": "Attacker connects a rogue device to the interface and impersonates a legitimate system, gaining unauthorized access",
+            "causeDescription": "No hardware authentication on the interface — any device connecting is trusted without verification",
             "created": "2026-07-02T12:06:26.429Z",
             "dataFlow": null,
-            "displayId": "DB-IF1-S-IN-1",
+            "displayId": "DB-IF1-S-1",
             "id": "6e2a36aa-1ee5-4ebe-ba19-97e5df078dbc",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.429Z",
@@ -8276,12 +8439,6 @@
                 "id": "M-S-001"
               },
               {
-                "id": "M-S-002"
-              },
-              {
-                "id": "M-S-004"
-              },
-              {
                 "id": "M-S-008"
               }
             ],
@@ -8290,27 +8447,33 @@
                 "id": "V-S-001"
               },
               {
-                "id": "V-S-003"
+                "id": "V-IF-S-001"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.675Z"
+            },
             "sequenceNumber": 1,
-            "source": "generated:properties",
+            "source": "generated:classic",
             "strideCategory": "S",
-            "templateId": "S-001",
+            "templateId": "S-005",
             "threatActor": "external",
-            "threatDescription": "Sender spoofing: Attacker impersonates USB to deceive USB",
+            "threatDescription": "Interface identity spoofing — attacker impersonates a legitimate device on the interface",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": null,
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker intercepts the data flow from USB and modifies commands or payload before delivery to USB",
-            "causeDescription": "Missing integrity protection on the data flow from USB — data arrives without tamper evidence",
+            "attackDescription": "Attacker modifies the interface hardware or firmware to intercept, inject, or block communications",
+            "causeDescription": "Interface lacks tamper detection and physical protection — unauthorized modification is possible without detection",
             "created": "2026-07-02T12:06:26.429Z",
             "dataFlow": null,
-            "displayId": "DB-IF1-T-IN-1",
+            "displayId": "DB-IF1-T-1",
             "id": "59d2da9b-e7fe-4a29-bb13-683d69b9d10c",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.429Z",
@@ -8323,38 +8486,47 @@
             },
             "proposedMitigations": [
               {
-                "id": "M-T-001"
+                "id": "M-IF-T-001"
               },
               {
-                "id": "M-T-002"
+                "id": "M-IF-T-002"
+              },
+              {
+                "id": "M-IF-T-003"
+              },
+              {
+                "id": "M-IF-T-004"
               }
             ],
             "proposedVerifications": [
               {
-                "id": "V-T-001"
-              },
-              {
-                "id": "V-T-002"
+                "id": "V-IF-T-001"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.675Z"
+            },
             "sequenceNumber": 1,
-            "source": "generated:properties",
+            "source": "generated:classic",
             "strideCategory": "T",
-            "templateId": "T-001",
+            "templateId": "T-007",
             "threatActor": "external",
-            "threatDescription": "Data tampering on incoming flow: Attacker modifies data before it reaches USB",
+            "threatDescription": "Interface tampering — attacker physically or logically tampers with the interface",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": null,
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "USB claims it never sent the command or data that USB received and acted upon",
-            "causeDescription": "No non-repudiation mechanism on the data flow — requests from USB are not signed or cryptographically bound to the sender",
+            "attackDescription": "Attacker connects to the physical interface and denies having accessed it because no log record exists",
+            "causeDescription": "No logging of physical interface connections — who connected and when is unknown",
             "created": "2026-07-02T12:06:26.429Z",
             "dataFlow": null,
-            "displayId": "DB-IF1-R-IN-1",
+            "displayId": "DB-IF1-R-1",
             "id": "0dae93c3-64f0-4f61-b954-e4bc08f1f666",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.429Z",
@@ -8367,38 +8539,38 @@
             },
             "proposedMitigations": [
               {
-                "id": "M-R-001"
-              },
-              {
-                "id": "M-R-002"
+                "id": "M-IF-R-001"
               }
             ],
             "proposedVerifications": [
               {
-                "id": "V-R-001"
-              },
-              {
-                "id": "V-R-002"
+                "id": "V-IF-R-001"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.675Z"
+            },
             "sequenceNumber": 1,
-            "source": "generated:properties",
+            "source": "generated:classic",
             "strideCategory": "R",
-            "templateId": "R-001",
+            "templateId": "R-005",
             "threatActor": "external",
-            "threatDescription": "Sender repudiation: USB denies sending the request or data",
+            "threatDescription": "Interface access repudiation — physical interface access cannot be attributed",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": null,
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker passively monitors the data flow and reads sensitive payload transmitted from USB to USB",
-            "causeDescription": "Unencrypted or weakly protected communication channel between USB and USB",
+            "attackDescription": "Attacker attaches monitoring equipment to the physical interface and captures transmitted data",
+            "causeDescription": "Physical interface transmits data without encryption — signals are readable with basic test equipment",
             "created": "2026-07-02T12:06:26.429Z",
             "dataFlow": null,
-            "displayId": "DB-IF1-I-IN-1",
+            "displayId": "DB-IF1-I-1",
             "id": "01629f60-0e1b-47ff-b041-a0fc09882fe4",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.429Z",
@@ -8411,38 +8583,41 @@
             },
             "proposedMitigations": [
               {
-                "id": "M-I-001"
+                "id": "M-IF-I-001"
               },
               {
-                "id": "M-I-002"
+                "id": "M-IF-I-002"
               }
             ],
             "proposedVerifications": [
               {
-                "id": "V-I-001"
-              },
-              {
-                "id": "V-I-002"
+                "id": "V-IF-I-001"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.675Z"
+            },
             "sequenceNumber": 1,
-            "source": "generated:properties",
+            "source": "generated:classic",
             "strideCategory": "I",
-            "templateId": "I-001",
+            "templateId": "I-007",
             "threatActor": "external",
-            "threatDescription": "Eavesdropping on incoming data: Attacker intercepts sensitive data flowing to USB",
+            "threatDescription": "Interface eavesdropping — attacker intercepts data on the physical interface",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": null,
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker sends a high volume of requests via the data flow, exhausting the processing capacity of USB",
-            "causeDescription": "No rate limiting or request throttling protecting USB from high-volume input via USB",
+            "attackDescription": "Attacker plugs in a device that charges up and discharges high voltage onto the data and power lines (a “USB killer”) and permanently destroys the interface or the controller behind it",
+            "causeDescription": "The USB port has no protection against electrical overstress — no overvoltage, surge or isolation stage between connector and the main board",
             "created": "2026-07-02T12:06:26.429Z",
             "dataFlow": null,
-            "displayId": "DB-IF1-D-IN-1",
+            "displayId": "DB-IF1-D-1",
             "id": "aa4756ba-283d-44fa-bccb-4f261d1790fc",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.429Z",
@@ -8455,38 +8630,47 @@
             },
             "proposedMitigations": [
               {
-                "id": "M-D-001"
+                "id": "M-IF-D-005"
               },
               {
-                "id": "M-D-003"
+                "id": "M-IF-D-001"
+              },
+              {
+                "id": "M-IF-D-002"
               }
             ],
             "proposedVerifications": [
               {
-                "id": "V-D-001"
+                "id": "V-IF-D-002"
               },
               {
-                "id": "V-D-003"
+                "id": "V-IF-D-001"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.675Z"
+            },
             "sequenceNumber": 1,
-            "source": "generated:properties",
+            "source": "generated:classic",
             "strideCategory": "D",
-            "templateId": "D-001",
+            "templateId": "D-010",
             "threatActor": "external",
-            "threatDescription": "Request flooding: Attacker overwhelms USB with excessive incoming requests",
+            "threatDescription": "Electrical damage through the USB port — a malicious device destroys the board behind the port",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": null,
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker injects malicious commands or payloads into the data flow, which USB executes with its own privilege level",
-            "causeDescription": "Insufficient input validation in USB — incoming data from USB is processed with elevated trust",
+            "attackDescription": "Attacker exploits the interface to run privileged commands and bypass access controls, or uploads unsigned malicious firmware that disables security controls or installs a persistent backdoor",
+            "causeDescription": "Interface exposes privileged functions without sufficient authentication and accepts firmware updates without signature verification",
             "created": "2026-07-02T12:06:26.429Z",
             "dataFlow": null,
-            "displayId": "DB-IF1-E-IN-1",
+            "displayId": "DB-IF1-E-1",
             "id": "8926524f-361b-41ae-a934-0e08282a84ae",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.429Z",
@@ -8499,41 +8683,53 @@
             },
             "proposedMitigations": [
               {
-                "id": "M-E-001"
+                "id": "M-E-006"
               },
               {
-                "id": "M-E-002"
+                "id": "M-IF-E-001"
               },
               {
-                "id": "M-E-003"
+                "id": "M-IF-E-002"
+              },
+              {
+                "id": "M-IF-E-003"
               }
             ],
             "proposedVerifications": [
               {
-                "id": "V-E-001"
+                "id": "V-E-004"
               },
               {
-                "id": "V-E-002"
+                "id": "V-IF-E-001"
+              },
+              {
+                "id": "V-IF-E-002"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.675Z"
+            },
             "sequenceNumber": 1,
-            "source": "generated:properties",
+            "source": "generated:classic",
             "strideCategory": "E",
-            "templateId": "E-001",
+            "templateId": "E-004",
             "threatActor": "external",
-            "threatDescription": "Command injection: Attacker injects commands via data flow to escalate privileges in USB",
+            "threatDescription": "Interface privilege escalation — attacker uses the interface to gain elevated access or inject unauthorized firmware",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": null,
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker forges the identity of JTAG and sends malicious data to JTAG, which processes it as legitimate",
-            "causeDescription": "Missing sender authentication on incoming data flow — JTAG cannot verify the true origin of received data",
+            "attackDescription": "Attacker connects a rogue device to the interface and impersonates a legitimate system, gaining unauthorized access",
+            "causeDescription": "No hardware authentication on the interface — any device connecting is trusted without verification",
             "created": "2026-07-02T12:06:26.429Z",
             "dataFlow": null,
-            "displayId": "DB-IF2-S-IN-1",
+            "displayId": "DB-IF2-S-1",
             "id": "98347c87-c9e5-49ed-bdfc-9e44498fd4c8",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.429Z",
@@ -8549,12 +8745,6 @@
                 "id": "M-S-001"
               },
               {
-                "id": "M-S-002"
-              },
-              {
-                "id": "M-S-004"
-              },
-              {
                 "id": "M-S-008"
               }
             ],
@@ -8563,27 +8753,33 @@
                 "id": "V-S-001"
               },
               {
-                "id": "V-S-003"
+                "id": "V-IF-S-001"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.675Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "S",
-            "templateId": "S-001",
+            "templateId": "S-005",
             "threatActor": "external",
-            "threatDescription": "Sender spoofing: Attacker impersonates JTAG to deceive JTAG",
+            "threatDescription": "Interface identity spoofing — attacker impersonates a legitimate device on the interface",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": null,
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker connects a debug probe to the IF-2 interface and overwrites firmware with a malicious image",
-            "causeDescription": "Debug or programming interface is accessible and not locked — attacker can overwrite flash memory directly",
+            "attackDescription": "Attacker modifies the interface hardware or firmware to intercept, inject, or block communications",
+            "causeDescription": "Interface lacks tamper detection and physical protection — unauthorized modification is possible without detection",
             "created": "2026-07-02T12:06:26.429Z",
             "dataFlow": null,
-            "displayId": "DB-IF2-T-IN-1",
+            "displayId": "DB-IF2-T-1",
             "id": "a6777480-4ec0-42ea-b266-86ae2a15f40c",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.429Z",
@@ -8596,44 +8792,47 @@
             },
             "proposedMitigations": [
               {
-                "id": "M-CB-T-001"
+                "id": "M-IF-T-001"
               },
               {
-                "id": "M-CB-T-002"
+                "id": "M-IF-T-002"
               },
               {
-                "id": "M-CB-E-001"
+                "id": "M-IF-T-003"
+              },
+              {
+                "id": "M-IF-T-004"
               }
             ],
             "proposedVerifications": [
               {
-                "id": "V-CB-T-001"
-              },
-              {
-                "id": "V-CB-T-002"
-              },
-              {
-                "id": "V-CB-E-001"
+                "id": "V-IF-T-001"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.675Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "T",
-            "templateId": "T-003",
+            "templateId": "T-007",
             "threatActor": "external",
-            "threatDescription": "Firmware tampering via IF-2 interface on JTAG",
+            "threatDescription": "Interface tampering — attacker physically or logically tampers with the interface",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": null,
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "JTAG claims it never sent the command or data that JTAG received and acted upon",
-            "causeDescription": "No non-repudiation mechanism on the data flow — requests from JTAG are not signed or cryptographically bound to the sender",
+            "attackDescription": "Attacker connects to the physical interface and denies having accessed it because no log record exists",
+            "causeDescription": "No logging of physical interface connections — who connected and when is unknown",
             "created": "2026-07-02T12:06:26.430Z",
             "dataFlow": null,
-            "displayId": "DB-IF2-R-IN-1",
+            "displayId": "DB-IF2-R-1",
             "id": "8694fd9c-edc9-4d1f-9304-7a7459337c43",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.430Z",
@@ -8646,38 +8845,38 @@
             },
             "proposedMitigations": [
               {
-                "id": "M-R-001"
-              },
-              {
-                "id": "M-R-002"
+                "id": "M-IF-R-001"
               }
             ],
             "proposedVerifications": [
               {
-                "id": "V-R-001"
-              },
-              {
-                "id": "V-R-002"
+                "id": "V-IF-R-001"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.675Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "R",
-            "templateId": "R-001",
+            "templateId": "R-005",
             "threatActor": "external",
-            "threatDescription": "Sender repudiation: JTAG denies sending the request or data",
+            "threatDescription": "Interface access repudiation — physical interface access cannot be attributed",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": null,
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker connects to the IF-2 interface and reads flash memory to extract firmware, API keys, or cryptographic material",
-            "causeDescription": "Debug interface is accessible without readback protection — firmware and cryptographic keys are readable",
+            "attackDescription": "Attacker attaches monitoring equipment to the physical interface and captures transmitted data",
+            "causeDescription": "Physical interface transmits data without encryption — signals are readable with basic test equipment",
             "created": "2026-07-02T12:06:26.430Z",
             "dataFlow": null,
-            "displayId": "DB-IF2-I-IN-1",
+            "displayId": "DB-IF2-I-1",
             "id": "72fbcdf1-2cd1-4658-9a48-b719d3835019",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.430Z",
@@ -8690,41 +8889,41 @@
             },
             "proposedMitigations": [
               {
-                "id": "M-CB-I-001"
+                "id": "M-IF-I-001"
               },
               {
-                "id": "M-CB-E-001"
-              },
-              {
-                "id": "M-IF-DBG-002"
+                "id": "M-IF-I-002"
               }
             ],
             "proposedVerifications": [
               {
-                "id": "V-CB-I-001"
-              },
-              {
-                "id": "V-CB-E-001"
+                "id": "V-IF-I-001"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.675Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "I",
-            "templateId": "I-002",
+            "templateId": "I-007",
             "threatActor": "external",
-            "threatDescription": "Sensitive data extraction via IF-2 interface from JTAG",
+            "threatDescription": "Interface eavesdropping — attacker intercepts data on the physical interface",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": null,
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker sends a high volume of requests via the data flow, exhausting the processing capacity of JTAG",
-            "causeDescription": "No rate limiting or request throttling protecting JTAG from high-volume input via JTAG",
+            "attackDescription": "Attacker applies excessive electrical input or flooding signals to the interface causing it to fail",
+            "causeDescription": "Interface has no protection against electrical stress or signal flooding — it can be disabled by physical or signal attack",
             "created": "2026-07-02T12:06:26.430Z",
             "dataFlow": null,
-            "displayId": "DB-IF2-D-IN-1",
+            "displayId": "DB-IF2-D-1",
             "id": "524df5d7-d21a-4d92-bb47-e3c50e9feb3d",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.430Z",
@@ -8737,38 +8936,41 @@
             },
             "proposedMitigations": [
               {
-                "id": "M-D-001"
+                "id": "M-IF-D-001"
               },
               {
-                "id": "M-D-003"
+                "id": "M-IF-D-002"
               }
             ],
             "proposedVerifications": [
               {
-                "id": "V-D-001"
-              },
-              {
-                "id": "V-D-003"
+                "id": "V-IF-D-001"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.675Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "D",
-            "templateId": "D-001",
+            "templateId": "D-006",
             "threatActor": "external",
-            "threatDescription": "Request flooding: Attacker overwhelms JTAG with excessive incoming requests",
+            "threatDescription": "Interface denial of service — attacker renders the interface unavailable",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": null,
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker injects privileged operation commands (write parameters, force outputs) that JTAG executes with its full system authority",
-            "causeDescription": "The protocol carries no authorization information — JTAG executes all syntactically valid commands regardless of source",
+            "attackDescription": "Attacker exploits the interface to run privileged commands and bypass access controls, or uploads unsigned malicious firmware that disables security controls or installs a persistent backdoor",
+            "causeDescription": "Interface exposes privileged functions without sufficient authentication and accepts firmware updates without signature verification",
             "created": "2026-07-02T12:06:26.430Z",
             "dataFlow": null,
-            "displayId": "DB-IF2-E-IN-1",
+            "displayId": "DB-IF2-E-1",
             "id": "6c8e9385-b811-494d-b88f-8fd7eed6a813",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.430Z",
@@ -8781,18 +8983,27 @@
             },
             "proposedMitigations": [
               {
-                "id": "M-CB-E-001"
+                "id": "M-E-006"
               },
               {
-                "id": "M-CB-E-002"
+                "id": "M-IF-E-001"
+              },
+              {
+                "id": "M-IF-E-002"
+              },
+              {
+                "id": "M-IF-E-003"
               }
             ],
             "proposedVerifications": [
               {
-                "id": "V-CB-E-001"
+                "id": "V-E-004"
               },
               {
-                "id": "V-CB-E-002"
+                "id": "V-IF-E-001"
+              },
+              {
+                "id": "V-IF-E-002"
               }
             ],
             "relevance": "unrated",
@@ -8801,68 +9012,18 @@
             "strideCategory": "E",
             "templateId": "E-004",
             "threatActor": "external",
-            "threatDescription": "Privileged command injection via unauthenticated protocol: Attacker sends privileged commands to JTAG via JTAG",
+            "threatDescription": "Interface privilege escalation — attacker uses the interface to gain elevated access or inject unauthorized firmware",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": null,
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker forges the identity of Device Boundary [DB] and sends malicious data to Device Boundary [DB], which processes it as legitimate",
-            "causeDescription": "Missing sender authentication on incoming data flow — Device Boundary [DB] cannot verify the true origin of received data",
+            "attackDescription": "Attacker opens the enclosure without triggering any alarm, gaining access to internal components",
+            "causeDescription": "No tamper detection mechanism — unauthorized opening is undetected",
             "created": "2026-07-02T12:06:26.430Z",
             "dataFlow": null,
-            "displayId": "DB-IFDB-S-IN-1",
-            "id": "a6fb6e7d-93ce-4d35-8748-6c2cb064b061",
-            "isTextCustomized": false,
-            "lastModified": "2026-07-02T12:06:26.430Z",
-            "linkedAssetIds": [],
-            "linkedElement": {
-              "displayId": "DB",
-              "elementId": "15",
-              "elementName": "Device Boundary [DB]",
-              "elementType": "PhysicalBoundary"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-S-001"
-              },
-              {
-                "id": "M-S-002"
-              },
-              {
-                "id": "M-S-004"
-              },
-              {
-                "id": "M-S-008"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-S-001"
-              },
-              {
-                "id": "V-S-003"
-              }
-            ],
-            "relevance": "unrated",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "S",
-            "templateId": "S-001",
-            "threatActor": "external",
-            "threatDescription": "Sender spoofing: Attacker impersonates Device Boundary [DB] to deceive Device Boundary [DB]",
-            "trustBoundaryDisplayId": "DB",
-            "trustBoundaryId": "15",
-            "trustBoundaryName": "Device Boundary [DB]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker intercepts the data flow from Device Boundary [DB] and modifies commands or payload before delivery to Device Boundary [DB]",
-            "causeDescription": "Missing integrity protection on the data flow from Device Boundary [DB] — data arrives without tamper evidence",
-            "created": "2026-07-02T12:06:26.430Z",
-            "dataFlow": null,
-            "displayId": "DB-IFDB-T-IN-1",
+            "displayId": "DB-T-1",
             "id": "9f7fa9f1-c2af-494b-a188-63f8e55e58f7",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.430Z",
@@ -8878,7 +9039,19 @@
                 "id": "M-T-001"
               },
               {
-                "id": "M-T-002"
+                "id": "M-IF-T-001"
+              },
+              {
+                "id": "M-IF-T-003"
+              },
+              {
+                "id": "M-PB-T-001"
+              },
+              {
+                "id": "M-PB-T-006"
+              },
+              {
+                "id": "M-PB-T-002"
               }
             ],
             "proposedVerifications": [
@@ -8886,7 +9059,10 @@
                 "id": "V-T-001"
               },
               {
-                "id": "V-T-002"
+                "id": "V-IF-T-001"
+              },
+              {
+                "id": "V-PB-T-001"
               }
             ],
             "relevance": "unrated",
@@ -8895,62 +9071,18 @@
             "strideCategory": "T",
             "templateId": "T-001",
             "threatActor": "external",
-            "threatDescription": "Data tampering on incoming flow: Attacker modifies data before it reaches Device Boundary [DB]",
+            "threatDescription": "Physical boundary tampering — unauthorized physical access to boundary interior",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": "15",
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Device Boundary [DB] claims it never sent the command or data that Device Boundary [DB] received and acted upon",
-            "causeDescription": "No non-repudiation mechanism on the data flow — requests from Device Boundary [DB] are not signed or cryptographically bound to the sender",
+            "attackDescription": "Attacker measures power consumption or EM emissions and extracts cryptographic keys",
+            "causeDescription": "Physical boundary provides no electromagnetic shielding — internal operations are observable",
             "created": "2026-07-02T12:06:26.430Z",
             "dataFlow": null,
-            "displayId": "DB-IFDB-R-IN-1",
-            "id": "bb93b630-7530-4001-a877-087986bd5c09",
-            "isTextCustomized": false,
-            "lastModified": "2026-07-02T12:06:26.430Z",
-            "linkedAssetIds": [],
-            "linkedElement": {
-              "displayId": "DB",
-              "elementId": "15",
-              "elementName": "Device Boundary [DB]",
-              "elementType": "PhysicalBoundary"
-            },
-            "proposedMitigations": [
-              {
-                "id": "M-R-001"
-              },
-              {
-                "id": "M-R-002"
-              }
-            ],
-            "proposedVerifications": [
-              {
-                "id": "V-R-001"
-              },
-              {
-                "id": "V-R-002"
-              }
-            ],
-            "relevance": "unrated",
-            "sequenceNumber": 1,
-            "source": "generated:classic",
-            "strideCategory": "R",
-            "templateId": "R-001",
-            "threatActor": "external",
-            "threatDescription": "Sender repudiation: Device Boundary [DB] denies sending the request or data",
-            "trustBoundaryDisplayId": "DB",
-            "trustBoundaryId": "15",
-            "trustBoundaryName": "Device Boundary [DB]",
-            "workflowStatus": "open"
-          },
-          {
-            "attackDescription": "Attacker passively monitors the data flow and reads sensitive payload transmitted from Device Boundary [DB] to Device Boundary [DB]",
-            "causeDescription": "Unencrypted or weakly protected communication channel between Device Boundary [DB] and Device Boundary [DB]",
-            "created": "2026-07-02T12:06:26.430Z",
-            "dataFlow": null,
-            "displayId": "DB-IFDB-I-IN-1",
+            "displayId": "DB-I-1",
             "id": "1330753a-f03a-4334-875b-d8d1ec91c0b2",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.430Z",
@@ -8966,7 +9098,10 @@
                 "id": "M-I-001"
               },
               {
-                "id": "M-I-002"
+                "id": "M-IF-I-001"
+              },
+              {
+                "id": "M-CB-I-001"
               }
             ],
             "proposedVerifications": [
@@ -8974,27 +9109,33 @@
                 "id": "V-I-001"
               },
               {
-                "id": "V-I-002"
+                "id": "V-IF-I-001"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.675Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "I",
-            "templateId": "I-001",
+            "templateId": "I-005",
             "threatActor": "external",
-            "threatDescription": "Eavesdropping on incoming data: Attacker intercepts sensitive data flowing to Device Boundary [DB]",
+            "threatDescription": "Side-channel observation — sensitive data extracted via physical measurements",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": "15",
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker sends a high volume of requests via the data flow, exhausting the processing capacity of Device Boundary [DB]",
-            "causeDescription": "No rate limiting or request throttling protecting Device Boundary [DB] from high-volume input via Device Boundary [DB]",
+            "attackDescription": "Attacker physically damages the device or cuts power, causing immediate loss of availability",
+            "causeDescription": "No physical protection or anchoring — device can be damaged, unplugged, or destroyed",
             "created": "2026-07-02T12:06:26.430Z",
             "dataFlow": null,
-            "displayId": "DB-IFDB-D-IN-1",
+            "displayId": "DB-D-1",
             "id": "b3f15449-0c07-445b-928a-7f5c1de4b490",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.430Z",
@@ -9010,7 +9151,13 @@
                 "id": "M-D-001"
               },
               {
-                "id": "M-D-003"
+                "id": "M-D-002"
+              },
+              {
+                "id": "M-PB-D-001"
+              },
+              {
+                "id": "M-PB-T-006"
               }
             ],
             "proposedVerifications": [
@@ -9018,27 +9165,33 @@
                 "id": "V-D-001"
               },
               {
-                "id": "V-D-003"
+                "id": "V-IF-T-001"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.675Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "D",
-            "templateId": "D-001",
+            "templateId": "D-007",
             "threatActor": "external",
-            "threatDescription": "Request flooding: Attacker overwhelms Device Boundary [DB] with excessive incoming requests",
+            "threatDescription": "Physical destruction or power disruption — device rendered unavailable by physical attack",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": "15",
             "trustBoundaryName": "Device Boundary [DB]",
             "workflowStatus": "open"
           },
           {
-            "attackDescription": "Attacker injects malicious commands or payloads into the data flow, which Device Boundary [DB] executes with its own privilege level",
-            "causeDescription": "Insufficient input validation in Device Boundary [DB] — incoming data from Device Boundary [DB] is processed with elevated trust",
+            "attackDescription": "Attacker opens the physical boundary and connects to internal debug interface, bypassing all software authentication",
+            "causeDescription": "Physical access to device interior grants debug/hardware access — logical security can be bypassed",
             "created": "2026-07-02T12:06:26.430Z",
             "dataFlow": null,
-            "displayId": "DB-IFDB-E-IN-1",
+            "displayId": "DB-E-1",
             "id": "10adca17-f37e-4e7b-8e82-459f5afb0728",
             "isTextCustomized": false,
             "lastModified": "2026-07-02T12:06:26.430Z",
@@ -9054,10 +9207,10 @@
                 "id": "M-E-001"
               },
               {
-                "id": "M-E-002"
+                "id": "M-CB-E-001"
               },
               {
-                "id": "M-E-003"
+                "id": "M-PB-T-001"
               }
             ],
             "proposedVerifications": [
@@ -9065,16 +9218,25 @@
                 "id": "V-E-001"
               },
               {
-                "id": "V-E-002"
+                "id": "V-CB-E-001"
+              },
+              {
+                "id": "V-PB-T-001"
               }
             ],
             "relevance": "unrated",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T08:56:17.675Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "E",
-            "templateId": "E-001",
+            "templateId": "E-010",
             "threatActor": "external",
-            "threatDescription": "Command injection: Attacker injects commands via data flow to escalate privileges in Device Boundary [DB]",
+            "threatDescription": "Physical privilege escalation — attacker gains elevated system access via physical boundary breach",
             "trustBoundaryDisplayId": "DB",
             "trustBoundaryId": "15",
             "trustBoundaryName": "Device Boundary [DB]",
