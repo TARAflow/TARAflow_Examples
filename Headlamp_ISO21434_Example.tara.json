@@ -4124,16 +4124,11 @@
           "authenticationMethod": "certificate",
           "contractExists": false,
           "entityType": "remote_service",
-          "notes": "Mobile network / backend reachable over the cellular interface. ASSUMPTION — no counterpart is named in Annex H for the cellular link; added so the interface has a source and the remote attack path is complete.",
+          "notes": "Mobile network / backend reachable over the cellular interface. ASSUMPTION — no counterpart is named in Annex H for the cellular link; added so the interface has a source and the remote attack path is complete.\n\nRetired in 0.21: threatProfile = high, public_network — Remote attacker reachable over the cellular link. ISO/SAE 21434 Table H.6 rates 'compromises Navigation ECU from cellular interface' as High attack feasibility (attack-vector-based).",
           "owner": "Mobile network operator / OEM backend (assumed)",
           "ownership": "external",
           "rateLimited": false,
           "threatActor": "advanced",
-          "threatProfile": {
-            "baseFeasibility": "high",
-            "category": "public_network",
-            "rationale": "Remote attacker reachable over the cellular link. ISO/SAE 21434 Table H.6 rates 'compromises Navigation ECU from cellular interface' as High attack feasibility (attack-vector-based)."
-          },
           "trustLevel": "low"
         },
         "size": {
@@ -4155,16 +4150,11 @@
           "authenticationMethod": "none",
           "contractExists": false,
           "entityType": "iot",
-          "notes": "Driver's smartphone, the Bluetooth counterpart of the Navigation ECU. Named in Table H.5, where the attacker compromises it and uses it (with a Bluetooth OBD dongle) as a denial-of-service vector.",
+          "notes": "Driver's smartphone, the Bluetooth counterpart of the Navigation ECU. Named in Table H.5, where the attacker compromises it and uses it (with a Bluetooth OBD dongle) as a denial-of-service vector.\n\nRetired in 0.21: threatProfile = medium, adjacent_wireless — Reachable via Bluetooth pairing to the Navigation ECU. Table H.6 rates the Bluetooth path as Medium feasibility; Table H.5 uses a compromised driver's smartphone as a denial-of-service vector.",
           "owner": "Driver (personal device)",
           "ownership": "external",
           "rateLimited": false,
           "threatActor": "compromised",
-          "threatProfile": {
-            "baseFeasibility": "medium",
-            "category": "adjacent_wireless",
-            "rationale": "Reachable via Bluetooth pairing to the Navigation ECU. Table H.6 rates the Bluetooth path as Medium feasibility; Table H.5 uses a compromised driver's smartphone as a denial-of-service vector."
-          },
           "trustLevel": "low"
         },
         "size": {
@@ -4186,16 +4176,11 @@
           "authenticationMethod": "none",
           "contractExists": false,
           "entityType": "programming_tool",
-          "notes": "OBD-II diagnostic tool with local access to the OBD-II connector. In Table H.5 the attacker sends malicious control signals from the OBD connector, which the Gateway ECU then forwards.",
+          "notes": "OBD-II diagnostic tool with local access to the OBD-II connector. In Table H.5 the attacker sends malicious control signals from the OBD connector, which the Gateway ECU then forwards.\n\nRetired in 0.21: threatProfile = low, local_physical — Requires local physical access to the OBD-II connector. Table H.6 rates the OBD-connector path as Low attack feasibility.",
           "owner": "n/a (attacker-controlled in threat scenarios)",
           "ownership": "external",
           "rateLimited": false,
           "threatActor": "malicious",
-          "threatProfile": {
-            "baseFeasibility": "low",
-            "category": "local_physical",
-            "rationale": "Requires local physical access to the OBD-II connector. Table H.6 rates the OBD-connector path as Low attack feasibility."
-          },
           "trustLevel": "low"
         },
         "size": {
@@ -4485,16 +4470,11 @@
           "authenticationMethod": "none",
           "contractExists": true,
           "entityType": "controller",
-          "notes": "Other ECUs sharing the internal vehicle bus. Modelled as an External Entity because they are out of the analysis scope for the headlamp item and appear in no Annex H attack path. Kept as a black box; the bus-flooding DoS possibility is carried on the CAN data flow.",
+          "notes": "Other ECUs sharing the internal vehicle bus. Modelled as an External Entity because they are out of the analysis scope for the headlamp item and appear in no Annex H attack path. Kept as a black box; the bus-flooding DoS possibility is carried on the CAN data flow.\n\nRetired in 0.21: threatProfile = low, local_physical — Other in-vehicle ECUs on the shared bus, out of analysis scope for this item. A compromised bus participant could flood the communication bus (Table H.5 DoS path); that residual threat is tracked on the bus data flow, not on this out-of-scope node.",
           "owner": "OEM (other vehicle domains)",
           "ownership": "internal",
           "rateLimited": false,
           "threatActor": "benign",
-          "threatProfile": {
-            "baseFeasibility": "low",
-            "category": "local_physical",
-            "rationale": "Other in-vehicle ECUs on the shared bus, out of analysis scope for this item. A compromised bus participant could flood the communication bus (Table H.5 DoS path); that residual threat is tracked on the bus data flow, not on this out-of-scope node."
-          },
           "trustLevel": "medium"
         },
         "size": {
@@ -4553,14 +4533,13 @@
             "abuseProtection": "none",
             "debugProtection": "none",
             "linkAuthentication": "none",
-            "mechanismDetail": "Cellular (LTE/5G) modem — SIM/network auth handled by the carrier, not at application level",
             "monitoringControl": "none",
             "physicalAccessProtection": "none",
             "serviceAccessPolicy": "always_enabled",
             "signalProtection": "none"
           },
           "location": "wireless",
-          "notes": "Cellular (LTE/5G) wide-area wireless interface on the Navigation ECU. Not in the InterfaceType vocabulary, therefore modelled as 'custom'. External attack surface for the remote compromise path (Tables H.5/H.6).",
+          "notes": "Cellular (LTE/5G) wide-area wireless interface on the Navigation ECU. Not in the InterfaceType vocabulary, therefore modelled as 'custom'. External attack surface for the remote compromise path (Tables H.5/H.6).\n\nRetired in 0.21: mechanismDetail = Cellular (LTE/5G) modem — SIM/network auth handled by the carrier, not at application level",
           "operationalState": "enabled",
           "safetyRelevant": false,
           "type": "custom"
@@ -4586,13 +4565,12 @@
           "implementedControls": {
             "abuseProtection": "none",
             "linkAuthentication": "pairing",
-            "mechanismDetail": "Bluetooth pairing (mode-dependent; worst case Just Works)",
             "monitoringControl": "none",
             "physicalAccessProtection": "none",
             "serviceAccessPolicy": "always_enabled"
           },
           "location": "wireless",
-          "notes": "Bluetooth interface on the Navigation ECU used by the driver's smartphone. Adjacent-wireless attack surface (Table H.6 Medium feasibility).",
+          "notes": "Bluetooth interface on the Navigation ECU used by the driver's smartphone. Adjacent-wireless attack surface (Table H.6 Medium feasibility).\n\nRetired in 0.21: mechanismDetail = Bluetooth pairing (mode-dependent; worst case Just Works)",
           "operationalState": "enabled",
           "safetyRelevant": false,
           "type": "bluetooth"
@@ -4780,7 +4758,7 @@
     "created": "2026-09-12T00:00:00.000Z",
     "description": "ISO/SAE 21434 TARA example — automotive headlamp system (based on the worked example in Annex H). Exercises the iso-21434 preset: SFOP damage-scenario impact, per-element STRIDE (per-interaction disabled), attack-tree attack-potential feasibility, and R = I x L.",
     "isHighImpact": true,
-    "lastModified": "2026-11-20T08:03:53.959Z",
+    "lastModified": "2026-12-24T07:49:11.518Z",
     "name": "Headlamp System (ISO/SAE 21434)",
     "responsible": "TARAflow Example",
     "safetyRelevant": false,
@@ -5138,7 +5116,7 @@
       "useAssetImpact": true,
       "windowOfOpportunity": "moderately_restricted"
     },
-    "lastModified": "2026-10-31T09:11:04.864Z",
+    "lastModified": "2026-12-24T07:49:11.518Z",
     "risks": [
       {
         "attackDescription": "Forge the lamp request > Take over the Navigation ECU over cellular and send forged lamp requests through the gateway",
@@ -6106,7 +6084,7 @@
         },
         "calculatedImpact": 2.5,
         "calculatedLikelihood": 4,
-        "calculatedRiskAfterMitigation": 0,
+        "calculatedRiskAfterMitigation": 7.5,
         "calculatedRiskBeforeMitigation": 10,
         "causeDescription": "Attack path analysis (Data communication (lamp request) (A))",
         "created": "2026-10-30T08:05:03.322Z",
@@ -6196,7 +6174,7 @@
           },
           "value": 5
         },
-        "lastModified": "2026-10-30T20:15:50.292Z",
+        "lastModified": "2026-12-24T07:49:11.517Z",
         "linkedAssetIds": [
           "ac70a321-b04e-4df2-bc51-1fd5b5179857"
         ],
@@ -6269,7 +6247,7 @@
             "id": "M-IF-D-001"
           },
           {
-            "id": "M-PB-D-001"
+            "id": "M-IF-D-005"
           }
         ],
         "proposedVerifications": [
@@ -6283,7 +6261,7 @@
             "id": "V-IF-D-001"
           },
           {
-            "id": "V-IF-T-001"
+            "id": "V-IF-D-002"
           }
         ],
         "riskAfterRationale": "Physical access to the OBD-II port stays possible; the IDS (planned) detects but does not prevent flooding.",
@@ -7025,7 +7003,7 @@
         },
         "calculatedImpact": 1.8,
         "calculatedLikelihood": 2,
-        "calculatedRiskAfterMitigation": 0,
+        "calculatedRiskAfterMitigation": 3.5,
         "calculatedRiskBeforeMitigation": 3.5,
         "causeDescription": "Attack path analysis (Data communication (oncoming car information) (A))",
         "created": "2026-10-30T08:05:03.322Z",
@@ -7115,7 +7093,7 @@
           },
           "value": 2
         },
-        "lastModified": "2026-10-30T16:00:00.000Z",
+        "lastModified": "2026-12-24T07:49:11.517Z",
         "linkedAssetIds": [
           "56fe0b45-9bfc-457b-8637-ce529dc92038"
         ],
@@ -7188,7 +7166,7 @@
             "id": "M-IF-D-001"
           },
           {
-            "id": "M-PB-D-001"
+            "id": "M-IF-D-005"
           }
         ],
         "proposedVerifications": [
@@ -7202,7 +7180,7 @@
             "id": "V-IF-D-001"
           },
           {
-            "id": "V-IF-T-001"
+            "id": "V-IF-D-002"
           }
         ],
         "riskAfterRationale": "Unchanged until the IDS is in place; low already (attack potential 21). On loss of the status the headlamp falls back to low beam (CSG-05).",
@@ -8160,7 +8138,7 @@
         },
         "calculatedImpact": 1.8,
         "calculatedLikelihood": 3,
-        "calculatedRiskAfterMitigation": 0,
+        "calculatedRiskAfterMitigation": 5.3,
         "calculatedRiskBeforeMitigation": 5.3,
         "causeDescription": "Attack path analysis (Headlamp on/off function (A))",
         "created": "2026-10-30T08:05:03.323Z",
@@ -8250,7 +8228,7 @@
           },
           "value": 3
         },
-        "lastModified": "2026-10-30T16:00:00.000Z",
+        "lastModified": "2026-12-24T07:49:11.517Z",
         "linkedAssetIds": [
           "62558929-8ac8-42ad-942b-31266dd7ede8"
         ],
@@ -8323,7 +8301,7 @@
             "id": "M-IF-D-001"
           },
           {
-            "id": "M-PB-D-001"
+            "id": "M-IF-D-005"
           }
         ],
         "proposedVerifications": [
@@ -8337,7 +8315,7 @@
             "id": "V-IF-D-001"
           },
           {
-            "id": "V-IF-T-001"
+            "id": "V-IF-D-002"
           }
         ],
         "riskAfterRationale": "Bus-off by error frames cannot be prevented on the bus; the IDS (planned) reports it. Accepted operational effect while parked.",
@@ -9030,11 +9008,11 @@
     "validation": {
       "errors": [],
       "isComplete": true,
-      "lastValidated": "2026-10-31T09:11:04.864Z",
+      "lastValidated": "2026-12-24T07:49:11.518Z",
       "warnings": []
     }
   },
-  "schemaVersion": 14,
+  "schemaVersion": 15,
   "settings": {
     "autoSave": true,
     "autoSaveInterval": 2,
@@ -9044,6 +9022,9 @@
   "status": "draft",
   "strideMethod": null,
   "threats": {
+    "catalogStamp": {
+      "per-element": 2
+    },
     "configuration": {
       "activeMethod": "per-element",
       "customElementTemplates": [],
@@ -9058,14 +9039,14 @@
       "showThreatActor": false,
       "zeroTrustMode": false
     },
-    "lastModified": "2026-10-30T15:57:09.994Z",
+    "lastModified": "2026-12-24T07:49:11.088Z",
     "perElementTables": [
       {
         "displayIdentifier": "[OE]",
         "threats": [
           {
-            "attackDescription": "Attacker injects requests pretending to be a legitimate caller",
-            "causeDescription": "Insufficient process authentication — callers are not required to prove their identity",
+            "attackDescription": "Angreifer nutzt Zugangsdaten eines ehemaligen Mitarbeiters oder kompromittiertes Konto das lokal auf dem Gerät noch existiert und erhält authentifizierten Zugang ohne dass eine zentrale Sperrung greift",
+            "causeDescription": "Account-Management ist nur lokal — kein zentrales Verzeichnis oder IAM-System. Konten ehemaliger Mitarbeiter, Dienstleister oder kompromittierte Zugangsdaten können nicht geräteübergreifend gesperrt werden",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "MP2-S-1",
@@ -9081,6 +9062,9 @@
             },
             "proposedMitigations": [
               {
+                "id": "M-S-006"
+              },
+              {
                 "id": "M-S-001"
               },
               {
@@ -9089,6 +9073,9 @@
             ],
             "proposedVerifications": [
               {
+                "id": "V-S-005"
+              },
+              {
                 "id": "V-S-001"
               },
               {
@@ -9096,20 +9083,26 @@
               }
             ],
             "relevance": "not_relevant",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T07:49:11.082Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:classic",
             "strideCategory": "S",
-            "templateId": "S-002",
+            "templateId": "S-001",
             "threatActor": "external",
-            "threatDescription": "Process identity spoofing — attacker impersonates a legitimate process",
+            "threatDescription": "Nur lokales Account-Management — veraltete Konten bleiben bestehen, keine zentrale Sperrung möglich",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker modifies safety-critical configuration parameters stored on the embedded system",
-            "causeDescription": "Configuration storage lacks integrity protection — parameters can be modified without detection",
+            "attackDescription": "Angreifer verbindet sich mit dem Debug-Interface und modifiziert direkt die Laufzeit-Konfiguration, den Speicherinhalt oder persistente Parameter",
+            "causeDescription": "Debug- oder Programmier-Interface (JTAG, SWD, UART-Konsole) ist zugänglich und in der Produktion nicht gesperrt",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "MP2-T-1",
@@ -9135,6 +9128,12 @@
               },
               {
                 "id": "M-T-007"
+              },
+              {
+                "id": "M-T-002"
+              },
+              {
+                "id": "M-T-004"
               }
             ],
             "proposedVerifications": [
@@ -9143,6 +9142,9 @@
               },
               {
                 "id": "V-T-003"
+              },
+              {
+                "id": "V-T-004"
               }
             ],
             "relevance": "not_relevant",
@@ -9151,15 +9153,15 @@
             "strideCategory": "T",
             "templateId": "T-008",
             "threatActor": "external",
-            "threatDescription": "Configuration tampering on embedded system — attacker modifies stored configuration",
+            "threatDescription": "Konfigurationsmanipulation über das Debug-Interface",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Process or its operator denies having executed a command that affected the system",
-            "causeDescription": "Audit log is absent, incomplete, or not tamper-proof",
+            "attackDescription": "Angreifer führt Aktionen aus, die aufgrund fehlender oder unvollständiger Protokolle nicht zurückverfolgt werden können",
+            "causeDescription": "Unzureichende Protokollierungs- oder Audit-Mechanismen",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "MP2-R-1",
@@ -9187,6 +9189,9 @@
               },
               {
                 "id": "V-R-003"
+              },
+              {
+                "id": "V-R-002"
               }
             ],
             "relevance": "not_relevant",
@@ -9195,15 +9200,15 @@
             "strideCategory": "R",
             "templateId": "R-002",
             "threatActor": "external",
-            "threatDescription": "Process action repudiation — process denies having performed an action",
+            "threatDescription": "Nicht nachverfolgbare Prozessaktionen",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker observes process output and extracts sensitive configuration data, credentials, or business information",
-            "causeDescription": "Process outputs or error messages contain sensitive information — no output filtering applied",
+            "attackDescription": "Detaillierte Fehlermeldungen offenbaren sensible System- oder interne Informationen",
+            "causeDescription": "Übermäßige Informationsfreigabe in der Fehlerbehandlung",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "MP2-I-1",
@@ -9239,15 +9244,15 @@
             "strideCategory": "I",
             "templateId": "I-001",
             "threatActor": "external",
-            "threatDescription": "Process data leakage — sensitive data processed by the process is exposed",
+            "threatDescription": "Informationsoffenlegung durch Fehlermeldungen",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker deploys ransomware that destroys system data; without a backup the system cannot be restored",
-            "causeDescription": "No automated backup or tested recovery procedure configured",
+            "attackDescription": "Angreifer setzt Ransomware oder Wiper-Malware ein die Systemdaten und Konfiguration vernichtet; ohne Backup kann das System nicht wiederhergestellt werden und der Produktionsbetrieb ist auf unbestimmte Zeit unterbrochen",
+            "causeDescription": "Kein automatisiertes Backup oder getestetes Recovery-Verfahren konfiguriert — Systemdaten und -konfiguration existieren nur auf dem Gerät selbst",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "MP2-D-1",
@@ -9267,6 +9272,15 @@
               },
               {
                 "id": "M-D-004"
+              },
+              {
+                "id": "M-D-001"
+              },
+              {
+                "id": "M-D-002"
+              },
+              {
+                "id": "M-D-005"
               }
             ],
             "proposedVerifications": [
@@ -9275,6 +9289,12 @@
               },
               {
                 "id": "V-D-001"
+              },
+              {
+                "id": "V-D-002"
+              },
+              {
+                "id": "V-D-003"
               }
             ],
             "relevance": "not_relevant",
@@ -9283,15 +9303,15 @@
             "strideCategory": "D",
             "templateId": "D-001",
             "threatActor": "external",
-            "threatDescription": "No backup mechanism — system unrecoverable after ransomware, hardware failure, or destructive attack",
+            "threatDescription": "Kein Backup-Mechanismus — System nach Ransomware, Hardware-Ausfall oder destruktivem Angriff nicht wiederherstellbar",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker uses unlocked JTAG to disable Secure Boot verification and install persistent malicious firmware",
-            "causeDescription": "RDP Level 2 not applied — JTAG can be re-enabled allowing firmware modification",
+            "attackDescription": "Angreifer nutzt Debug-Zugriff um Bootloader zu überschreiben oder Secure Boot Konfiguration zu ändern, sodass unsignierte Firmware beim nächsten Start ausgeführt wird",
+            "causeDescription": "Debug-Schnittstelle bleibt in Produktion aktiv — ermöglicht Modifikation von Boot-Parametern vor Secure Boot Verifikation",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "MP2-E-1",
@@ -9323,6 +9343,12 @@
                 "id": "M-E-002",
                 "implementedByProperty": "malwareProtection",
                 "implementedByValue": "code_signing"
+              },
+              {
+                "id": "M-E-003"
+              },
+              {
+                "id": "M-E-005"
               }
             ],
             "proposedVerifications": [
@@ -9334,6 +9360,12 @@
               },
               {
                 "id": "V-CB-E-001"
+              },
+              {
+                "id": "V-E-002"
+              },
+              {
+                "id": "V-E-003"
               }
             ],
             "relevance": "not_relevant",
@@ -9342,15 +9374,15 @@
             "strideCategory": "E",
             "templateId": "E-002",
             "threatActor": "external",
-            "threatDescription": "Secure Boot disable via RDP downgrade — attacker removes all debug protection",
+            "threatDescription": "Secure Boot Bypass über Debug-Schnittstelle",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker connects a rogue device to the OT network and impersonates a legitimate PLC or sensor",
-            "causeDescription": "OT protocol stack carries no sender authentication",
+            "attackDescription": "Angreifer verbindet ein Rogue-Gerät mit dem Feldbus und antwortet auf Anfragen die an den legitimen Controller gerichtet sind",
+            "causeDescription": "Feldbus-Protokolle (Modbus, CAN, Profibus) haben keine Sender-Authentifizierung — jeder Knoten kann jede Geräteadresse beanspruchen",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "MP4-S-1",
@@ -9395,15 +9427,15 @@
             "strideCategory": "S",
             "templateId": "S-001",
             "threatActor": "external",
-            "threatDescription": "OT protocol sender spoofing — attacker impersonates a legitimate OT device",
+            "threatDescription": "Controller-Identitäts-Spoofing auf Feldbus",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker replaces firmware with a malicious version that disables safety interlocks",
-            "causeDescription": "No cryptographic code signing enforced — unsigned firmware is accepted for execution",
+            "attackDescription": "Angreifer liefert ein modifiziertes Firmware-Image über den Update-Kanal (OTA, USB, JTAG), das das Gerät akzeptiert und ausführt",
+            "causeDescription": "Unsignierter oder schwach authentifizierter Firmware-Update-Mechanismus — Angreifer kann ein bösartiges Firmware-Image einschleusen",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "MP4-T-1",
@@ -9429,6 +9461,9 @@
               },
               {
                 "id": "M-T-007"
+              },
+              {
+                "id": "M-T-002"
               }
             ],
             "proposedVerifications": [
@@ -9445,15 +9480,15 @@
             "strideCategory": "T",
             "templateId": "T-007",
             "threatActor": "external",
-            "threatDescription": "Embedded firmware tampering — attacker modifies firmware on embedded controller",
+            "threatDescription": "Firmware-Manipulation über den Update-Kanal",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Embedded controller denies having sent a control command that another system received and acted upon",
-            "causeDescription": "No non-repudiation mechanism on embedded communication — messages are not cryptographically signed",
+            "attackDescription": "Bediener oder Angreifer streitet ab, einen Steuerungsbefehl ausgeführt zu haben (z.B. Not-Aus-Übersteuern, Sollwertänderung) weil kein kryptografisch gebundener Audit-Trail existiert",
+            "causeDescription": "Embedded Controller und SCADA-Systeme haben oft keine kryptografischen Audit-Trails — Bedienbefehle und Systemaktionen werden nicht nicht-abstreitbar protokolliert",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "MP4-R-1",
@@ -9473,6 +9508,9 @@
               },
               {
                 "id": "M-IF-R-001"
+              },
+              {
+                "id": "M-R-002"
               }
             ],
             "proposedVerifications": [
@@ -9481,6 +9519,12 @@
               },
               {
                 "id": "V-IF-R-001"
+              },
+              {
+                "id": "V-R-003"
+              },
+              {
+                "id": "V-R-002"
               }
             ],
             "relevance": "not_relevant",
@@ -9489,15 +9533,15 @@
             "strideCategory": "R",
             "templateId": "R-001",
             "threatActor": "external",
-            "threatDescription": "Embedded system action repudiation — embedded controller denies having sent data or executed a command",
+            "threatDescription": "Repudiation von Steuerungsaktionen in Embedded- oder OT-System",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker uses debug interface or firmware extraction to read memory and recover cryptographic keys",
-            "causeDescription": "Authenticator storage is software-only — keys reside in flash or RAM without hardware protection",
+            "attackDescription": "Angreifer nutzt Debug-Schnittstelle, Cold-Boot-Angriff oder Firmware-Extraktion um Speicherinhalte des Prozesses auszulesen und gewinnt kryptografische Schlüssel oder Zugangsdaten ohne Hardware-Schutz",
+            "causeDescription": "Authentifizierungs-Speicher ist nur Software — Schlüssel und Zugangsdaten liegen im normalen Flash oder RAM ohne Hardware-Schutzgrenze und sind über Debug-Schnittstellen, Memory-Dump oder Seitenkanal-Angriff erreichbar",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "MP4-I-1",
@@ -9516,7 +9560,10 @@
                 "id": "M-I-006"
               },
               {
-                "id": "M-CB-I-001"
+                "id": "M-I-002"
+              },
+              {
+                "id": "M-I-005"
               }
             ],
             "proposedVerifications": [
@@ -9524,7 +9571,7 @@
                 "id": "V-I-001"
               },
               {
-                "id": "V-CB-I-001"
+                "id": "V-I-004"
               }
             ],
             "relevance": "not_relevant",
@@ -9533,15 +9580,15 @@
             "strideCategory": "I",
             "templateId": "I-001",
             "threatActor": "external",
-            "threatDescription": "Cryptographic keys in software-only storage — extractable via memory dump or debug access",
+            "threatDescription": "Kryptografische Schlüssel in reinem Software-Speicher — extrahierbar per Memory-Dump, Debug-Zugang oder Seitenkanal",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker floods the OT protocol interface with high-frequency frames starving legitimate traffic",
-            "causeDescription": "OT protocol stack has no rate limiting — flooding causes processing overload",
+            "attackDescription": "Angreifer flutet den Feldbus mit hochfrequenten Rahmen, sättigt den Controller-Kommunikations-Stack und entzieht Echtzeit-Steuerungsaufgaben Verarbeitungszeit",
+            "causeDescription": "Controller hat kein Rate-Limiting auf Feldbus-Eingang — alle eingehenden Rahmen werden unabhängig vom Volumen verarbeitet",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "MP4-D-1",
@@ -9567,6 +9614,9 @@
               },
               {
                 "id": "M-D-006"
+              },
+              {
+                "id": "M-D-002"
               }
             ],
             "proposedVerifications": [
@@ -9575,6 +9625,9 @@
               },
               {
                 "id": "V-D-003"
+              },
+              {
+                "id": "V-D-002"
               }
             ],
             "relevance": "not_relevant",
@@ -9583,15 +9636,15 @@
             "strideCategory": "D",
             "templateId": "D-001",
             "threatActor": "external",
-            "threatDescription": "OT protocol flooding — attacker floods OT protocol stack causing denial of service",
+            "threatDescription": "OT-Controller Denial of Service via Feldbus-Flooding",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker connects JTAG probe, halts CPU, reads/writes memory and bypasses all software security controls",
-            "causeDescription": "JTAG interface is accessible and not locked via OTP fuse",
+            "attackDescription": "Angreifer verbindet Debug-Adapter, hält Prozessor an, liest Sicherheitsschlüssel aus dem Speicher und modifiziert Ausführungsfluss zur Umgehung von Zugriffskontrollen",
+            "causeDescription": "JTAG oder SWD Debug-Schnittstelle in Produktion nicht deaktiviert — bietet vollen Lese-/Schreibzugriff auf Prozessorspeicher und Ausführungsfluss",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "MP4-E-1",
@@ -9620,6 +9673,15 @@
               },
               {
                 "id": "M-I-006"
+              },
+              {
+                "id": "M-E-002"
+              },
+              {
+                "id": "M-E-003"
+              },
+              {
+                "id": "M-E-005"
               }
             ],
             "proposedVerifications": [
@@ -9631,6 +9693,12 @@
               },
               {
                 "id": "V-IF-E-001"
+              },
+              {
+                "id": "V-E-002"
+              },
+              {
+                "id": "V-E-003"
               }
             ],
             "relevance": "not_relevant",
@@ -9639,15 +9707,15 @@
             "strideCategory": "E",
             "templateId": "E-001",
             "threatActor": "external",
-            "threatDescription": "JTAG privilege escalation — attacker gains full processor control via JTAG interface",
+            "threatDescription": "Rechteausweitung über JTAG/SWD Debug-Schnittstelle",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker manipulates the sensor signal or data frame, or influences the physical quantity the sensor measures (e.g. applied field, local heating, obscuring) so a genuine-looking but false value is reported",
-            "causeDescription": "The acquisition path lacks integrity protection and readings are not cross-checked against an independent measurement",
+            "attackDescription": "Angreifer erwärmt oder kühlt das Messelement, bringt Vibration oder Kraft am Montagepunkt auf, sodass der Sensor einen lokal manipulierten Wert getreu meldet",
+            "causeDescription": "Der Messpunkt ist erreichbar und der Messwert wird nicht gegen ein Modell oder eine zweite, unabhängige Messung geprüft",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "SE1-T-1",
@@ -9666,10 +9734,16 @@
             },
             "proposedMitigations": [
               {
-                "id": "M-T-014"
+                "id": "M-T-015"
               },
               {
-                "id": "M-T-015"
+                "id": "M-TD-T-004"
+              },
+              {
+                "id": "M-TD-T-005"
+              },
+              {
+                "id": "M-T-014"
               },
               {
                 "id": "M-T-016"
@@ -9677,27 +9751,39 @@
             ],
             "proposedVerifications": [
               {
-                "id": "V-T-009"
+                "id": "V-T-010"
               },
               {
-                "id": "V-T-010"
+                "id": "V-TD-T-003"
+              },
+              {
+                "id": "V-TD-T-004"
+              },
+              {
+                "id": "V-T-009"
               }
             ],
             "relevance": "relevant",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T07:49:11.084Z"
+            },
             "sequenceNumber": 1,
-            "source": "generated:full",
+            "source": "generated:cianaaa",
             "strideCategory": "T",
-            "templateId": "T-015",
+            "templateId": "T-021",
             "threatActor": "external",
-            "threatDescription": "Measurement tampering — an attacker alters the value the system acts on, either in the signal/data path or by manipulating the physical stimulus the sensor measures",
+            "threatDescription": "Lokale Manipulation der Messgrösse: Erwärmen oder Kühlen, Vibration oder Kraft am Messpunkt ändern, was gemessen wird, nicht den Prozess",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker jams, drops or floods the sensor channel",
-            "causeDescription": "No freshness check or safe-state on missing readings",
+            "attackDescription": "Angreifer stört, verwirft oder flutet den Sensorkanal",
+            "causeDescription": "Keine Frische-Prüfung oder kein sicherer Zustand bei ausbleibenden Messwerten",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "SE1-D-1",
@@ -9732,19 +9818,19 @@
             ],
             "relevance": "relevant",
             "sequenceNumber": 1,
-            "source": "generated:full",
+            "source": "generated:cianaaa",
             "strideCategory": "D",
             "templateId": "D-007",
             "threatActor": "external",
-            "threatDescription": "Reading denial — an attacker suppresses, delays or floods sensor readings so the system loses timely input",
+            "threatDescription": "Messwert-Verweigerung — ein Angreifer unterdrückt, verzögert oder flutet Sensormesswerte, sodass dem System rechtzeitige Eingaben fehlen",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker replaces firmware with a malicious version that disables safety interlocks",
-            "causeDescription": "No cryptographic code signing enforced — unsigned firmware is accepted for execution",
+            "attackDescription": "Angreifer liefert ein modifiziertes Firmware-Image über den Update-Kanal (OTA, USB, JTAG), das das Gerät akzeptiert und ausführt",
+            "causeDescription": "Unsignierter oder schwach authentifizierter Firmware-Update-Mechanismus — Angreifer kann ein bösartiges Firmware-Image einschleusen",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "MP3-T-1",
@@ -9764,7 +9850,10 @@
             },
             "proposedMitigations": [
               {
-                "id": "M-T-001"
+                "alreadyImplemented": true,
+                "id": "M-T-001",
+                "implementedByProperty": "malwareProtection",
+                "implementedByValue": "code_signing"
               },
               {
                 "id": "M-T-004"
@@ -9774,6 +9863,9 @@
               },
               {
                 "id": "M-T-007"
+              },
+              {
+                "id": "M-T-002"
               }
             ],
             "proposedVerifications": [
@@ -9790,15 +9882,15 @@
             "strideCategory": "T",
             "templateId": "T-007",
             "threatActor": "external",
-            "threatDescription": "Embedded firmware tampering — attacker modifies firmware on embedded controller",
+            "threatDescription": "Firmware-Manipulation über den Update-Kanal",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker uses debug interface or firmware extraction to read memory and recover cryptographic keys",
-            "causeDescription": "Authenticator storage is software-only — keys reside in flash or RAM without hardware protection",
+            "attackDescription": "Angreifer nutzt Debug-Schnittstelle, Cold-Boot-Angriff oder Firmware-Extraktion um Speicherinhalte des Prozesses auszulesen und gewinnt kryptografische Schlüssel oder Zugangsdaten ohne Hardware-Schutz",
+            "causeDescription": "Authentifizierungs-Speicher ist nur Software — Schlüssel und Zugangsdaten liegen im normalen Flash oder RAM ohne Hardware-Schutzgrenze und sind über Debug-Schnittstellen, Memory-Dump oder Seitenkanal-Angriff erreichbar",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "MP3-I-1",
@@ -9821,7 +9913,10 @@
                 "id": "M-I-006"
               },
               {
-                "id": "M-CB-I-001"
+                "id": "M-I-002"
+              },
+              {
+                "id": "M-I-005"
               }
             ],
             "proposedVerifications": [
@@ -9829,7 +9924,7 @@
                 "id": "V-I-001"
               },
               {
-                "id": "V-CB-I-001"
+                "id": "V-I-004"
               }
             ],
             "relevance": "relevant",
@@ -9838,15 +9933,15 @@
             "strideCategory": "I",
             "templateId": "I-001",
             "threatActor": "external",
-            "threatDescription": "Cryptographic keys in software-only storage — extractable via memory dump or debug access",
+            "threatDescription": "Kryptografische Schlüssel in reinem Software-Speicher — extrahierbar per Memory-Dump, Debug-Zugang oder Seitenkanal",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker floods the OT protocol interface with high-frequency frames starving legitimate traffic",
-            "causeDescription": "OT protocol stack has no rate limiting — flooding causes processing overload",
+            "attackDescription": "Angreifer flutet den Feldbus mit hochfrequenten Rahmen, sättigt den Controller-Kommunikations-Stack und entzieht Echtzeit-Steuerungsaufgaben Verarbeitungszeit",
+            "causeDescription": "Controller hat kein Rate-Limiting auf Feldbus-Eingang — alle eingehenden Rahmen werden unabhängig vom Volumen verarbeitet",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "MP3-D-1",
@@ -9876,6 +9971,9 @@
               },
               {
                 "id": "M-D-006"
+              },
+              {
+                "id": "M-D-002"
               }
             ],
             "proposedVerifications": [
@@ -9884,6 +9982,9 @@
               },
               {
                 "id": "V-D-003"
+              },
+              {
+                "id": "V-D-002"
               }
             ],
             "relevance": "relevant",
@@ -9892,15 +9993,15 @@
             "strideCategory": "D",
             "templateId": "D-001",
             "threatActor": "external",
-            "threatDescription": "OT protocol flooding — attacker floods OT protocol stack causing denial of service",
+            "threatDescription": "OT-Controller Denial of Service via Feldbus-Flooding",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker injects or modifies actuation commands to force an unintended state",
-            "causeDescription": "The command path lacks integrity protection and interlocks",
+            "attackDescription": "Angreifer friert ein oder verfälscht, was eine Anzeige oder Signalleuchte zeigt (z. B. 'sicher', obwohl es das nicht ist), sodass der Bediener nicht oder falsch reagiert",
+            "causeDescription": "Der Anzeigepfad hat keine unabhängige Lebenszeichen-Prüfung, sodass ein festhängender oder verfälschter Zustand wie ein gültiger aussieht",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "AC1-T-1",
@@ -9922,6 +10023,9 @@
                 "id": "M-T-017"
               },
               {
+                "id": "M-TD-T-011"
+              },
+              {
                 "id": "M-T-018"
               },
               {
@@ -9933,25 +10037,34 @@
                 "id": "V-T-011"
               },
               {
+                "id": "V-TD-T-009"
+              },
+              {
                 "id": "V-T-012"
               }
             ],
             "relevance": "relevant",
             "relevanceOverridden": false,
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T07:49:11.085Z"
+            },
             "sequenceNumber": 1,
-            "source": "generated:full",
+            "source": "generated:cianaaa",
             "strideCategory": "T",
-            "templateId": "T-016",
+            "templateId": "T-030",
             "threatActor": "external",
-            "threatDescription": "Unauthorized actuation — an attacker injects or alters actuation commands, driving the actuator to an unsafe state",
+            "threatDescription": "Irreführende Anzeige: eine eingefrorene oder verfälschte Anzeige, Leuchte oder Hupe führt den Bediener zur falschen Handlung",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker blocks or delays the command channel to prevent actuation",
-            "causeDescription": "No watchdog or fail-safe on missing commands",
+            "attackDescription": "Angreifer blockiert oder verzögert den Kommandokanal, um die Aktuierung zu verhindern",
+            "causeDescription": "Kein Watchdog oder Fail-Safe bei ausbleibenden Kommandos",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "AC1-D-1",
@@ -9974,6 +10087,12 @@
               },
               {
                 "id": "M-D-015"
+              },
+              {
+                "alreadyImplemented": true,
+                "id": "M-TD-D-002",
+                "implementedByProperty": "safeState",
+                "implementedByValue": "de_energize_to_safe"
               }
             ],
             "proposedVerifications": [
@@ -9983,19 +10102,19 @@
             ],
             "relevance": "relevant",
             "sequenceNumber": 1,
-            "source": "generated:full",
+            "source": "generated:cianaaa",
             "strideCategory": "D",
             "templateId": "D-008",
             "threatActor": "external",
-            "threatDescription": "Actuation denial — an attacker blocks or delays commands so a required physical action does not happen in time",
+            "threatDescription": "Aktuierungs-Verweigerung — ein Angreifer blockiert oder verzögert Kommandos, sodass eine erforderliche physische Aktion nicht rechtzeitig erfolgt",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker attaches a hardware probe to the embedded bus and injects or modifies transmitted data",
-            "causeDescription": "Embedded bus communication carries no integrity protection or authentication",
+            "attackDescription": "Der Angreifer schließt eine Hardware-Sonde an den Embedded-Bus an und injiziert oder verändert übertragene Daten",
+            "causeDescription": "Die Kommunikation über den Embedded-Bus verfügt weder über Integritätsschutz noch über Authentisierung",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF5-T-1",
@@ -10041,15 +10160,15 @@
             "strideCategory": "T",
             "templateId": "T-014",
             "threatActor": "external",
-            "threatDescription": "Embedded bus data tampering — attacker modifies communication on internal bus",
+            "threatDescription": "Manipulation von Daten auf einem Embedded-Bus – Angreifer verändert die Kommunikation auf einem internen Bus",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker passively monitors the data flow and captures sensitive data",
-            "causeDescription": "Data flow is unencrypted — sensitive payload is transmitted in plaintext",
+            "attackDescription": "Angreifer fängt sensible Daten während der Übertragung zwischen Komponenten ab und liest sie",
+            "causeDescription": "Unverschlüsselte oder schwach geschützte Kommunikationskanäle",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF5-I-1",
@@ -10085,15 +10204,15 @@
             "strideCategory": "I",
             "templateId": "I-003",
             "threatActor": "external",
-            "threatDescription": "Data flow eavesdropping — attacker intercepts sensitive data on the data flow",
+            "threatDescription": "Abhören von Datenflüssen",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker blocks or corrupts the data flow causing dependent components to lose communication",
-            "causeDescription": "No redundancy or timeout protection — disruption causes loss of communication",
+            "attackDescription": "Angreifer flutet Netzwerkkanäle, um legitime Kommunikation zu unterbrechen",
+            "causeDescription": "Unzureichende Schutzmaßnahmen auf Netzwerkebene",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF5-D-1",
@@ -10129,15 +10248,15 @@
             "strideCategory": "D",
             "templateId": "D-003",
             "threatActor": "external",
-            "threatDescription": "Data flow disruption — attacker blocks or delays the data flow",
+            "threatDescription": "Netzwerkflutung",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker attaches a hardware probe to the embedded bus and injects or modifies transmitted data",
-            "causeDescription": "Embedded bus communication carries no integrity protection or authentication",
+            "attackDescription": "Der Angreifer schließt eine Hardware-Sonde an den Embedded-Bus an und injiziert oder verändert übertragene Daten",
+            "causeDescription": "Die Kommunikation über den Embedded-Bus verfügt weder über Integritätsschutz noch über Authentisierung",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF7-T-1",
@@ -10182,15 +10301,15 @@
             "strideCategory": "T",
             "templateId": "T-014",
             "threatActor": "external",
-            "threatDescription": "Embedded bus data tampering — attacker modifies communication on internal bus",
+            "threatDescription": "Manipulation von Daten auf einem Embedded-Bus – Angreifer verändert die Kommunikation auf einem internen Bus",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker passively monitors the data flow and captures sensitive data",
-            "causeDescription": "Data flow is unencrypted — sensitive payload is transmitted in plaintext",
+            "attackDescription": "Angreifer fängt sensible Daten während der Übertragung zwischen Komponenten ab und liest sie",
+            "causeDescription": "Unverschlüsselte oder schwach geschützte Kommunikationskanäle",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF7-I-1",
@@ -10226,15 +10345,15 @@
             "strideCategory": "I",
             "templateId": "I-003",
             "threatActor": "external",
-            "threatDescription": "Data flow eavesdropping — attacker intercepts sensitive data on the data flow",
+            "threatDescription": "Abhören von Datenflüssen",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker blocks or corrupts the data flow causing dependent components to lose communication",
-            "causeDescription": "No redundancy or timeout protection — disruption causes loss of communication",
+            "attackDescription": "Angreifer flutet Netzwerkkanäle, um legitime Kommunikation zu unterbrechen",
+            "causeDescription": "Unzureichende Schutzmaßnahmen auf Netzwerkebene",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF7-D-1",
@@ -10270,15 +10389,15 @@
             "strideCategory": "D",
             "templateId": "D-003",
             "threatActor": "external",
-            "threatDescription": "Data flow disruption — attacker blocks or delays the data flow",
+            "threatDescription": "Netzwerkflutung",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker splices in a tap device or signal injector and manipulates data in transit without triggering any alarm",
-            "causeDescription": "Data flow runs through a physically accessible cable without physical protection",
+            "attackDescription": "Angreifer schleift ein Tap-Gerät oder Signal-Injektor ein und manipuliert Daten im Transit ohne Alarm auszulösen",
+            "causeDescription": "Datenfluss verläuft über ein physisch zugängliches Kabel ohne physischen Schutz — kein Kabelkanal, Rohrleitung oder Panzerung",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF6-T-1",
@@ -10301,6 +10420,9 @@
               },
               {
                 "id": "M-T-001"
+              },
+              {
+                "id": "M-T-002"
               }
             ],
             "proposedVerifications": [
@@ -10309,6 +10431,9 @@
               },
               {
                 "id": "V-T-001"
+              },
+              {
+                "id": "V-T-002"
               }
             ],
             "relevance": "not_relevant",
@@ -10323,15 +10448,15 @@
             "strideCategory": "T",
             "templateId": "T-009",
             "threatActor": "external",
-            "threatDescription": "Physical cable tampering — data flow manipulated via accessible cable or connector",
+            "threatDescription": "Physische Kabelmanipulation — Datenfluss über zugängliches Kabel oder Stecker manipuliert",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker passively monitors the data flow and captures sensitive data",
-            "causeDescription": "Data flow is unencrypted — sensitive payload is transmitted in plaintext",
+            "attackDescription": "Angreifer fängt sensible Daten während der Übertragung zwischen Komponenten ab und liest sie",
+            "causeDescription": "Unverschlüsselte oder schwach geschützte Kommunikationskanäle",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF6-I-1",
@@ -10367,15 +10492,15 @@
             "strideCategory": "I",
             "templateId": "I-003",
             "threatActor": "external",
-            "threatDescription": "Data flow eavesdropping — attacker intercepts sensitive data on the data flow",
+            "threatDescription": "Abhören von Datenflüssen",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker blocks or corrupts the data flow causing dependent components to lose communication",
-            "causeDescription": "No redundancy or timeout protection — disruption causes loss of communication",
+            "attackDescription": "Angreifer flutet Netzwerkkanäle, um legitime Kommunikation zu unterbrechen",
+            "causeDescription": "Unzureichende Schutzmaßnahmen auf Netzwerkebene",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF6-D-1",
@@ -10411,15 +10536,15 @@
             "strideCategory": "D",
             "templateId": "D-003",
             "threatActor": "external",
-            "threatDescription": "Data flow disruption — attacker blocks or delays the data flow",
+            "threatDescription": "Netzwerkflutung",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker splices in a tap device or signal injector and manipulates data in transit without triggering any alarm",
-            "causeDescription": "Data flow runs through a physically accessible cable without physical protection",
+            "attackDescription": "Angreifer modifiziert Werte auf dem Safety-Datenfluss und bewirkt, dass die Sicherheitsfunktion auf falschen Daten operiert",
+            "causeDescription": "Sicherheitskritischer Datenfluss hat keinen Ende-zu-Ende-Integritätsschutz",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF9-T-1",
@@ -10438,21 +10563,33 @@
             },
             "proposedMitigations": [
               {
+                "id": "M-T-011"
+              },
+              {
+                "id": "M-T-001"
+              },
+              {
+                "id": "M-T-002"
+              },
+              {
                 "id": "M-T-008"
               },
               {
                 "id": "M-T-009"
-              },
-              {
-                "id": "M-T-001"
               }
             ],
             "proposedVerifications": [
               {
-                "id": "V-T-006"
+                "id": "V-T-007"
               },
               {
                 "id": "V-T-001"
+              },
+              {
+                "id": "V-T-002"
+              },
+              {
+                "id": "V-T-006"
               }
             ],
             "relevance": "relevant",
@@ -10465,17 +10602,17 @@
             "sequenceNumber": 1,
             "source": "generated:cianaaa",
             "strideCategory": "T",
-            "templateId": "T-009",
+            "templateId": "T-010",
             "threatActor": "external",
-            "threatDescription": "Physical cable tampering — data flow manipulated via accessible cable or connector",
+            "threatDescription": "Integritätsangriff auf sicherheitsrelevanten Datenfluss — Falschwerte erreichen Sicherheitsfunktion",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker blocks or corrupts the data flow causing dependent components to lose communication",
-            "causeDescription": "No redundancy or timeout protection — disruption causes loss of communication",
+            "attackDescription": "Angreifer flutet oder stört physisch den sicherheitskritischen Datenfluss und verhindert, dass Sicherheitsbefehle oder -signale (Not-Halt, Brandalarm) ihr Ziel erreichen",
+            "causeDescription": "Sicherheitskritischer Datenfluss hat keinen redundanten Pfad — Unterbrechung verhindert direkt den Betrieb der Sicherheitsfunktion",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF9-D-1",
@@ -10494,13 +10631,25 @@
             },
             "proposedMitigations": [
               {
+                "id": "M-D-008"
+              },
+              {
                 "id": "M-D-001"
+              },
+              {
+                "id": "M-D-007"
               },
               {
                 "id": "M-D-003"
               }
             ],
             "proposedVerifications": [
+              {
+                "id": "V-D-007"
+              },
+              {
+                "id": "V-D-006"
+              },
               {
                 "id": "V-D-001"
               },
@@ -10509,20 +10658,26 @@
               }
             ],
             "relevance": "relevant",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T07:49:11.087Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:cianaaa",
             "strideCategory": "D",
-            "templateId": "D-003",
+            "templateId": "D-005",
             "threatActor": "external",
-            "threatDescription": "Data flow disruption — attacker blocks or delays the data flow",
+            "threatDescription": "Unterbrechung des sicherheitskritischen Datenflusses — Sicherheitsfunktion bei Bedarf nicht verfügbar",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker attaches a hardware probe to the embedded bus and injects or modifies transmitted data",
-            "causeDescription": "Embedded bus communication carries no integrity protection or authentication",
+            "attackDescription": "Angreifer modifiziert Werte auf dem Safety-Datenfluss und bewirkt, dass die Sicherheitsfunktion auf falschen Daten operiert",
+            "causeDescription": "Sicherheitskritischer Datenfluss hat keinen Ende-zu-Ende-Integritätsschutz",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF10-T-1",
@@ -10541,6 +10696,9 @@
             },
             "proposedMitigations": [
               {
+                "id": "M-T-011"
+              },
+              {
                 "id": "M-T-001"
               },
               {
@@ -10551,6 +10709,9 @@
               }
             ],
             "proposedVerifications": [
+              {
+                "id": "V-T-007"
+              },
               {
                 "id": "V-T-001"
               },
@@ -10568,17 +10729,17 @@
             "sequenceNumber": 1,
             "source": "generated:cianaaa",
             "strideCategory": "T",
-            "templateId": "T-014",
+            "templateId": "T-010",
             "threatActor": "external",
-            "threatDescription": "Embedded bus data tampering — attacker modifies communication on internal bus",
+            "threatDescription": "Integritätsangriff auf sicherheitsrelevanten Datenfluss — Falschwerte erreichen Sicherheitsfunktion",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker blocks or corrupts the data flow causing dependent components to lose communication",
-            "causeDescription": "No redundancy or timeout protection — disruption causes loss of communication",
+            "attackDescription": "Angreifer flutet oder stört physisch den sicherheitskritischen Datenfluss und verhindert, dass Sicherheitsbefehle oder -signale (Not-Halt, Brandalarm) ihr Ziel erreichen",
+            "causeDescription": "Sicherheitskritischer Datenfluss hat keinen redundanten Pfad — Unterbrechung verhindert direkt den Betrieb der Sicherheitsfunktion",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF10-D-1",
@@ -10597,13 +10758,25 @@
             },
             "proposedMitigations": [
               {
+                "id": "M-D-008"
+              },
+              {
                 "id": "M-D-001"
+              },
+              {
+                "id": "M-D-007"
               },
               {
                 "id": "M-D-003"
               }
             ],
             "proposedVerifications": [
+              {
+                "id": "V-D-007"
+              },
+              {
+                "id": "V-D-006"
+              },
               {
                 "id": "V-D-001"
               },
@@ -10612,12 +10785,18 @@
               }
             ],
             "relevance": "relevant",
+            "review": {
+              "reasons": [
+                "template"
+              ],
+              "since": "2026-12-24T07:49:11.087Z"
+            },
             "sequenceNumber": 1,
             "source": "generated:cianaaa",
             "strideCategory": "D",
-            "templateId": "D-003",
+            "templateId": "D-005",
             "threatActor": "external",
-            "threatDescription": "Data flow disruption — attacker blocks or delays the data flow",
+            "threatDescription": "Unterbrechung des sicherheitskritischen Datenflusses — Sicherheitsfunktion bei Bedarf nicht verfügbar",
             "trustBoundaryDisplayId": "OE",
             "trustBoundaryId": "TB1",
             "trustBoundaryName": "Operational environment (in-vehicle connectivity) [OE]",
@@ -10631,8 +10810,8 @@
         "displayIdentifier": "[NECU]",
         "threats": [
           {
-            "attackDescription": "Attacker connects a rogue device to the OT network and impersonates a legitimate PLC or sensor",
-            "causeDescription": "OT protocol stack carries no sender authentication",
+            "attackDescription": "Angreifer verbindet ein Rogue-Gerät mit dem Feldbus und antwortet auf Anfragen die an den legitimen Controller gerichtet sind",
+            "causeDescription": "Feldbus-Protokolle (Modbus, CAN, Profibus) haben keine Sender-Authentifizierung — jeder Knoten kann jede Geräteadresse beanspruchen",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "MP1-S-1",
@@ -10677,15 +10856,15 @@
             "strideCategory": "S",
             "templateId": "S-001",
             "threatActor": "external",
-            "threatDescription": "OT protocol sender spoofing — attacker impersonates a legitimate OT device",
+            "threatDescription": "Controller-Identitäts-Spoofing auf Feldbus",
             "trustBoundaryDisplayId": "NECU",
             "trustBoundaryId": "TB2",
             "trustBoundaryName": "Externally-exposed zone (Navigation ECU) [NECU]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker replaces firmware with a malicious version that disables safety interlocks",
-            "causeDescription": "No cryptographic code signing enforced — unsigned firmware is accepted for execution",
+            "attackDescription": "Angreifer liefert ein modifiziertes Firmware-Image über den Update-Kanal (OTA, USB, JTAG), das das Gerät akzeptiert und ausführt",
+            "causeDescription": "Unsignierter oder schwach authentifizierter Firmware-Update-Mechanismus — Angreifer kann ein bösartiges Firmware-Image einschleusen",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "MP1-T-1",
@@ -10711,6 +10890,9 @@
               },
               {
                 "id": "M-T-007"
+              },
+              {
+                "id": "M-T-002"
               }
             ],
             "proposedVerifications": [
@@ -10727,15 +10909,15 @@
             "strideCategory": "T",
             "templateId": "T-007",
             "threatActor": "external",
-            "threatDescription": "Embedded firmware tampering — attacker modifies firmware on embedded controller",
+            "threatDescription": "Firmware-Manipulation über den Update-Kanal",
             "trustBoundaryDisplayId": "NECU",
             "trustBoundaryId": "TB2",
             "trustBoundaryName": "Externally-exposed zone (Navigation ECU) [NECU]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Embedded controller denies having sent a control command that another system received and acted upon",
-            "causeDescription": "No non-repudiation mechanism on embedded communication — messages are not cryptographically signed",
+            "attackDescription": "Bediener oder Angreifer streitet ab, einen Steuerungsbefehl ausgeführt zu haben (z.B. Not-Aus-Übersteuern, Sollwertänderung) weil kein kryptografisch gebundener Audit-Trail existiert",
+            "causeDescription": "Embedded Controller und SCADA-Systeme haben oft keine kryptografischen Audit-Trails — Bedienbefehle und Systemaktionen werden nicht nicht-abstreitbar protokolliert",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "MP1-R-1",
@@ -10755,6 +10937,9 @@
               },
               {
                 "id": "M-IF-R-001"
+              },
+              {
+                "id": "M-R-002"
               }
             ],
             "proposedVerifications": [
@@ -10763,6 +10948,12 @@
               },
               {
                 "id": "V-IF-R-001"
+              },
+              {
+                "id": "V-R-003"
+              },
+              {
+                "id": "V-R-002"
               }
             ],
             "relevance": "not_relevant",
@@ -10771,15 +10962,15 @@
             "strideCategory": "R",
             "templateId": "R-001",
             "threatActor": "external",
-            "threatDescription": "Embedded system action repudiation — embedded controller denies having sent data or executed a command",
+            "threatDescription": "Repudiation von Steuerungsaktionen in Embedded- oder OT-System",
             "trustBoundaryDisplayId": "NECU",
             "trustBoundaryId": "TB2",
             "trustBoundaryName": "Externally-exposed zone (Navigation ECU) [NECU]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker uses debug interface or firmware extraction to read memory and recover cryptographic keys",
-            "causeDescription": "Authenticator storage is software-only — keys reside in flash or RAM without hardware protection",
+            "attackDescription": "Angreifer nutzt Debug-Schnittstelle, Cold-Boot-Angriff oder Firmware-Extraktion um Speicherinhalte des Prozesses auszulesen und gewinnt kryptografische Schlüssel oder Zugangsdaten ohne Hardware-Schutz",
+            "causeDescription": "Authentifizierungs-Speicher ist nur Software — Schlüssel und Zugangsdaten liegen im normalen Flash oder RAM ohne Hardware-Schutzgrenze und sind über Debug-Schnittstellen, Memory-Dump oder Seitenkanal-Angriff erreichbar",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "MP1-I-1",
@@ -10798,7 +10989,10 @@
                 "id": "M-I-006"
               },
               {
-                "id": "M-CB-I-001"
+                "id": "M-I-002"
+              },
+              {
+                "id": "M-I-005"
               }
             ],
             "proposedVerifications": [
@@ -10806,7 +11000,7 @@
                 "id": "V-I-001"
               },
               {
-                "id": "V-CB-I-001"
+                "id": "V-I-004"
               }
             ],
             "relevance": "not_relevant",
@@ -10815,15 +11009,15 @@
             "strideCategory": "I",
             "templateId": "I-001",
             "threatActor": "external",
-            "threatDescription": "Cryptographic keys in software-only storage — extractable via memory dump or debug access",
+            "threatDescription": "Kryptografische Schlüssel in reinem Software-Speicher — extrahierbar per Memory-Dump, Debug-Zugang oder Seitenkanal",
             "trustBoundaryDisplayId": "NECU",
             "trustBoundaryId": "TB2",
             "trustBoundaryName": "Externally-exposed zone (Navigation ECU) [NECU]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker floods the OT protocol interface with high-frequency frames starving legitimate traffic",
-            "causeDescription": "OT protocol stack has no rate limiting — flooding causes processing overload",
+            "attackDescription": "Angreifer flutet den Feldbus mit hochfrequenten Rahmen, sättigt den Controller-Kommunikations-Stack und entzieht Echtzeit-Steuerungsaufgaben Verarbeitungszeit",
+            "causeDescription": "Controller hat kein Rate-Limiting auf Feldbus-Eingang — alle eingehenden Rahmen werden unabhängig vom Volumen verarbeitet",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "MP1-D-1",
@@ -10849,6 +11043,9 @@
               },
               {
                 "id": "M-D-006"
+              },
+              {
+                "id": "M-D-002"
               }
             ],
             "proposedVerifications": [
@@ -10857,6 +11054,9 @@
               },
               {
                 "id": "V-D-003"
+              },
+              {
+                "id": "V-D-002"
               }
             ],
             "relevance": "not_relevant",
@@ -10865,15 +11065,15 @@
             "strideCategory": "D",
             "templateId": "D-001",
             "threatActor": "external",
-            "threatDescription": "OT protocol flooding — attacker floods OT protocol stack causing denial of service",
+            "threatDescription": "OT-Controller Denial of Service via Feldbus-Flooding",
             "trustBoundaryDisplayId": "NECU",
             "trustBoundaryId": "TB2",
             "trustBoundaryName": "Externally-exposed zone (Navigation ECU) [NECU]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker connects JTAG probe, halts CPU, reads/writes memory and bypasses all software security controls",
-            "causeDescription": "JTAG interface is accessible and not locked via OTP fuse",
+            "attackDescription": "Angreifer verbindet Debug-Adapter, hält Prozessor an, liest Sicherheitsschlüssel aus dem Speicher und modifiziert Ausführungsfluss zur Umgehung von Zugriffskontrollen",
+            "causeDescription": "JTAG oder SWD Debug-Schnittstelle in Produktion nicht deaktiviert — bietet vollen Lese-/Schreibzugriff auf Prozessorspeicher und Ausführungsfluss",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "MP1-E-1",
@@ -10902,6 +11102,15 @@
               },
               {
                 "id": "M-I-006"
+              },
+              {
+                "id": "M-E-002"
+              },
+              {
+                "id": "M-E-003"
+              },
+              {
+                "id": "M-E-005"
               }
             ],
             "proposedVerifications": [
@@ -10913,6 +11122,12 @@
               },
               {
                 "id": "V-IF-E-001"
+              },
+              {
+                "id": "V-E-002"
+              },
+              {
+                "id": "V-E-003"
               }
             ],
             "relevance": "not_relevant",
@@ -10921,7 +11136,7 @@
             "strideCategory": "E",
             "templateId": "E-001",
             "threatActor": "external",
-            "threatDescription": "JTAG privilege escalation — attacker gains full processor control via JTAG interface",
+            "threatDescription": "Rechteausweitung über JTAG/SWD Debug-Schnittstelle",
             "trustBoundaryDisplayId": "NECU",
             "trustBoundaryId": "TB2",
             "trustBoundaryName": "Externally-exposed zone (Navigation ECU) [NECU]",
@@ -10935,8 +11150,8 @@
         "displayIdentifier": "[DF]",
         "threats": [
           {
-            "attackDescription": "Attacker intercepts and modifies values before they reach the destination",
-            "causeDescription": "Data flow is unprotected — no integrity check or encryption prevents modification",
+            "attackDescription": "Angreifer fängt Daten während der Übertragung zwischen Komponenten ab und verändert sie",
+            "causeDescription": "Fehlender Integritätsschutz auf Datenflüssen",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "DF1-T-1",
@@ -10972,15 +11187,15 @@
             "strideCategory": "T",
             "templateId": "T-003",
             "threatActor": "external",
-            "threatDescription": "Data flow tampering — attacker modifies data in transit between components",
+            "threatDescription": "Datenmanipulation während der Übertragung",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker passively monitors the data flow and captures sensitive data",
-            "causeDescription": "Data flow is unencrypted — sensitive payload is transmitted in plaintext",
+            "attackDescription": "Angreifer fängt sensible Daten während der Übertragung zwischen Komponenten ab und liest sie",
+            "causeDescription": "Unverschlüsselte oder schwach geschützte Kommunikationskanäle",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "DF1-I-1",
@@ -11016,15 +11231,15 @@
             "strideCategory": "I",
             "templateId": "I-003",
             "threatActor": "external",
-            "threatDescription": "Data flow eavesdropping — attacker intercepts sensitive data on the data flow",
+            "threatDescription": "Abhören von Datenflüssen",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker blocks or corrupts the data flow causing dependent components to lose communication",
-            "causeDescription": "No redundancy or timeout protection — disruption causes loss of communication",
+            "attackDescription": "Angreifer flutet Netzwerkkanäle, um legitime Kommunikation zu unterbrechen",
+            "causeDescription": "Unzureichende Schutzmaßnahmen auf Netzwerkebene",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF1-D-1",
@@ -11060,15 +11275,15 @@
             "strideCategory": "D",
             "templateId": "D-003",
             "threatActor": "external",
-            "threatDescription": "Data flow disruption — attacker blocks or delays the data flow",
+            "threatDescription": "Netzwerkflutung",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker intercepts and modifies values before they reach the destination",
-            "causeDescription": "Data flow is unprotected — no integrity check or encryption prevents modification",
+            "attackDescription": "Angreifer fängt Daten während der Übertragung zwischen Komponenten ab und verändert sie",
+            "causeDescription": "Fehlender Integritätsschutz auf Datenflüssen",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF2-T-1",
@@ -11104,15 +11319,15 @@
             "strideCategory": "T",
             "templateId": "T-003",
             "threatActor": "external",
-            "threatDescription": "Data flow tampering — attacker modifies data in transit between components",
+            "threatDescription": "Datenmanipulation während der Übertragung",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker passively monitors the data flow and captures sensitive data",
-            "causeDescription": "Data flow is unencrypted — sensitive payload is transmitted in plaintext",
+            "attackDescription": "Angreifer fängt sensible Daten während der Übertragung zwischen Komponenten ab und liest sie",
+            "causeDescription": "Unverschlüsselte oder schwach geschützte Kommunikationskanäle",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF2-I-1",
@@ -11148,15 +11363,15 @@
             "strideCategory": "I",
             "templateId": "I-003",
             "threatActor": "external",
-            "threatDescription": "Data flow eavesdropping — attacker intercepts sensitive data on the data flow",
+            "threatDescription": "Abhören von Datenflüssen",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker blocks or corrupts the data flow causing dependent components to lose communication",
-            "causeDescription": "No redundancy or timeout protection — disruption causes loss of communication",
+            "attackDescription": "Angreifer flutet Netzwerkkanäle, um legitime Kommunikation zu unterbrechen",
+            "causeDescription": "Unzureichende Schutzmaßnahmen auf Netzwerkebene",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF2-D-1",
@@ -11192,15 +11407,15 @@
             "strideCategory": "D",
             "templateId": "D-003",
             "threatActor": "external",
-            "threatDescription": "Data flow disruption — attacker blocks or delays the data flow",
+            "threatDescription": "Netzwerkflutung",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker splices in a tap device or signal injector and manipulates data in transit without triggering any alarm",
-            "causeDescription": "Data flow runs through a physically accessible cable without physical protection",
+            "attackDescription": "Angreifer schleift ein Tap-Gerät oder Signal-Injektor ein und manipuliert Daten im Transit ohne Alarm auszulösen",
+            "causeDescription": "Datenfluss verläuft über ein physisch zugängliches Kabel ohne physischen Schutz — kein Kabelkanal, Rohrleitung oder Panzerung",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF8-T-1",
@@ -11223,6 +11438,9 @@
               },
               {
                 "id": "M-T-001"
+              },
+              {
+                "id": "M-T-002"
               }
             ],
             "proposedVerifications": [
@@ -11231,6 +11449,9 @@
               },
               {
                 "id": "V-T-001"
+              },
+              {
+                "id": "V-T-002"
               }
             ],
             "relevance": "not_relevant",
@@ -11245,15 +11466,15 @@
             "strideCategory": "T",
             "templateId": "T-009",
             "threatActor": "external",
-            "threatDescription": "Physical cable tampering — data flow manipulated via accessible cable or connector",
+            "threatDescription": "Physische Kabelmanipulation — Datenfluss über zugängliches Kabel oder Stecker manipuliert",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker passively monitors the data flow and captures sensitive data",
-            "causeDescription": "Data flow is unencrypted — sensitive payload is transmitted in plaintext",
+            "attackDescription": "Angreifer fängt sensible Daten während der Übertragung zwischen Komponenten ab und liest sie",
+            "causeDescription": "Unverschlüsselte oder schwach geschützte Kommunikationskanäle",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF8-I-1",
@@ -11289,15 +11510,15 @@
             "strideCategory": "I",
             "templateId": "I-003",
             "threatActor": "external",
-            "threatDescription": "Data flow eavesdropping — attacker intercepts sensitive data on the data flow",
+            "threatDescription": "Abhören von Datenflüssen",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker blocks or corrupts the data flow causing dependent components to lose communication",
-            "causeDescription": "No redundancy or timeout protection — disruption causes loss of communication",
+            "attackDescription": "Angreifer flutet Netzwerkkanäle, um legitime Kommunikation zu unterbrechen",
+            "causeDescription": "Unzureichende Schutzmaßnahmen auf Netzwerkebene",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF8-D-1",
@@ -11333,15 +11554,15 @@
             "strideCategory": "D",
             "templateId": "D-003",
             "threatActor": "external",
-            "threatDescription": "Data flow disruption — attacker blocks or delays the data flow",
+            "threatDescription": "Netzwerkflutung",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker attaches a hardware probe to the embedded bus and injects or modifies transmitted data",
-            "causeDescription": "Embedded bus communication carries no integrity protection or authentication",
+            "attackDescription": "Der Angreifer schließt eine Hardware-Sonde an den Embedded-Bus an und injiziert oder verändert übertragene Daten",
+            "causeDescription": "Die Kommunikation über den Embedded-Bus verfügt weder über Integritätsschutz noch über Authentisierung",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF4-T-1",
@@ -11386,15 +11607,15 @@
             "strideCategory": "T",
             "templateId": "T-014",
             "threatActor": "external",
-            "threatDescription": "Embedded bus data tampering — attacker modifies communication on internal bus",
+            "threatDescription": "Manipulation von Daten auf einem Embedded-Bus – Angreifer verändert die Kommunikation auf einem internen Bus",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker passively monitors the data flow and captures sensitive data",
-            "causeDescription": "Data flow is unencrypted — sensitive payload is transmitted in plaintext",
+            "attackDescription": "Angreifer fängt sensible Daten während der Übertragung zwischen Komponenten ab und liest sie",
+            "causeDescription": "Unverschlüsselte oder schwach geschützte Kommunikationskanäle",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF4-I-1",
@@ -11430,15 +11651,15 @@
             "strideCategory": "I",
             "templateId": "I-003",
             "threatActor": "external",
-            "threatDescription": "Data flow eavesdropping — attacker intercepts sensitive data on the data flow",
+            "threatDescription": "Abhören von Datenflüssen",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker blocks or corrupts the data flow causing dependent components to lose communication",
-            "causeDescription": "No redundancy or timeout protection — disruption causes loss of communication",
+            "attackDescription": "Angreifer flutet Netzwerkkanäle, um legitime Kommunikation zu unterbrechen",
+            "causeDescription": "Unzureichende Schutzmaßnahmen auf Netzwerkebene",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF4-D-1",
@@ -11474,15 +11695,15 @@
             "strideCategory": "D",
             "templateId": "D-003",
             "threatActor": "external",
-            "threatDescription": "Data flow disruption — attacker blocks or delays the data flow",
+            "threatDescription": "Netzwerkflutung",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker attaches a hardware probe to the embedded bus and injects or modifies transmitted data",
-            "causeDescription": "Embedded bus communication carries no integrity protection or authentication",
+            "attackDescription": "Der Angreifer schließt eine Hardware-Sonde an den Embedded-Bus an und injiziert oder verändert übertragene Daten",
+            "causeDescription": "Die Kommunikation über den Embedded-Bus verfügt weder über Integritätsschutz noch über Authentisierung",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF3-T-1",
@@ -11527,15 +11748,15 @@
             "strideCategory": "T",
             "templateId": "T-014",
             "threatActor": "external",
-            "threatDescription": "Embedded bus data tampering — attacker modifies communication on internal bus",
+            "threatDescription": "Manipulation von Daten auf einem Embedded-Bus – Angreifer verändert die Kommunikation auf einem internen Bus",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker passively monitors the data flow and captures sensitive data",
-            "causeDescription": "Data flow is unencrypted — sensitive payload is transmitted in plaintext",
+            "attackDescription": "Angreifer fängt sensible Daten während der Übertragung zwischen Komponenten ab und liest sie",
+            "causeDescription": "Unverschlüsselte oder schwach geschützte Kommunikationskanäle",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF3-I-1",
@@ -11571,15 +11792,15 @@
             "strideCategory": "I",
             "templateId": "I-003",
             "threatActor": "external",
-            "threatDescription": "Data flow eavesdropping — attacker intercepts sensitive data on the data flow",
+            "threatDescription": "Abhören von Datenflüssen",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker blocks or corrupts the data flow causing dependent components to lose communication",
-            "causeDescription": "No redundancy or timeout protection — disruption causes loss of communication",
+            "attackDescription": "Angreifer flutet Netzwerkkanäle, um legitime Kommunikation zu unterbrechen",
+            "causeDescription": "Unzureichende Schutzmaßnahmen auf Netzwerkebene",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "DF3-D-1",
@@ -11615,7 +11836,7 @@
             "strideCategory": "D",
             "templateId": "D-003",
             "threatActor": "external",
-            "threatDescription": "Data flow disruption — attacker blocks or delays the data flow",
+            "threatDescription": "Netzwerkflutung",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "Data Flows",
@@ -11629,8 +11850,8 @@
         "displayIdentifier": "[EE]",
         "threats": [
           {
-            "attackDescription": "Attacker crafts requests that appear to originate from a legitimate external entity",
-            "causeDescription": "No authentication mechanism enforced for external entities",
+            "attackDescription": "Angreifer gibt sich als vertrauenswürdige externe Entität aus, indem er gefälschte Anfragen sendet, Identitätsprüfungen umgeht oder gestohlene Anmeldedaten wiederverwendet",
+            "causeDescription": "Fehlende oder unzureichende Authentifizierung und Validierung externer Entitäten",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "EE1-S-1",
@@ -11669,15 +11890,15 @@
             "strideCategory": "S",
             "templateId": "S-001",
             "threatActor": "external",
-            "threatDescription": "External entity identity spoofing — attacker impersonates a legitimate external entity",
+            "threatDescription": "Identitätsfälschung einer externen Entität",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "External Entities",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "External entity denies having sent a command that the system received and acted upon",
-            "causeDescription": "No non-repudiation mechanism — requests from external entities are not cryptographically bound to the sender",
+            "attackDescription": "Externe Entität bestreitet eine ausgeführte Aktion aufgrund fehlender oder unzureichender Audit-Trails",
+            "causeDescription": "Fehlende zuverlässige Protokollierung und Nichtabstreitbarkeitsmechanismen",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "EE1-R-1",
@@ -11713,15 +11934,15 @@
             "strideCategory": "R",
             "templateId": "R-001",
             "threatActor": "external",
-            "threatDescription": "External entity repudiation — external entity denies having sent a request",
+            "threatDescription": "Abstreitbarkeit durch externe Entität",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "External Entities",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker crafts requests that appear to originate from a legitimate external entity",
-            "causeDescription": "No authentication mechanism enforced for external entities",
+            "attackDescription": "Angreifer gibt sich als vertrauenswürdige externe Entität aus, indem er gefälschte Anfragen sendet, Identitätsprüfungen umgeht oder gestohlene Anmeldedaten wiederverwendet",
+            "causeDescription": "Fehlende oder unzureichende Authentifizierung und Validierung externer Entitäten",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "EE3-S-1",
@@ -11760,15 +11981,15 @@
             "strideCategory": "S",
             "templateId": "S-001",
             "threatActor": "external",
-            "threatDescription": "External entity identity spoofing — attacker impersonates a legitimate external entity",
+            "threatDescription": "Identitätsfälschung einer externen Entität",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "External Entities",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "External entity denies having sent a command that the system received and acted upon",
-            "causeDescription": "No non-repudiation mechanism — requests from external entities are not cryptographically bound to the sender",
+            "attackDescription": "Externe Entität bestreitet eine ausgeführte Aktion aufgrund fehlender oder unzureichender Audit-Trails",
+            "causeDescription": "Fehlende zuverlässige Protokollierung und Nichtabstreitbarkeitsmechanismen",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "EE3-R-1",
@@ -11804,15 +12025,15 @@
             "strideCategory": "R",
             "templateId": "R-001",
             "threatActor": "external",
-            "threatDescription": "External entity repudiation — external entity denies having sent a request",
+            "threatDescription": "Abstreitbarkeit durch externe Entität",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "External Entities",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker crafts requests that appear to originate from a legitimate external entity",
-            "causeDescription": "No authentication mechanism enforced for external entities",
+            "attackDescription": "Angreifer gibt sich als vertrauenswürdige externe Entität aus, indem er gefälschte Anfragen sendet, Identitätsprüfungen umgeht oder gestohlene Anmeldedaten wiederverwendet",
+            "causeDescription": "Fehlende oder unzureichende Authentifizierung und Validierung externer Entitäten",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "EE4-S-1",
@@ -11851,15 +12072,15 @@
             "strideCategory": "S",
             "templateId": "S-001",
             "threatActor": "external",
-            "threatDescription": "External entity identity spoofing — attacker impersonates a legitimate external entity",
+            "threatDescription": "Identitätsfälschung einer externen Entität",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "External Entities",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "External entity denies having sent a command that the system received and acted upon",
-            "causeDescription": "No non-repudiation mechanism — requests from external entities are not cryptographically bound to the sender",
+            "attackDescription": "Externe Entität bestreitet eine ausgeführte Aktion aufgrund fehlender oder unzureichender Audit-Trails",
+            "causeDescription": "Fehlende zuverlässige Protokollierung und Nichtabstreitbarkeitsmechanismen",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "EE4-R-1",
@@ -11895,15 +12116,15 @@
             "strideCategory": "R",
             "templateId": "R-001",
             "threatActor": "external",
-            "threatDescription": "External entity repudiation — external entity denies having sent a request",
+            "threatDescription": "Abstreitbarkeit durch externe Entität",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "External Entities",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker crafts requests that appear to originate from a legitimate external entity",
-            "causeDescription": "No authentication mechanism enforced for external entities",
+            "attackDescription": "Angreifer gibt sich als vertrauenswürdige externe Entität aus, indem er gefälschte Anfragen sendet, Identitätsprüfungen umgeht oder gestohlene Anmeldedaten wiederverwendet",
+            "causeDescription": "Fehlende oder unzureichende Authentifizierung und Validierung externer Entitäten",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "EE2-S-1",
@@ -11942,15 +12163,15 @@
             "strideCategory": "S",
             "templateId": "S-001",
             "threatActor": "external",
-            "threatDescription": "External entity identity spoofing — attacker impersonates a legitimate external entity",
+            "threatDescription": "Identitätsfälschung einer externen Entität",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "External Entities",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "External entity denies having sent a command that the system received and acted upon",
-            "causeDescription": "No non-repudiation mechanism — requests from external entities are not cryptographically bound to the sender",
+            "attackDescription": "Externe Entität bestreitet eine ausgeführte Aktion aufgrund fehlender oder unzureichender Audit-Trails",
+            "causeDescription": "Fehlende zuverlässige Protokollierung und Nichtabstreitbarkeitsmechanismen",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "EE2-R-1",
@@ -11986,7 +12207,7 @@
             "strideCategory": "R",
             "templateId": "R-001",
             "threatActor": "external",
-            "threatDescription": "External entity repudiation — external entity denies having sent a request",
+            "threatDescription": "Abstreitbarkeit durch externe Entität",
             "trustBoundaryDisplayId": "",
             "trustBoundaryId": null,
             "trustBoundaryName": "External Entities",
@@ -12000,8 +12221,8 @@
         "displayIdentifier": "[GPB]",
         "threats": [
           {
-            "attackDescription": "Attacker connects a rogue device to the interface and impersonates a legitimate system, gaining unauthorized access",
-            "causeDescription": "No hardware authentication on the interface — any device connecting is trusted without verification",
+            "attackDescription": "Angreifer schließt ein gefälschtes Gerät an und gibt sich als legitimes System aus",
+            "causeDescription": "Keine Hardware-Authentifizierung an der Schnittstelle — jedes angeschlossene Gerät wird ohne Verifikation vertraut",
             "created": "2026-09-19T08:18:32.847Z",
             "dataFlow": null,
             "displayId": "GPB-IF1-S-1",
@@ -12037,15 +12258,15 @@
             "strideCategory": "S",
             "templateId": "S-005",
             "threatActor": "external",
-            "threatDescription": "Interface identity spoofing — attacker impersonates a legitimate device on the interface",
+            "threatDescription": "Schnittstellen-Identitätsfälschung — Angreifer gibt sich als legitimes Gerät an der Schnittstelle aus",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker modifies the interface hardware or firmware to intercept, inject, or block communications",
-            "causeDescription": "Interface lacks tamper detection and physical protection — unauthorized modification is possible without detection",
+            "attackDescription": "Angreifer modifiziert die Schnittstellen-Hardware oder -Firmware um Kommunikation abzufangen oder zu injizieren",
+            "causeDescription": "Schnittstelle hat keine Manipulationserkennung und keinen physischen Schutz",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "GPB-IF1-T-1",
@@ -12087,15 +12308,15 @@
             "strideCategory": "T",
             "templateId": "T-007",
             "threatActor": "external",
-            "threatDescription": "Interface tampering — attacker physically or logically tampers with the interface",
+            "threatDescription": "Schnittstellenmanipulation — Angreifer manipuliert die Schnittstelle physisch oder logisch",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker connects to the physical interface and denies having accessed it because no log record exists",
-            "causeDescription": "No logging of physical interface connections — who connected and when is unknown",
+            "attackDescription": "Angreifer verbindet sich mit der physischen Schnittstelle und bestreitet den Zugriff mangels Protokolleintrag",
+            "causeDescription": "Keine Protokollierung physischer Schnittstellenverbindungen — wer wann zugegriffen hat ist unbekannt",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "GPB-IF1-R-1",
@@ -12125,15 +12346,15 @@
             "strideCategory": "R",
             "templateId": "R-005",
             "threatActor": "external",
-            "threatDescription": "Interface access repudiation — physical interface access cannot be attributed",
+            "threatDescription": "Schnittstellenzugriff nicht zurechenbar — physischer Zugriff kann nicht attribuiert werden",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker attaches monitoring equipment to the physical interface and captures transmitted data",
-            "causeDescription": "Physical interface transmits data without encryption — signals are readable with basic test equipment",
+            "attackDescription": "Angreifer klemmt Messgerät an die physische Schnittstelle und zeichnet übertragene Daten auf",
+            "causeDescription": "Physische Schnittstelle überträgt Daten ohne Verschlüsselung — Signale sind mit einfachem Prüfgerät lesbar",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "GPB-IF1-I-1",
@@ -12169,15 +12390,15 @@
             "strideCategory": "I",
             "templateId": "I-007",
             "threatActor": "external",
-            "threatDescription": "Interface eavesdropping — attacker intercepts data on the physical interface",
+            "threatDescription": "Schnittstellen-Abhören — Angreifer interceptiert Daten an der physischen Schnittstelle",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker applies excessive electrical input or flooding signals to the interface causing it to fail",
-            "causeDescription": "Interface has no protection against electrical stress or signal flooding — it can be disabled by physical or signal attack",
+            "attackDescription": "Angreifer legt übermässige elektrische Eingaben oder Flutungssignale an die Schnittstelle an",
+            "causeDescription": "Schnittstelle hat keinen Schutz gegen elektrische Überlastung oder Signalflutung",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "GPB-IF1-D-1",
@@ -12210,15 +12431,15 @@
             "strideCategory": "D",
             "templateId": "D-006",
             "threatActor": "external",
-            "threatDescription": "Interface denial of service — attacker renders the interface unavailable",
+            "threatDescription": "Schnittstellen-Denial-of-Service — Angreifer macht die Schnittstelle unverfügbar",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker exploits the interface to run privileged commands and bypass access controls, or uploads unsigned malicious firmware that disables security controls or installs a persistent backdoor",
-            "causeDescription": "Interface exposes privileged functions without sufficient authentication and accepts firmware updates without signature verification",
+            "attackDescription": "Angreifer nutzt die Schnittstelle um privilegierte Befehle auszuführen und Zugriffskontrollen zu umgehen, oder lädt unsignierte bösartige Firmware hoch die Sicherheitskontrollen deaktiviert oder eine dauerhafte Hintertür installiert",
+            "causeDescription": "Schnittstelle bietet Zugang zu privilegierten Funktionen ohne ausreichende Authentifizierung und akzeptiert Firmware-Updates ohne Signaturprüfung",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "GPB-IF1-E-1",
@@ -12269,15 +12490,15 @@
             "strideCategory": "E",
             "templateId": "E-004",
             "threatActor": "external",
-            "threatDescription": "Interface privilege escalation — attacker uses the interface to gain elevated access or inject unauthorized firmware",
+            "threatDescription": "Schnittstellen-Rechteausweitung — Angreifer nutzt die Schnittstelle für erhöhten Systemzugriff oder zum Einschleusen nicht autorisierter Firmware",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker connects a rogue device to the interface and impersonates a legitimate system, gaining unauthorized access",
-            "causeDescription": "No hardware authentication on the interface — any device connecting is trusted without verification",
+            "attackDescription": "Angreifer schließt ein gefälschtes Gerät an und gibt sich als legitimes System aus",
+            "causeDescription": "Keine Hardware-Authentifizierung an der Schnittstelle — jedes angeschlossene Gerät wird ohne Verifikation vertraut",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "GPB-IF4-S-1",
@@ -12313,15 +12534,15 @@
             "strideCategory": "S",
             "templateId": "S-005",
             "threatActor": "external",
-            "threatDescription": "Interface identity spoofing — attacker impersonates a legitimate device on the interface",
+            "threatDescription": "Schnittstellen-Identitätsfälschung — Angreifer gibt sich als legitimes Gerät an der Schnittstelle aus",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker modifies the interface hardware or firmware to intercept, inject, or block communications",
-            "causeDescription": "Interface lacks tamper detection and physical protection — unauthorized modification is possible without detection",
+            "attackDescription": "Angreifer modifiziert die Schnittstellen-Hardware oder -Firmware um Kommunikation abzufangen oder zu injizieren",
+            "causeDescription": "Schnittstelle hat keine Manipulationserkennung und keinen physischen Schutz",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "GPB-IF4-T-1",
@@ -12360,15 +12581,15 @@
             "strideCategory": "T",
             "templateId": "T-007",
             "threatActor": "external",
-            "threatDescription": "Interface tampering — attacker physically or logically tampers with the interface",
+            "threatDescription": "Schnittstellenmanipulation — Angreifer manipuliert die Schnittstelle physisch oder logisch",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker connects to the physical interface and denies having accessed it because no log record exists",
-            "causeDescription": "No logging of physical interface connections — who connected and when is unknown",
+            "attackDescription": "Angreifer verbindet sich mit der physischen Schnittstelle und bestreitet den Zugriff mangels Protokolleintrag",
+            "causeDescription": "Keine Protokollierung physischer Schnittstellenverbindungen — wer wann zugegriffen hat ist unbekannt",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "GPB-IF4-R-1",
@@ -12398,15 +12619,15 @@
             "strideCategory": "R",
             "templateId": "R-005",
             "threatActor": "external",
-            "threatDescription": "Interface access repudiation — physical interface access cannot be attributed",
+            "threatDescription": "Schnittstellenzugriff nicht zurechenbar — physischer Zugriff kann nicht attribuiert werden",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker attaches monitoring equipment to the physical interface and captures transmitted data",
-            "causeDescription": "Physical interface transmits data without encryption — signals are readable with basic test equipment",
+            "attackDescription": "Angreifer klemmt Messgerät an die physische Schnittstelle und zeichnet übertragene Daten auf",
+            "causeDescription": "Physische Schnittstelle überträgt Daten ohne Verschlüsselung — Signale sind mit einfachem Prüfgerät lesbar",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "GPB-IF4-I-1",
@@ -12442,15 +12663,15 @@
             "strideCategory": "I",
             "templateId": "I-007",
             "threatActor": "external",
-            "threatDescription": "Interface eavesdropping — attacker intercepts data on the physical interface",
+            "threatDescription": "Schnittstellen-Abhören — Angreifer interceptiert Daten an der physischen Schnittstelle",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker applies excessive electrical input or flooding signals to the interface causing it to fail",
-            "causeDescription": "Interface has no protection against electrical stress or signal flooding — it can be disabled by physical or signal attack",
+            "attackDescription": "Angreifer legt übermässige elektrische Eingaben oder Flutungssignale an die Schnittstelle an",
+            "causeDescription": "Schnittstelle hat keinen Schutz gegen elektrische Überlastung oder Signalflutung",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "GPB-IF4-D-1",
@@ -12483,15 +12704,15 @@
             "strideCategory": "D",
             "templateId": "D-006",
             "threatActor": "external",
-            "threatDescription": "Interface denial of service — attacker renders the interface unavailable",
+            "threatDescription": "Schnittstellen-Denial-of-Service — Angreifer macht die Schnittstelle unverfügbar",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker exploits the interface to run privileged commands and bypass access controls, or uploads unsigned malicious firmware that disables security controls or installs a persistent backdoor",
-            "causeDescription": "Interface exposes privileged functions without sufficient authentication and accepts firmware updates without signature verification",
+            "attackDescription": "Angreifer nutzt die Schnittstelle um privilegierte Befehle auszuführen und Zugriffskontrollen zu umgehen, oder lädt unsignierte bösartige Firmware hoch die Sicherheitskontrollen deaktiviert oder eine dauerhafte Hintertür installiert",
+            "causeDescription": "Schnittstelle bietet Zugang zu privilegierten Funktionen ohne ausreichende Authentifizierung und akzeptiert Firmware-Updates ohne Signaturprüfung",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "GPB-IF4-E-1",
@@ -12536,15 +12757,15 @@
             "strideCategory": "E",
             "templateId": "E-004",
             "threatActor": "external",
-            "threatDescription": "Interface privilege escalation — attacker uses the interface to gain elevated access or inject unauthorized firmware",
+            "threatDescription": "Schnittstellen-Rechteausweitung — Angreifer nutzt die Schnittstelle für erhöhten Systemzugriff oder zum Einschleusen nicht autorisierter Firmware",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker opens the enclosure without triggering any alarm, gaining access to internal components",
-            "causeDescription": "No tamper detection mechanism — unauthorized opening is undetected",
+            "attackDescription": "Angreifer öffnet Gehäuse, Schrank oder Raum, ohne Alarm auszulösen oder nachweisbare Spuren zu hinterlassen, und erhält uneingeschränkten Zugang zu internen Komponenten",
+            "causeDescription": "Kein Manipulationserkennungsmechanismus an physischer Grenze — unautorisiertes Öffnen bleibt unerkannt",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "GPB-T-1",
@@ -12601,15 +12822,15 @@
             "strideCategory": "T",
             "templateId": "T-001",
             "threatActor": "external",
-            "threatDescription": "Physical boundary tampering — unauthorized physical access to boundary interior",
+            "threatDescription": "Physische Grenz-Manipulation — unautorisierter physischer Zugang zum Grenzinneren",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker measures power consumption or EM emissions and extracts cryptographic keys",
-            "causeDescription": "Physical boundary provides no electromagnetic shielding — internal operations are observable",
+            "attackDescription": "Angreifer misst Stromverbrauch, EM-Emissionen oder Timing von Operationen durch die Grenze und extrahiert kryptografische Schlüssel oder sensible Daten",
+            "causeDescription": "Physische Grenze bietet keine elektromagnetische Abschirmung oder Stromfilterung — interne Operationen sind beobachtbar",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "GPB-I-1",
@@ -12654,15 +12875,15 @@
             "strideCategory": "I",
             "templateId": "I-005",
             "threatActor": "external",
-            "threatDescription": "Side-channel observation — sensitive data extracted via physical measurements",
+            "threatDescription": "Seitenkanal-Beobachtung — sensible Daten über physikalische Messungen extrahiert",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker physically damages the device or cuts power, causing immediate loss of availability",
-            "causeDescription": "No physical protection or anchoring — device can be damaged, unplugged, or destroyed",
+            "attackDescription": "Angreifer beschädigt Gerät physisch, unterbricht Stromversorgung oder entfernt es, was zum sofortigen und vollständigen Verfügbarkeitsverlust führt",
+            "causeDescription": "Kein physischer Schutz oder Verankerung — Gerät kann beschädigt, abgesteckt oder zerstört werden",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "GPB-D-1",
@@ -12710,15 +12931,15 @@
             "strideCategory": "D",
             "templateId": "D-007",
             "threatActor": "external",
-            "threatDescription": "Physical destruction or power disruption — device rendered unavailable by physical attack",
+            "threatDescription": "Physische Zerstörung oder Stromunterbrechung — Gerät durch physischen Angriff nicht mehr verfügbar",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker opens the physical boundary and connects to internal debug interface, bypassing all software authentication",
-            "causeDescription": "Physical access to device interior grants debug/hardware access — logical security can be bypassed",
+            "attackDescription": "Angreifer öffnet physische Grenze, verbindet sich mit internem Debug- oder Hardware-Interface und umgeht alle software-seitigen Authentifizierungs- und Autorisierungskontrollen",
+            "causeDescription": "Physischer Zugang zum Gerätinneren gewährt Debug-/Hardware-Zugang — logische Sicherheitskontrollen können physisch umgangen werden",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "GPB-E-1",
@@ -12766,7 +12987,7 @@
             "strideCategory": "E",
             "templateId": "E-010",
             "threatActor": "external",
-            "threatDescription": "Physical privilege escalation — attacker gains elevated system access via physical boundary breach",
+            "threatDescription": "Physische Rechteausweitung — Angreifer erhält erhöhten Systemzugang durch physische Grenzverletzung",
             "trustBoundaryDisplayId": "GPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-1",
             "trustBoundaryName": "Gateway [GPB]",
@@ -12780,8 +13001,8 @@
         "displayIdentifier": "[NPB]",
         "threats": [
           {
-            "attackDescription": "Attacker connects a rogue device to the interface and impersonates a legitimate system, gaining unauthorized access",
-            "causeDescription": "No hardware authentication on the interface — any device connecting is trusted without verification",
+            "attackDescription": "Angreifer schließt ein gefälschtes Gerät an und gibt sich als legitimes System aus",
+            "causeDescription": "Keine Hardware-Authentifizierung an der Schnittstelle — jedes angeschlossene Gerät wird ohne Verifikation vertraut",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "NPB-IF2-S-1",
@@ -12817,15 +13038,15 @@
             "strideCategory": "S",
             "templateId": "S-005",
             "threatActor": "external",
-            "threatDescription": "Interface identity spoofing — attacker impersonates a legitimate device on the interface",
+            "threatDescription": "Schnittstellen-Identitätsfälschung — Angreifer gibt sich als legitimes Gerät an der Schnittstelle aus",
             "trustBoundaryDisplayId": "NPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-2",
             "trustBoundaryName": "Navigation [NPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker modifies the interface hardware or firmware to intercept, inject, or block communications",
-            "causeDescription": "Interface lacks tamper detection and physical protection — unauthorized modification is possible without detection",
+            "attackDescription": "Angreifer modifiziert die Schnittstellen-Hardware oder -Firmware um Kommunikation abzufangen oder zu injizieren",
+            "causeDescription": "Schnittstelle hat keine Manipulationserkennung und keinen physischen Schutz",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "NPB-IF2-T-1",
@@ -12864,15 +13085,15 @@
             "strideCategory": "T",
             "templateId": "T-007",
             "threatActor": "external",
-            "threatDescription": "Interface tampering — attacker physically or logically tampers with the interface",
+            "threatDescription": "Schnittstellenmanipulation — Angreifer manipuliert die Schnittstelle physisch oder logisch",
             "trustBoundaryDisplayId": "NPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-2",
             "trustBoundaryName": "Navigation [NPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker connects to the physical interface and denies having accessed it because no log record exists",
-            "causeDescription": "No logging of physical interface connections — who connected and when is unknown",
+            "attackDescription": "Angreifer verbindet sich mit der physischen Schnittstelle und bestreitet den Zugriff mangels Protokolleintrag",
+            "causeDescription": "Keine Protokollierung physischer Schnittstellenverbindungen — wer wann zugegriffen hat ist unbekannt",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "NPB-IF2-R-1",
@@ -12902,15 +13123,15 @@
             "strideCategory": "R",
             "templateId": "R-005",
             "threatActor": "external",
-            "threatDescription": "Interface access repudiation — physical interface access cannot be attributed",
+            "threatDescription": "Schnittstellenzugriff nicht zurechenbar — physischer Zugriff kann nicht attribuiert werden",
             "trustBoundaryDisplayId": "NPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-2",
             "trustBoundaryName": "Navigation [NPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker attaches monitoring equipment to the physical interface and captures transmitted data",
-            "causeDescription": "Physical interface transmits data without encryption — signals are readable with basic test equipment",
+            "attackDescription": "Angreifer klemmt Messgerät an die physische Schnittstelle und zeichnet übertragene Daten auf",
+            "causeDescription": "Physische Schnittstelle überträgt Daten ohne Verschlüsselung — Signale sind mit einfachem Prüfgerät lesbar",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "NPB-IF2-I-1",
@@ -12943,15 +13164,15 @@
             "strideCategory": "I",
             "templateId": "I-007",
             "threatActor": "external",
-            "threatDescription": "Interface eavesdropping — attacker intercepts data on the physical interface",
+            "threatDescription": "Schnittstellen-Abhören — Angreifer interceptiert Daten an der physischen Schnittstelle",
             "trustBoundaryDisplayId": "NPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-2",
             "trustBoundaryName": "Navigation [NPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker applies excessive electrical input or flooding signals to the interface causing it to fail",
-            "causeDescription": "Interface has no protection against electrical stress or signal flooding — it can be disabled by physical or signal attack",
+            "attackDescription": "Angreifer legt übermässige elektrische Eingaben oder Flutungssignale an die Schnittstelle an",
+            "causeDescription": "Schnittstelle hat keinen Schutz gegen elektrische Überlastung oder Signalflutung",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "NPB-IF2-D-1",
@@ -12984,15 +13205,15 @@
             "strideCategory": "D",
             "templateId": "D-006",
             "threatActor": "external",
-            "threatDescription": "Interface denial of service — attacker renders the interface unavailable",
+            "threatDescription": "Schnittstellen-Denial-of-Service — Angreifer macht die Schnittstelle unverfügbar",
             "trustBoundaryDisplayId": "NPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-2",
             "trustBoundaryName": "Navigation [NPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker exploits the interface to run privileged commands and bypass access controls, or uploads unsigned malicious firmware that disables security controls or installs a persistent backdoor",
-            "causeDescription": "Interface exposes privileged functions without sufficient authentication and accepts firmware updates without signature verification",
+            "attackDescription": "Angreifer nutzt die Schnittstelle um privilegierte Befehle auszuführen und Zugriffskontrollen zu umgehen, oder lädt unsignierte bösartige Firmware hoch die Sicherheitskontrollen deaktiviert oder eine dauerhafte Hintertür installiert",
+            "causeDescription": "Schnittstelle bietet Zugang zu privilegierten Funktionen ohne ausreichende Authentifizierung und akzeptiert Firmware-Updates ohne Signaturprüfung",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "NPB-IF2-E-1",
@@ -13037,15 +13258,15 @@
             "strideCategory": "E",
             "templateId": "E-004",
             "threatActor": "external",
-            "threatDescription": "Interface privilege escalation — attacker uses the interface to gain elevated access or inject unauthorized firmware",
+            "threatDescription": "Schnittstellen-Rechteausweitung — Angreifer nutzt die Schnittstelle für erhöhten Systemzugriff oder zum Einschleusen nicht autorisierter Firmware",
             "trustBoundaryDisplayId": "NPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-2",
             "trustBoundaryName": "Navigation [NPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker connects a rogue device to the interface and impersonates a legitimate system, gaining unauthorized access",
-            "causeDescription": "No hardware authentication on the interface — any device connecting is trusted without verification",
+            "attackDescription": "Angreifer schließt ein gefälschtes Gerät an und gibt sich als legitimes System aus",
+            "causeDescription": "Keine Hardware-Authentifizierung an der Schnittstelle — jedes angeschlossene Gerät wird ohne Verifikation vertraut",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "NPB-IF3-S-1",
@@ -13084,15 +13305,15 @@
             "strideCategory": "S",
             "templateId": "S-005",
             "threatActor": "external",
-            "threatDescription": "Interface identity spoofing — attacker impersonates a legitimate device on the interface",
+            "threatDescription": "Schnittstellen-Identitätsfälschung — Angreifer gibt sich als legitimes Gerät an der Schnittstelle aus",
             "trustBoundaryDisplayId": "NPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-2",
             "trustBoundaryName": "Navigation [NPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker connects to the physical interface and denies having accessed it because no log record exists",
-            "causeDescription": "No logging of physical interface connections — who connected and when is unknown",
+            "attackDescription": "Angreifer verbindet sich mit der physischen Schnittstelle und bestreitet den Zugriff mangels Protokolleintrag",
+            "causeDescription": "Keine Protokollierung physischer Schnittstellenverbindungen — wer wann zugegriffen hat ist unbekannt",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "NPB-IF3-R-1",
@@ -13122,15 +13343,15 @@
             "strideCategory": "R",
             "templateId": "R-005",
             "threatActor": "external",
-            "threatDescription": "Interface access repudiation — physical interface access cannot be attributed",
+            "threatDescription": "Schnittstellenzugriff nicht zurechenbar — physischer Zugriff kann nicht attribuiert werden",
             "trustBoundaryDisplayId": "NPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-2",
             "trustBoundaryName": "Navigation [NPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker floods or jams the wireless channel (RF interference, connection/association flooding) causing the interface to drop or become unresponsive",
-            "causeDescription": "Wireless interface has no protection against signal flooding or jamming and no redundant path — it can be disabled by overwhelming the channel",
+            "attackDescription": "Angreifer flutet oder stört den drahtlosen Kanal (RF-Interferenz, Verbindungs-/Association-Flooding), sodass die Schnittstelle abbricht oder nicht mehr reagiert",
+            "causeDescription": "Drahtlose Schnittstelle hat keinen Schutz gegen Signal-Flooding oder Jamming und keinen redundanten Pfad — sie kann durch Überlastung des Kanals deaktiviert werden",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "NPB-IF3-D-1",
@@ -13160,15 +13381,15 @@
             "strideCategory": "D",
             "templateId": "D-009",
             "threatActor": "external",
-            "threatDescription": "Interface denial of service (wireless) — attacker jams or floods the wireless interface to render it unavailable",
+            "threatDescription": "Interface Denial-of-Service (drahtlos) — Angreifer stört oder flutet die drahtlose Schnittstelle und macht sie unverfügbar",
             "trustBoundaryDisplayId": "NPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-2",
             "trustBoundaryName": "Navigation [NPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker exploits the interface to run privileged commands and bypass access controls, or uploads unsigned malicious firmware that disables security controls or installs a persistent backdoor",
-            "causeDescription": "Interface exposes privileged functions without sufficient authentication and accepts firmware updates without signature verification",
+            "attackDescription": "Angreifer nutzt die Schnittstelle um privilegierte Befehle auszuführen und Zugriffskontrollen zu umgehen, oder lädt unsignierte bösartige Firmware hoch die Sicherheitskontrollen deaktiviert oder eine dauerhafte Hintertür installiert",
+            "causeDescription": "Schnittstelle bietet Zugang zu privilegierten Funktionen ohne ausreichende Authentifizierung und akzeptiert Firmware-Updates ohne Signaturprüfung",
             "created": "2026-09-19T08:18:32.848Z",
             "dataFlow": null,
             "displayId": "NPB-IF3-E-1",
@@ -13213,15 +13434,15 @@
             "strideCategory": "E",
             "templateId": "E-004",
             "threatActor": "external",
-            "threatDescription": "Interface privilege escalation — attacker uses the interface to gain elevated access or inject unauthorized firmware",
+            "threatDescription": "Schnittstellen-Rechteausweitung — Angreifer nutzt die Schnittstelle für erhöhten Systemzugriff oder zum Einschleusen nicht autorisierter Firmware",
             "trustBoundaryDisplayId": "NPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-2",
             "trustBoundaryName": "Navigation [NPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker opens the enclosure without triggering any alarm, gaining access to internal components",
-            "causeDescription": "No tamper detection mechanism — unauthorized opening is undetected",
+            "attackDescription": "Angreifer öffnet Gehäuse, Schrank oder Raum, ohne Alarm auszulösen oder nachweisbare Spuren zu hinterlassen, und erhält uneingeschränkten Zugang zu internen Komponenten",
+            "causeDescription": "Kein Manipulationserkennungsmechanismus an physischer Grenze — unautorisiertes Öffnen bleibt unerkannt",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "NPB-T-1",
@@ -13278,15 +13499,15 @@
             "strideCategory": "T",
             "templateId": "T-001",
             "threatActor": "external",
-            "threatDescription": "Physical boundary tampering — unauthorized physical access to boundary interior",
+            "threatDescription": "Physische Grenz-Manipulation — unautorisierter physischer Zugang zum Grenzinneren",
             "trustBoundaryDisplayId": "NPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-2",
             "trustBoundaryName": "Navigation [NPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker measures power consumption or EM emissions and extracts cryptographic keys",
-            "causeDescription": "Physical boundary provides no electromagnetic shielding — internal operations are observable",
+            "attackDescription": "Angreifer misst Stromverbrauch, EM-Emissionen oder Timing von Operationen durch die Grenze und extrahiert kryptografische Schlüssel oder sensible Daten",
+            "causeDescription": "Physische Grenze bietet keine elektromagnetische Abschirmung oder Stromfilterung — interne Operationen sind beobachtbar",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "NPB-I-1",
@@ -13331,15 +13552,15 @@
             "strideCategory": "I",
             "templateId": "I-005",
             "threatActor": "external",
-            "threatDescription": "Side-channel observation — sensitive data extracted via physical measurements",
+            "threatDescription": "Seitenkanal-Beobachtung — sensible Daten über physikalische Messungen extrahiert",
             "trustBoundaryDisplayId": "NPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-2",
             "trustBoundaryName": "Navigation [NPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker physically damages the device or cuts power, causing immediate loss of availability",
-            "causeDescription": "No physical protection or anchoring — device can be damaged, unplugged, or destroyed",
+            "attackDescription": "Angreifer beschädigt Gerät physisch, unterbricht Stromversorgung oder entfernt es, was zum sofortigen und vollständigen Verfügbarkeitsverlust führt",
+            "causeDescription": "Kein physischer Schutz oder Verankerung — Gerät kann beschädigt, abgesteckt oder zerstört werden",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "NPB-D-1",
@@ -13387,15 +13608,15 @@
             "strideCategory": "D",
             "templateId": "D-007",
             "threatActor": "external",
-            "threatDescription": "Physical destruction or power disruption — device rendered unavailable by physical attack",
+            "threatDescription": "Physische Zerstörung oder Stromunterbrechung — Gerät durch physischen Angriff nicht mehr verfügbar",
             "trustBoundaryDisplayId": "NPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-2",
             "trustBoundaryName": "Navigation [NPB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker opens the physical boundary and connects to internal debug interface, bypassing all software authentication",
-            "causeDescription": "Physical access to device interior grants debug/hardware access — logical security can be bypassed",
+            "attackDescription": "Angreifer öffnet physische Grenze, verbindet sich mit internem Debug- oder Hardware-Interface und umgeht alle software-seitigen Authentifizierungs- und Autorisierungskontrollen",
+            "causeDescription": "Physischer Zugang zum Gerätinneren gewährt Debug-/Hardware-Zugang — logische Sicherheitskontrollen können physisch umgangen werden",
             "created": "2026-09-19T08:18:32.846Z",
             "dataFlow": null,
             "displayId": "NPB-E-1",
@@ -13443,7 +13664,7 @@
             "strideCategory": "E",
             "templateId": "E-010",
             "threatActor": "external",
-            "threatDescription": "Physical privilege escalation — attacker gains elevated system access via physical boundary breach",
+            "threatDescription": "Physische Rechteausweitung — Angreifer erhält erhöhten Systemzugang durch physische Grenzverletzung",
             "trustBoundaryDisplayId": "NPB",
             "trustBoundaryId": "Bh1WS2LJNXF-039DZOge-2",
             "trustBoundaryName": "Navigation [NPB]",
@@ -13457,8 +13678,8 @@
         "displayIdentifier": "[IB]",
         "threats": [
           {
-            "attackDescription": "Attacker opens the enclosure without triggering any alarm, gaining access to internal components",
-            "causeDescription": "No tamper detection mechanism — unauthorized opening is undetected",
+            "attackDescription": "Angreifer öffnet Gehäuse, Schrank oder Raum, ohne Alarm auszulösen oder nachweisbare Spuren zu hinterlassen, und erhält uneingeschränkten Zugang zu internen Komponenten",
+            "causeDescription": "Kein Manipulationserkennungsmechanismus an physischer Grenze — unautorisiertes Öffnen bleibt unerkannt",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "IB-T-1",
@@ -13515,15 +13736,15 @@
             "strideCategory": "T",
             "templateId": "T-001",
             "threatActor": "external",
-            "threatDescription": "Physical boundary tampering — unauthorized physical access to boundary interior",
+            "threatDescription": "Physische Grenz-Manipulation — unautorisierter physischer Zugang zum Grenzinneren",
             "trustBoundaryDisplayId": "IB",
             "trustBoundaryId": "PB1",
             "trustBoundaryName": "Item boundary [IB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker measures power consumption or EM emissions and extracts cryptographic keys",
-            "causeDescription": "Physical boundary provides no electromagnetic shielding — internal operations are observable",
+            "attackDescription": "Angreifer misst Stromverbrauch, EM-Emissionen oder Timing von Operationen durch die Grenze und extrahiert kryptografische Schlüssel oder sensible Daten",
+            "causeDescription": "Physische Grenze bietet keine elektromagnetische Abschirmung oder Stromfilterung — interne Operationen sind beobachtbar",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "IB-I-1",
@@ -13568,15 +13789,15 @@
             "strideCategory": "I",
             "templateId": "I-005",
             "threatActor": "external",
-            "threatDescription": "Side-channel observation — sensitive data extracted via physical measurements",
+            "threatDescription": "Seitenkanal-Beobachtung — sensible Daten über physikalische Messungen extrahiert",
             "trustBoundaryDisplayId": "IB",
             "trustBoundaryId": "PB1",
             "trustBoundaryName": "Item boundary [IB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker physically damages the device or cuts power, causing immediate loss of availability",
-            "causeDescription": "No physical protection or anchoring — device can be damaged, unplugged, or destroyed",
+            "attackDescription": "Angreifer beschädigt Gerät physisch, unterbricht Stromversorgung oder entfernt es, was zum sofortigen und vollständigen Verfügbarkeitsverlust führt",
+            "causeDescription": "Kein physischer Schutz oder Verankerung — Gerät kann beschädigt, abgesteckt oder zerstört werden",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "IB-D-1",
@@ -13624,15 +13845,15 @@
             "strideCategory": "D",
             "templateId": "D-007",
             "threatActor": "external",
-            "threatDescription": "Physical destruction or power disruption — device rendered unavailable by physical attack",
+            "threatDescription": "Physische Zerstörung oder Stromunterbrechung — Gerät durch physischen Angriff nicht mehr verfügbar",
             "trustBoundaryDisplayId": "IB",
             "trustBoundaryId": "PB1",
             "trustBoundaryName": "Item boundary [IB]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker opens the physical boundary and connects to internal debug interface, bypassing all software authentication",
-            "causeDescription": "Physical access to device interior grants debug/hardware access — logical security can be bypassed",
+            "attackDescription": "Angreifer öffnet physische Grenze, verbindet sich mit internem Debug- oder Hardware-Interface und umgeht alle software-seitigen Authentifizierungs- und Autorisierungskontrollen",
+            "causeDescription": "Physischer Zugang zum Gerätinneren gewährt Debug-/Hardware-Zugang — logische Sicherheitskontrollen können physisch umgangen werden",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "IB-E-1",
@@ -13680,7 +13901,7 @@
             "strideCategory": "E",
             "templateId": "E-010",
             "threatActor": "external",
-            "threatDescription": "Physical privilege escalation — attacker gains elevated system access via physical boundary breach",
+            "threatDescription": "Physische Rechteausweitung — Angreifer erhält erhöhten Systemzugang durch physische Grenzverletzung",
             "trustBoundaryDisplayId": "IB",
             "trustBoundaryId": "PB1",
             "trustBoundaryName": "Item boundary [IB]",
@@ -13694,8 +13915,8 @@
         "displayIdentifier": "[HS]",
         "threats": [
           {
-            "attackDescription": "Attacker opens the enclosure without triggering any alarm, gaining access to internal components",
-            "causeDescription": "No tamper detection mechanism — unauthorized opening is undetected",
+            "attackDescription": "Angreifer öffnet Gehäuse, Schrank oder Raum, ohne Alarm auszulösen oder nachweisbare Spuren zu hinterlassen, und erhält uneingeschränkten Zugang zu internen Komponenten",
+            "causeDescription": "Kein Manipulationserkennungsmechanismus an physischer Grenze — unautorisiertes Öffnen bleibt unerkannt",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "HS-T-1",
@@ -13752,15 +13973,15 @@
             "strideCategory": "T",
             "templateId": "T-001",
             "threatActor": "external",
-            "threatDescription": "Physical boundary tampering — unauthorized physical access to boundary interior",
+            "threatDescription": "Physische Grenz-Manipulation — unautorisierter physischer Zugang zum Grenzinneren",
             "trustBoundaryDisplayId": "HS",
             "trustBoundaryId": "PB2",
             "trustBoundaryName": "Headlamp system [HS]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker measures power consumption or EM emissions and extracts cryptographic keys",
-            "causeDescription": "Physical boundary provides no electromagnetic shielding — internal operations are observable",
+            "attackDescription": "Angreifer misst Stromverbrauch, EM-Emissionen oder Timing von Operationen durch die Grenze und extrahiert kryptografische Schlüssel oder sensible Daten",
+            "causeDescription": "Physische Grenze bietet keine elektromagnetische Abschirmung oder Stromfilterung — interne Operationen sind beobachtbar",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "HS-I-1",
@@ -13805,15 +14026,15 @@
             "strideCategory": "I",
             "templateId": "I-005",
             "threatActor": "external",
-            "threatDescription": "Side-channel observation — sensitive data extracted via physical measurements",
+            "threatDescription": "Seitenkanal-Beobachtung — sensible Daten über physikalische Messungen extrahiert",
             "trustBoundaryDisplayId": "HS",
             "trustBoundaryId": "PB2",
             "trustBoundaryName": "Headlamp system [HS]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker physically damages the device or cuts power, causing immediate loss of availability",
-            "causeDescription": "No physical protection or anchoring — device can be damaged, unplugged, or destroyed",
+            "attackDescription": "Angreifer beschädigt Gerät physisch, unterbricht Stromversorgung oder entfernt es, was zum sofortigen und vollständigen Verfügbarkeitsverlust führt",
+            "causeDescription": "Kein physischer Schutz oder Verankerung — Gerät kann beschädigt, abgesteckt oder zerstört werden",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "HS-D-1",
@@ -13861,15 +14082,15 @@
             "strideCategory": "D",
             "templateId": "D-007",
             "threatActor": "external",
-            "threatDescription": "Physical destruction or power disruption — device rendered unavailable by physical attack",
+            "threatDescription": "Physische Zerstörung oder Stromunterbrechung — Gerät durch physischen Angriff nicht mehr verfügbar",
             "trustBoundaryDisplayId": "HS",
             "trustBoundaryId": "PB2",
             "trustBoundaryName": "Headlamp system [HS]",
             "workflowStatus": "reviewed"
           },
           {
-            "attackDescription": "Attacker opens the physical boundary and connects to internal debug interface, bypassing all software authentication",
-            "causeDescription": "Physical access to device interior grants debug/hardware access — logical security can be bypassed",
+            "attackDescription": "Angreifer öffnet physische Grenze, verbindet sich mit internem Debug- oder Hardware-Interface und umgeht alle software-seitigen Authentifizierungs- und Autorisierungskontrollen",
+            "causeDescription": "Physischer Zugang zum Gerätinneren gewährt Debug-/Hardware-Zugang — logische Sicherheitskontrollen können physisch umgangen werden",
             "created": "2026-09-19T08:18:32.845Z",
             "dataFlow": null,
             "displayId": "HS-E-1",
@@ -13917,7 +14138,7 @@
             "strideCategory": "E",
             "templateId": "E-010",
             "threatActor": "external",
-            "threatDescription": "Physical privilege escalation — attacker gains elevated system access via physical boundary breach",
+            "threatDescription": "Physische Rechteausweitung — Angreifer erhält erhöhten Systemzugang durch physische Grenzverletzung",
             "trustBoundaryDisplayId": "HS",
             "trustBoundaryId": "PB2",
             "trustBoundaryName": "Headlamp system [HS]",
