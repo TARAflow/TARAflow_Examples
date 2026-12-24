@@ -1,7 +1,24 @@
 {
   "assets": null,
   "attackTrees": null,
-  "audit": null,
+  "audit": {
+    "config": {
+      "auth": {
+        "method": "ssh"
+      },
+      "customRoundNames": [],
+      "defaultBranch": "main",
+      "gpg": {
+        "enabled": false
+      },
+      "provider": "github",
+      "remoteUrl": "git@github.com:TARAflow/TARAflow_Examples.git",
+      "signing": {
+        "enabled": false,
+        "format": "ssh"
+      }
+    }
+  },
   "dfd": {
     "assets": [],
     "connections": [
@@ -351,7 +368,7 @@
     "created": "2026-10-02T06:14:02.241Z",
     "description": "Minimal reference model for the TARAflow examples: one operator, a controller with an update service, a configuration store, a service port and the device enclosure. Each example in this folder starts from this model and changes one aspect.",
     "isHighImpact": false,
-    "lastModified": "2026-12-24T08:57:24.570Z",
+    "lastModified": "2026-12-24T08:57:34.481Z",
     "name": "TARAflow Example – Simple Controller",
     "responsible": "JPM",
     "safetyRelevant": false,
