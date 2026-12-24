@@ -338,7 +338,24 @@
     "lastModified": "2026-10-02T00:00:00.000Z"
   },
   "attackTrees": null,
-  "audit": null,
+  "audit": {
+    "config": {
+      "auth": {
+        "method": "ssh"
+      },
+      "customRoundNames": [],
+      "defaultBranch": "main",
+      "gpg": {
+        "enabled": false
+      },
+      "provider": "github",
+      "remoteUrl": "git@github.com:TARAflow/TARAflow_Examples.git",
+      "signing": {
+        "enabled": false,
+        "format": "ssh"
+      }
+    }
+  },
   "dfd": {
     "assets": [],
     "connections": [
@@ -730,7 +747,7 @@
     "created": "2026-10-02T06:14:02.241Z",
     "description": "Analyst decisions on DA-001: I adjusted, AuthZ added, C excluded — each with a rationale.",
     "isHighImpact": false,
-    "lastModified": "2026-12-24T08:58:05.874Z",
+    "lastModified": "2026-12-24T08:58:12.555Z",
     "name": "TARAflow Example – Simple Controller – 02 Goals decided",
     "responsible": "JPM",
     "safetyRelevant": false,
