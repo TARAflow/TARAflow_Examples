@@ -257,8 +257,7 @@
         "numericId": 0,
         "overallImpact": 4,
         "properties": {
-          "description": "Gets every alarm to the alarm receiving centre.",
-          "isSafetyFunction": false
+          "description": "Gets every alarm to the alarm receiving centre."
         },
         "securityGoals": [
           {
@@ -672,8 +671,7 @@
         "name": "smoke detection",
         "numericId": 0,
         "properties": {
-          "description": "Detects smoke and reports it to the controller.",
-          "isSafetyFunction": false
+          "description": "Detects smoke and reports it to the controller."
         },
         "securityGoals": [
           {
@@ -12555,7 +12553,7 @@
     "created": "2026-05-22T17:36:25.709Z",
     "description": "Machine TARA for the import example (0.19): a fire panel controller. The smoke detector is not analysed here — it is imported as a component (DFD tab → Import component).",
     "isHighImpact": false,
-    "lastModified": "2026-11-26T23:54:33.878Z",
+    "lastModified": "2026-12-24T08:55:35.147Z",
     "name": "Smoke Detector Controller",
     "responsible": "JPM",
     "safetyRelevant": false,
@@ -12607,7 +12605,7 @@
     "1": "incomplete",
     "2": "complete",
     "3": "complete",
-    "4": "complete",
+    "4": "in-progress",
     "5": "not-started",
     "6": "in-progress",
     "7": "not-started",
@@ -12762,7 +12760,7 @@
       "showIndividualFactors": false,
       "useAssetImpact": true
     },
-    "lastModified": "2026-11-26T23:54:33.877Z",
+    "lastModified": "2026-12-24T08:55:35.146Z",
     "risks": [
       {
         "attackDescription": "Attacker injects malformed or malicious input data that causes the process to behave incorrectly",
@@ -12998,7 +12996,7 @@
           }
         ],
         "id": "R-2b7bb58c-4d91-4300-8b34-7895bcd6a84b",
-        "lastModified": "2026-11-10T09:00:00.000Z",
+        "lastModified": "2026-12-24T08:55:28.239Z",
         "linkedAssetIds": [],
         "mitigatedFactorRatings": [
           {
@@ -13061,9 +13059,14 @@
             "text": "Store cryptographic keys and credentials in hardware-protected storage (TPM, Secure Element, HSM)"
           },
           {
-            "id": "M-CB-I-001",
+            "id": "M-I-002",
             "isCustom": false,
-            "text": "Apply side-channel countermeasures (power analysis protection, timing attack resistance)"
+            "text": "Encrypt data in transit using TLS 1.3"
+          },
+          {
+            "id": "M-I-005",
+            "isCustom": false,
+            "text": "Apply data masking for sensitive information"
           }
         ],
         "proposedVerifications": [
@@ -13073,9 +13076,9 @@
             "text": "Encryption strength verification (correct algorithms, key lengths)"
           },
           {
-            "id": "V-CB-I-001",
+            "id": "V-I-004",
             "isCustom": false,
-            "text": "Verify side-channel countermeasures are implemented (power analysis, timing)"
+            "text": "Security scanning (Lynis, Nessus, OpenVAS)"
           }
         ],
         "riskAfterRationale": "",
@@ -13917,7 +13920,7 @@
           }
         ],
         "id": "R-8790197c-26df-44ff-858f-9ec96eb41fdb",
-        "lastModified": "2026-11-10T09:00:00.000Z",
+        "lastModified": "2026-12-24T08:55:28.239Z",
         "linkedAssetIds": [
           "5e0c7f1a-3b2d-4c8e-9a61-0d2f4b7c1a02"
         ],
@@ -14016,6 +14019,11 @@
             "id": "V-T-001",
             "isCustom": false,
             "text": "Integrity check validation testing"
+          },
+          {
+            "id": "V-T-003",
+            "isCustom": false,
+            "text": "SQL injection testing (SQLMap, Burp Suite)"
           }
         ],
         "riskAfterRationale": "",
@@ -14114,7 +14122,7 @@
           }
         ],
         "id": "R-167fdd61-224a-4b02-932d-d8c0a57e4d42",
-        "lastModified": "2026-11-10T09:00:00.000Z",
+        "lastModified": "2026-12-24T08:55:28.239Z",
         "linkedAssetIds": [
           "5e0c7f1a-3b2d-4c8e-9a61-0d2f4b7c1a02"
         ],
@@ -14201,6 +14209,11 @@
             "id": "M-I-006",
             "isCustom": false,
             "text": "Store cryptographic keys and credentials in hardware-protected storage (TPM, Secure Element, HSM)"
+          },
+          {
+            "id": "M-I-004",
+            "isCustom": false,
+            "text": "Implement secure data storage with proper key management"
           }
         ],
         "proposedVerifications": [
@@ -14213,6 +14226,11 @@
             "id": "V-I-001",
             "isCustom": false,
             "text": "Encryption strength verification (correct algorithms, key lengths)"
+          },
+          {
+            "id": "V-I-003",
+            "isCustom": false,
+            "text": "Access control testing with different user roles"
           }
         ],
         "riskAfterRationale": "",
@@ -14503,7 +14521,7 @@
           }
         ],
         "id": "R-74fa4fb2-06f9-4277-85ef-9274bd62d4eb",
-        "lastModified": "2026-11-10T09:00:00.000Z",
+        "lastModified": "2026-12-24T08:55:28.239Z",
         "linkedAssetIds": [
           "5e0c7f1a-3b2d-4c8e-9a61-0d2f4b7c1a01"
         ],
@@ -14585,6 +14603,11 @@
             "id": "M-T-001",
             "isCustom": false,
             "text": "Implement integrity controls and checksums"
+          },
+          {
+            "id": "M-T-002",
+            "isCustom": false,
+            "text": "Use digital signatures for data integrity"
           }
         ],
         "proposedVerifications": [
@@ -14597,6 +14620,11 @@
             "id": "V-T-001",
             "isCustom": false,
             "text": "Integrity check validation testing"
+          },
+          {
+            "id": "V-T-002",
+            "isCustom": false,
+            "text": "Fuzzing tests for input validation (AFL, Peach, Radamsa)"
           }
         ],
         "riskAfterRationale": "",
@@ -14882,7 +14910,7 @@
           }
         ],
         "id": "R-7bc40540-3c0e-42e7-be26-97624569bf34",
-        "lastModified": "2026-11-10T09:00:00.000Z",
+        "lastModified": "2026-12-24T08:55:28.239Z",
         "linkedAssetIds": [
           "5e0c7f1a-3b2d-4c8e-9a61-0d2f4b7c1a02"
         ],
@@ -14964,6 +14992,11 @@
             "id": "M-T-001",
             "isCustom": false,
             "text": "Implement integrity controls and checksums"
+          },
+          {
+            "id": "M-T-002",
+            "isCustom": false,
+            "text": "Use digital signatures for data integrity"
           }
         ],
         "proposedVerifications": [
@@ -14976,6 +15009,11 @@
             "id": "V-T-001",
             "isCustom": false,
             "text": "Integrity check validation testing"
+          },
+          {
+            "id": "V-T-002",
+            "isCustom": false,
+            "text": "Fuzzing tests for input validation (AFL, Peach, Radamsa)"
           }
         ],
         "riskAfterRationale": "",
@@ -15261,7 +15299,7 @@
           }
         ],
         "id": "R-6eced61d-e1a2-468b-85aa-3908afe256ec",
-        "lastModified": "2026-11-10T09:00:00.000Z",
+        "lastModified": "2026-12-24T08:55:28.239Z",
         "linkedAssetIds": [
           "5e0c7f1a-3b2d-4c8e-9a61-0d2f4b7c1a02"
         ],
@@ -15343,6 +15381,11 @@
             "id": "M-T-001",
             "isCustom": false,
             "text": "Implement integrity controls and checksums"
+          },
+          {
+            "id": "M-T-002",
+            "isCustom": false,
+            "text": "Use digital signatures for data integrity"
           }
         ],
         "proposedVerifications": [
@@ -15355,6 +15398,11 @@
             "id": "V-T-001",
             "isCustom": false,
             "text": "Integrity check validation testing"
+          },
+          {
+            "id": "V-T-002",
+            "isCustom": false,
+            "text": "Fuzzing tests for input validation (AFL, Peach, Radamsa)"
           }
         ],
         "riskAfterRationale": "",
@@ -16753,7 +16801,7 @@
           }
         ],
         "id": "R-494177c9-ba35-46bf-89a6-df1ad2d96e9c",
-        "lastModified": "2026-11-10T09:00:00.000Z",
+        "lastModified": "2026-12-24T08:55:28.239Z",
         "linkedAssetIds": [],
         "mitigatedFactorRatings": [
           {
@@ -16824,6 +16872,11 @@
             "id": "M-T-001",
             "isCustom": false,
             "text": "Implement integrity controls and checksums"
+          },
+          {
+            "id": "M-T-002",
+            "isCustom": false,
+            "text": "Use digital signatures for data integrity"
           }
         ],
         "proposedVerifications": [
@@ -16836,6 +16889,11 @@
             "id": "V-T-001",
             "isCustom": false,
             "text": "Integrity check validation testing"
+          },
+          {
+            "id": "V-T-002",
+            "isCustom": false,
+            "text": "Fuzzing tests for input validation (AFL, Peach, Radamsa)"
           }
         ],
         "riskAfterRationale": "",
@@ -23143,7 +23201,7 @@
           }
         ],
         "id": "R-6eea23e5-f6be-43a0-a541-9ce96f385a8d",
-        "lastModified": "2026-11-10T09:00:00.000Z",
+        "lastModified": "2026-12-24T08:55:35.145Z",
         "linkedAssetIds": [],
         "mitigatedFactorRatings": [
           {
@@ -23231,6 +23289,11 @@
             "id": "V-IF-I-001",
             "isCustom": false,
             "text": "Verify data encryption on physical bus — capture traffic and confirm ciphertext only"
+          },
+          {
+            "id": "V-I-002",
+            "isCustom": false,
+            "text": "Network traffic analysis for unencrypted data"
           }
         ],
         "riskAfterRationale": "",
@@ -23487,7 +23550,7 @@
           }
         ],
         "id": "R-82348174-0f2b-40db-be6c-4fa33cb95749",
-        "lastModified": "2026-11-10T09:00:00.000Z",
+        "lastModified": "2026-12-24T08:55:35.145Z",
         "linkedAssetIds": [],
         "mitigatedFactorRatings": [
           {
@@ -23575,6 +23638,11 @@
             "id": "V-E-001",
             "isCustom": false,
             "text": "Privilege escalation penetration testing"
+          },
+          {
+            "id": "V-E-002",
+            "isCustom": false,
+            "text": "Authorization bypass testing (OWASP ZAP, Burp Suite)"
           }
         ],
         "riskAfterRationale": "",
@@ -29871,14 +29939,14 @@
     "validation": {
       "errors": [],
       "isComplete": false,
-      "lastValidated": "2026-11-26T23:54:33.878Z",
+      "lastValidated": "2026-12-24T08:55:35.147Z",
       "warnings": [
         "38 risk(s) have not been rated",
         "38 risk(s) to reduce have no mitigation (SDC1:P2-T-1, SDC1:P2-I-1, SDC1:P2-D-1, SDC1:P2-E-1, SDC1:P3-T-1, …)"
       ]
     }
   },
-  "schemaVersion": 14,
+  "schemaVersion": 15,
   "settings": {
     "autoSave": true,
     "autoSaveInterval": 2,
@@ -29888,8 +29956,12 @@
   "status": "draft",
   "strideMethod": null,
   "threats": {
+    "catalogStamp": {
+      "per-element": 2,
+      "per-interaction": 2
+    },
     "configuration": {
-      "activeMethod": "per-element",
+      "activeMethod": "per-interaction",
       "customElementTemplates": [],
       "customInteractionTemplates": [],
       "customMitigations": [],
@@ -29902,7 +29974,7 @@
       "showThreatActor": false,
       "zeroTrustMode": false
     },
-    "lastModified": "2026-11-10T09:00:00.000Z",
+    "lastModified": "2026-12-24T08:55:34.649Z",
     "perElementTables": [
       {
         "displayIdentifier": "[FP]",
@@ -29979,7 +30051,10 @@
                 "id": "M-I-006"
               },
               {
-                "id": "M-CB-I-001"
+                "id": "M-I-002"
+              },
+              {
+                "id": "M-I-005"
               }
             ],
             "proposedVerifications": [
@@ -29987,7 +30062,7 @@
                 "id": "V-I-001"
               },
               {
-                "id": "V-CB-I-001"
+                "id": "V-I-004"
               }
             ],
             "relevance": "relevant",
@@ -30261,6 +30336,9 @@
               },
               {
                 "id": "V-T-001"
+              },
+              {
+                "id": "V-T-003"
               }
             ],
             "relevance": "relevant",
@@ -30307,6 +30385,9 @@
               },
               {
                 "id": "M-I-006"
+              },
+              {
+                "id": "M-I-004"
               }
             ],
             "proposedVerifications": [
@@ -30315,6 +30396,9 @@
               },
               {
                 "id": "V-I-001"
+              },
+              {
+                "id": "V-I-003"
               }
             ],
             "relevance": "relevant",
@@ -30412,6 +30496,9 @@
                 "id": "M-T-001",
                 "implementedByProperty": "physicalPathProtection",
                 "implementedByValue": "inside_enclosure, cable_duct"
+              },
+              {
+                "id": "M-T-002"
               }
             ],
             "proposedVerifications": [
@@ -30420,6 +30507,9 @@
               },
               {
                 "id": "V-T-001"
+              },
+              {
+                "id": "V-T-002"
               }
             ],
             "relevance": "relevant",
@@ -30517,6 +30607,9 @@
                 "id": "M-T-001",
                 "implementedByProperty": "physicalPathProtection",
                 "implementedByValue": "inside_enclosure, cable_duct"
+              },
+              {
+                "id": "M-T-002"
               }
             ],
             "proposedVerifications": [
@@ -30525,6 +30618,9 @@
               },
               {
                 "id": "V-T-001"
+              },
+              {
+                "id": "V-T-002"
               }
             ],
             "relevance": "relevant",
@@ -30622,6 +30718,9 @@
                 "id": "M-T-001",
                 "implementedByProperty": "physicalPathProtection",
                 "implementedByValue": "inside_enclosure, cable_duct"
+              },
+              {
+                "id": "M-T-002"
               }
             ],
             "proposedVerifications": [
@@ -30630,6 +30729,9 @@
               },
               {
                 "id": "V-T-001"
+              },
+              {
+                "id": "V-T-002"
               }
             ],
             "relevance": "relevant",
@@ -31019,6 +31121,9 @@
                 "id": "M-T-001",
                 "implementedByProperty": "physicalPathProtection",
                 "implementedByValue": "cable_duct, tamper_seal"
+              },
+              {
+                "id": "M-T-002"
               }
             ],
             "proposedVerifications": [
@@ -31027,6 +31132,9 @@
               },
               {
                 "id": "V-T-001"
+              },
+              {
+                "id": "V-T-002"
               }
             ],
             "relevance": "relevant",
@@ -33067,6 +33175,9 @@
               },
               {
                 "id": "V-IF-I-001"
+              },
+              {
+                "id": "V-I-002"
               }
             ],
             "relevance": "relevant",
@@ -33191,6 +33302,9 @@
               },
               {
                 "id": "V-E-001"
+              },
+              {
+                "id": "V-E-002"
               }
             ],
             "relevance": "relevant",
@@ -33205,10 +33319,789 @@
             "trustBoundaryId": "tb-fp",
             "trustBoundaryName": "Fire Panel [FP]",
             "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker splices in a tap device or signal injector and manipulates data in transit without triggering any alarm",
+            "causeDescription": "Data flow runs through a physically accessible cable without physical protection",
+            "created": "2026-12-24T08:55:31.579Z",
+            "dataFlow": {
+              "connectionId": "cmpffc33a56f9aa",
+              "dataFlowId": "DF-7",
+              "dataFlowName": "stream sensor data [stream]",
+              "sourceId": "cmpde558340be82",
+              "sourceName": "Sensor Communication Controller",
+              "sourceType": "Process",
+              "targetId": "p-alarm",
+              "targetName": "Alarm Processing Controller",
+              "targetType": "Process"
+            },
+            "displayId": "FP-DF7-T-IN-1",
+            "id": "9dd06c73-09be-4458-bd44-8d1e1b4fabb2",
+            "interactionContext": {
+              "attackedRole": "source",
+              "crossesTrustBoundary": true,
+              "direction": "incoming",
+              "victimRole": "target"
+            },
+            "isTextCustomized": false,
+            "lastModified": "2026-12-24T08:55:31.579Z",
+            "linkedAssetIds": [
+              "cmpd6a16dee9768"
+            ],
+            "linkedElement": null,
+            "proposedMitigations": [
+              {
+                "id": "M-T-008"
+              },
+              {
+                "id": "M-T-009"
+              },
+              {
+                "alreadyImplemented": true,
+                "id": "M-T-001",
+                "implementedByProperty": "malwareProtection",
+                "implementedByValue": "code_signing"
+              },
+              {
+                "id": "M-T-002"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-T-006"
+              },
+              {
+                "id": "V-T-001"
+              },
+              {
+                "id": "V-T-002"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "T",
+            "templateId": "T-006",
+            "threatActor": "external",
+            "threatDescription": "Physical cable tampering — data flow manipulated via accessible cable or connector",
+            "trustBoundaryDisplayId": "FP",
+            "trustBoundaryId": "tb-fp",
+            "trustBoundaryName": "Fire Panel [FP]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Sensor Communication Controller claims it never sent the command or data that Alarm Processing Controller received and acted upon",
+            "causeDescription": "No non-repudiation mechanism on the data flow — requests from Sensor Communication Controller are not signed or cryptographically bound to the sender",
+            "created": "2026-12-24T08:55:31.580Z",
+            "dataFlow": {
+              "connectionId": "cmpffc33a56f9aa",
+              "dataFlowId": "DF-7",
+              "dataFlowName": "stream sensor data [stream]",
+              "sourceId": "cmpde558340be82",
+              "sourceName": "Sensor Communication Controller",
+              "sourceType": "Process",
+              "targetId": "p-alarm",
+              "targetName": "Alarm Processing Controller",
+              "targetType": "Process"
+            },
+            "displayId": "FP-DF7-R-IN-1",
+            "id": "26d6bb34-a60f-446c-a1f0-c8b75ebe9464",
+            "interactionContext": {
+              "attackedRole": "source",
+              "crossesTrustBoundary": true,
+              "direction": "incoming",
+              "victimRole": "target"
+            },
+            "isTextCustomized": false,
+            "lastModified": "2026-12-24T08:55:31.580Z",
+            "linkedAssetIds": [
+              "cmpd6a16dee9768"
+            ],
+            "linkedElement": null,
+            "proposedMitigations": [
+              {
+                "id": "M-R-001"
+              },
+              {
+                "id": "M-R-002"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-R-001"
+              },
+              {
+                "id": "V-R-002"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "sequenceNumber": 1,
+            "source": "generated:properties",
+            "strideCategory": "R",
+            "templateId": "R-001",
+            "threatActor": "external",
+            "threatDescription": "Sender repudiation: Sensor Communication Controller denies sending the request or data",
+            "trustBoundaryDisplayId": "FP",
+            "trustBoundaryId": "tb-fp",
+            "trustBoundaryName": "Fire Panel [FP]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker passively monitors the data flow and reads sensitive payload transmitted from Sensor Communication Controller to Alarm Processing Controller",
+            "causeDescription": "Unencrypted or weakly protected communication channel between Sensor Communication Controller and Alarm Processing Controller",
+            "created": "2026-12-24T08:55:31.580Z",
+            "dataFlow": {
+              "connectionId": "cmpffc33a56f9aa",
+              "dataFlowId": "DF-7",
+              "dataFlowName": "stream sensor data [stream]",
+              "sourceId": "cmpde558340be82",
+              "sourceName": "Sensor Communication Controller",
+              "sourceType": "Process",
+              "targetId": "p-alarm",
+              "targetName": "Alarm Processing Controller",
+              "targetType": "Process"
+            },
+            "displayId": "FP-DF7-I-IN-1",
+            "id": "bab88093-94a1-4670-b1b8-5138ff5850ed",
+            "interactionContext": {
+              "attackedRole": "source",
+              "crossesTrustBoundary": true,
+              "direction": "incoming",
+              "victimRole": "target"
+            },
+            "isTextCustomized": false,
+            "lastModified": "2026-12-24T08:55:31.580Z",
+            "linkedAssetIds": [
+              "cmpd6a16dee9768"
+            ],
+            "linkedElement": null,
+            "proposedMitigations": [
+              {
+                "id": "M-I-001"
+              },
+              {
+                "id": "M-I-002"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-I-001"
+              },
+              {
+                "id": "V-I-002"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "I",
+            "templateId": "I-001",
+            "threatActor": "external",
+            "threatDescription": "Eavesdropping on incoming data: Attacker intercepts sensitive data flowing to Alarm Processing Controller",
+            "trustBoundaryDisplayId": "FP",
+            "trustBoundaryId": "tb-fp",
+            "trustBoundaryName": "Fire Panel [FP]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker cuts or disconnects the field cable, causing complete loss of the data flow",
+            "causeDescription": "Data flow uses a single field cable with no redundant path",
+            "created": "2026-12-24T08:55:31.580Z",
+            "dataFlow": {
+              "connectionId": "cmpffc33a56f9aa",
+              "dataFlowId": "DF-7",
+              "dataFlowName": "stream sensor data [stream]",
+              "sourceId": "cmpde558340be82",
+              "sourceName": "Sensor Communication Controller",
+              "sourceType": "Process",
+              "targetId": "p-alarm",
+              "targetName": "Alarm Processing Controller",
+              "targetType": "Process"
+            },
+            "displayId": "FP-DF7-D-IN-1",
+            "id": "22afc906-2cba-4ab5-b502-ec49cda5964f",
+            "interactionContext": {
+              "attackedRole": "source",
+              "crossesTrustBoundary": true,
+              "direction": "incoming",
+              "victimRole": "target"
+            },
+            "isTextCustomized": false,
+            "lastModified": "2026-12-24T08:55:31.580Z",
+            "linkedAssetIds": [
+              "cmpd6a16dee9768"
+            ],
+            "linkedElement": null,
+            "proposedMitigations": [
+              {
+                "id": "M-D-007"
+              },
+              {
+                "id": "M-D-008"
+              },
+              {
+                "id": "M-D-001"
+              },
+              {
+                "id": "M-D-003"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-D-006"
+              },
+              {
+                "id": "V-D-001"
+              },
+              {
+                "id": "V-D-003"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "D",
+            "templateId": "D-003",
+            "threatActor": "external",
+            "threatDescription": "Cable disconnection causing loss of availability — no redundant path for field cable",
+            "trustBoundaryDisplayId": "FP",
+            "trustBoundaryId": "tb-fp",
+            "trustBoundaryName": "Fire Panel [FP]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker intercepts the response from Sensor Communication Controller and modifies data, causing Alarm Processing Controller to process falsified information",
+            "causeDescription": "Missing integrity protection on the response flow from Sensor Communication Controller — Alarm Processing Controller cannot detect modified responses",
+            "created": "2026-12-24T08:55:31.580Z",
+            "dataFlow": {
+              "connectionId": "cmpaf522706a7aa",
+              "dataFlowId": "DF-8",
+              "dataFlowName": "pull calibration command [req_resp]",
+              "sourceId": "p-alarm",
+              "sourceName": "Alarm Processing Controller",
+              "sourceType": "Process",
+              "targetId": "cmpde558340be82",
+              "targetName": "Sensor Communication Controller",
+              "targetType": "Process"
+            },
+            "displayId": "FP-DF8-T-OUT-1",
+            "id": "284263e5-dc94-4eaf-976c-18075dcc2e6a",
+            "interactionContext": {
+              "attackedRole": "target",
+              "crossesTrustBoundary": true,
+              "direction": "outgoing",
+              "victimRole": "source"
+            },
+            "isTextCustomized": false,
+            "lastModified": "2026-12-24T08:55:31.580Z",
+            "linkedAssetIds": [
+              "cmp83ad7ae0b54f"
+            ],
+            "linkedElement": null,
+            "proposedMitigations": [
+              {
+                "alreadyImplemented": true,
+                "id": "M-T-001",
+                "implementedByProperty": "malwareProtection",
+                "implementedByValue": "code_signing"
+              },
+              {
+                "id": "M-T-002"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-T-001"
+              },
+              {
+                "id": "V-T-002"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "T",
+            "templateId": "T-002",
+            "threatActor": "external",
+            "threatDescription": "Response tampering: Attacker modifies response data before it reaches Alarm Processing Controller",
+            "trustBoundaryDisplayId": "FP",
+            "trustBoundaryId": "tb-fp",
+            "trustBoundaryName": "Fire Panel [FP]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker intercepts the response from Sensor Communication Controller to Alarm Processing Controller and reads sensitive information",
+            "causeDescription": "Unencrypted or weakly protected response channel — response data is readable in transit",
+            "created": "2026-12-24T08:55:31.580Z",
+            "dataFlow": {
+              "connectionId": "cmpaf522706a7aa",
+              "dataFlowId": "DF-8",
+              "dataFlowName": "pull calibration command [req_resp]",
+              "sourceId": "p-alarm",
+              "sourceName": "Alarm Processing Controller",
+              "sourceType": "Process",
+              "targetId": "cmpde558340be82",
+              "targetName": "Sensor Communication Controller",
+              "targetType": "Process"
+            },
+            "displayId": "FP-DF8-I-OUT-1",
+            "id": "4575b2a8-1a5a-470d-aedd-6093905a0671",
+            "interactionContext": {
+              "attackedRole": "target",
+              "crossesTrustBoundary": true,
+              "direction": "outgoing",
+              "victimRole": "source"
+            },
+            "isTextCustomized": false,
+            "lastModified": "2026-12-24T08:55:31.580Z",
+            "linkedAssetIds": [
+              "cmp83ad7ae0b54f"
+            ],
+            "linkedElement": null,
+            "proposedMitigations": [
+              {
+                "id": "M-I-001"
+              },
+              {
+                "id": "M-I-002"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-I-001"
+              },
+              {
+                "id": "V-I-002"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "I",
+            "templateId": "I-002",
+            "threatActor": "external",
+            "threatDescription": "Eavesdropping on response: Attacker intercepts sensitive response data from Sensor Communication Controller",
+            "trustBoundaryDisplayId": "FP",
+            "trustBoundaryId": "tb-fp",
+            "trustBoundaryName": "Fire Panel [FP]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker disrupts or delays the response channel from Sensor Communication Controller, causing Alarm Processing Controller to stall or fail",
+            "causeDescription": "No redundancy or timeout protection — Alarm Processing Controller depends on responses from Sensor Communication Controller to continue operation",
+            "created": "2026-12-24T08:55:31.580Z",
+            "dataFlow": {
+              "connectionId": "cmpaf522706a7aa",
+              "dataFlowId": "DF-8",
+              "dataFlowName": "pull calibration command [req_resp]",
+              "sourceId": "p-alarm",
+              "sourceName": "Alarm Processing Controller",
+              "sourceType": "Process",
+              "targetId": "cmpde558340be82",
+              "targetName": "Sensor Communication Controller",
+              "targetType": "Process"
+            },
+            "displayId": "FP-DF8-D-OUT-1",
+            "id": "076f56e7-84a5-4381-a45c-3dfb06a515f6",
+            "interactionContext": {
+              "attackedRole": "target",
+              "crossesTrustBoundary": true,
+              "direction": "outgoing",
+              "victimRole": "source"
+            },
+            "isTextCustomized": false,
+            "lastModified": "2026-12-24T08:55:31.580Z",
+            "linkedAssetIds": [
+              "cmp83ad7ae0b54f"
+            ],
+            "linkedElement": null,
+            "proposedMitigations": [
+              {
+                "id": "M-D-001"
+              },
+              {
+                "id": "M-D-003"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-D-001"
+              },
+              {
+                "id": "V-D-003"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "D",
+            "templateId": "D-002",
+            "threatActor": "external",
+            "threatDescription": "Response blocking: Attacker prevents Alarm Processing Controller from receiving responses from Sensor Communication Controller",
+            "trustBoundaryDisplayId": "FP",
+            "trustBoundaryId": "tb-fp",
+            "trustBoundaryName": "Fire Panel [FP]",
+            "workflowStatus": "open"
           }
         ],
         "trustBoundaryId": "tb-fp",
         "trustBoundaryName": "Fire Panel [FP]"
+      },
+      {
+        "displayIdentifier": "[SB]",
+        "threats": [
+          {
+            "attackDescription": "Attacker sets up a rogue endpoint pretending to be Sensor Diagnostic Controller, causing Debugger to send sensitive data to the attacker",
+            "causeDescription": "Missing endpoint validation before data transmission — Debugger cannot verify the true identity of the receiving endpoint",
+            "created": "2026-12-24T08:55:31.580Z",
+            "dataFlow": {
+              "connectionId": "cmpa51dbe154ca8",
+              "dataFlowId": "DF-9",
+              "dataFlowName": "pull debug commands [req_resp]",
+              "sourceId": "ee-dbg",
+              "sourceName": "Debugger",
+              "sourceType": "ExternalEntity",
+              "targetId": "cmp92a37ca91179",
+              "targetName": "Sensor Diagnostic Controller",
+              "targetType": "Process"
+            },
+            "displayId": "SB-DF9-S-OUT-1",
+            "id": "faea0d2a-30fa-4234-973d-9c66cc66916d",
+            "interactionContext": {
+              "attackedRole": "target",
+              "crossesTrustBoundary": true,
+              "direction": "outgoing",
+              "victimRole": "source"
+            },
+            "isTextCustomized": false,
+            "lastModified": "2026-12-24T08:55:31.580Z",
+            "linkedAssetIds": [],
+            "linkedElement": null,
+            "proposedMitigations": [
+              {
+                "id": "M-S-001"
+              },
+              {
+                "id": "M-S-002"
+              },
+              {
+                "id": "M-S-005"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-S-001"
+              },
+              {
+                "id": "V-S-003"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "S",
+            "templateId": "S-002",
+            "threatActor": "external",
+            "threatDescription": "Receiver spoofing: Attacker impersonates Sensor Diagnostic Controller to intercept data from Debugger",
+            "trustBoundaryDisplayId": "SB",
+            "trustBoundaryId": "cmp10c107f8fa6d",
+            "trustBoundaryName": "Sensor Boundary [SB]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker intercepts the response from Sensor Diagnostic Controller and modifies data, causing Debugger to process falsified information",
+            "causeDescription": "Missing integrity protection on the response flow from Sensor Diagnostic Controller — Debugger cannot detect modified responses",
+            "created": "2026-12-24T08:55:31.580Z",
+            "dataFlow": {
+              "connectionId": "cmpa51dbe154ca8",
+              "dataFlowId": "DF-9",
+              "dataFlowName": "pull debug commands [req_resp]",
+              "sourceId": "ee-dbg",
+              "sourceName": "Debugger",
+              "sourceType": "ExternalEntity",
+              "targetId": "cmp92a37ca91179",
+              "targetName": "Sensor Diagnostic Controller",
+              "targetType": "Process"
+            },
+            "displayId": "SB-DF9-T-OUT-1",
+            "id": "590dbe00-9852-40a2-acbe-7574d93c73a2",
+            "interactionContext": {
+              "attackedRole": "target",
+              "crossesTrustBoundary": true,
+              "direction": "outgoing",
+              "victimRole": "source"
+            },
+            "isTextCustomized": false,
+            "lastModified": "2026-12-24T08:55:31.580Z",
+            "linkedAssetIds": [],
+            "linkedElement": null,
+            "proposedMitigations": [
+              {
+                "id": "M-T-001"
+              },
+              {
+                "id": "M-T-002"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-T-001"
+              },
+              {
+                "id": "V-T-002"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "T",
+            "templateId": "T-002",
+            "threatActor": "external",
+            "threatDescription": "Response tampering: Attacker modifies response data before it reaches Debugger",
+            "trustBoundaryDisplayId": "SB",
+            "trustBoundaryId": "cmp10c107f8fa6d",
+            "trustBoundaryName": "Sensor Boundary [SB]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Sensor Diagnostic Controller claims it never received the data from Debugger, or denies having processed it",
+            "causeDescription": "No delivery confirmation or cryptographic receipt — Debugger has no proof that Sensor Diagnostic Controller received its data",
+            "created": "2026-12-24T08:55:31.580Z",
+            "dataFlow": {
+              "connectionId": "cmpa51dbe154ca8",
+              "dataFlowId": "DF-9",
+              "dataFlowName": "pull debug commands [req_resp]",
+              "sourceId": "ee-dbg",
+              "sourceName": "Debugger",
+              "sourceType": "ExternalEntity",
+              "targetId": "cmp92a37ca91179",
+              "targetName": "Sensor Diagnostic Controller",
+              "targetType": "Process"
+            },
+            "displayId": "SB-DF9-R-OUT-1",
+            "id": "509f488c-f7d8-4052-a1fb-c14ef60c6918",
+            "interactionContext": {
+              "attackedRole": "target",
+              "crossesTrustBoundary": true,
+              "direction": "outgoing",
+              "victimRole": "source"
+            },
+            "isTextCustomized": false,
+            "lastModified": "2026-12-24T08:55:31.580Z",
+            "linkedAssetIds": [],
+            "linkedElement": null,
+            "proposedMitigations": [
+              {
+                "id": "M-R-001"
+              },
+              {
+                "id": "M-R-002"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-R-001"
+              },
+              {
+                "id": "V-R-003"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "R",
+            "templateId": "R-002",
+            "threatActor": "external",
+            "threatDescription": "Receiver repudiation: Sensor Diagnostic Controller denies receiving or processing the request",
+            "trustBoundaryDisplayId": "SB",
+            "trustBoundaryId": "cmp10c107f8fa6d",
+            "trustBoundaryName": "Sensor Boundary [SB]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker intercepts the response from Sensor Diagnostic Controller to Debugger and reads sensitive information",
+            "causeDescription": "Unencrypted or weakly protected response channel — response data is readable in transit",
+            "created": "2026-12-24T08:55:31.580Z",
+            "dataFlow": {
+              "connectionId": "cmpa51dbe154ca8",
+              "dataFlowId": "DF-9",
+              "dataFlowName": "pull debug commands [req_resp]",
+              "sourceId": "ee-dbg",
+              "sourceName": "Debugger",
+              "sourceType": "ExternalEntity",
+              "targetId": "cmp92a37ca91179",
+              "targetName": "Sensor Diagnostic Controller",
+              "targetType": "Process"
+            },
+            "displayId": "SB-DF9-I-OUT-1",
+            "id": "10d5bc3b-2869-43af-90ea-64ab02066417",
+            "interactionContext": {
+              "attackedRole": "target",
+              "crossesTrustBoundary": true,
+              "direction": "outgoing",
+              "victimRole": "source"
+            },
+            "isTextCustomized": false,
+            "lastModified": "2026-12-24T08:55:31.580Z",
+            "linkedAssetIds": [],
+            "linkedElement": null,
+            "proposedMitigations": [
+              {
+                "id": "M-I-001"
+              },
+              {
+                "id": "M-I-002"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-I-001"
+              },
+              {
+                "id": "V-I-002"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "I",
+            "templateId": "I-002",
+            "threatActor": "external",
+            "threatDescription": "Eavesdropping on response: Attacker intercepts sensitive response data from Sensor Diagnostic Controller",
+            "trustBoundaryDisplayId": "SB",
+            "trustBoundaryId": "cmp10c107f8fa6d",
+            "trustBoundaryName": "Sensor Boundary [SB]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker disrupts or delays the response channel from Sensor Diagnostic Controller, causing Debugger to stall or fail",
+            "causeDescription": "No redundancy or timeout protection — Debugger depends on responses from Sensor Diagnostic Controller to continue operation",
+            "created": "2026-12-24T08:55:31.580Z",
+            "dataFlow": {
+              "connectionId": "cmpa51dbe154ca8",
+              "dataFlowId": "DF-9",
+              "dataFlowName": "pull debug commands [req_resp]",
+              "sourceId": "ee-dbg",
+              "sourceName": "Debugger",
+              "sourceType": "ExternalEntity",
+              "targetId": "cmp92a37ca91179",
+              "targetName": "Sensor Diagnostic Controller",
+              "targetType": "Process"
+            },
+            "displayId": "SB-DF9-D-OUT-1",
+            "id": "80567a7b-f464-4722-8209-c17a243990ee",
+            "interactionContext": {
+              "attackedRole": "target",
+              "crossesTrustBoundary": true,
+              "direction": "outgoing",
+              "victimRole": "source"
+            },
+            "isTextCustomized": false,
+            "lastModified": "2026-12-24T08:55:31.580Z",
+            "linkedAssetIds": [],
+            "linkedElement": null,
+            "proposedMitigations": [
+              {
+                "id": "M-D-001"
+              },
+              {
+                "id": "M-D-003"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-D-001"
+              },
+              {
+                "id": "V-D-003"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "D",
+            "templateId": "D-002",
+            "threatActor": "external",
+            "threatDescription": "Response blocking: Attacker prevents Debugger from receiving responses from Sensor Diagnostic Controller",
+            "trustBoundaryDisplayId": "SB",
+            "trustBoundaryId": "cmp10c107f8fa6d",
+            "trustBoundaryName": "Sensor Boundary [SB]",
+            "workflowStatus": "open"
+          },
+          {
+            "attackDescription": "Attacker modifies the response from Sensor Diagnostic Controller to include elevated roles or permissions, causing Debugger to grant unauthorized access",
+            "causeDescription": "Debugger trusts response data from Sensor Diagnostic Controller without integrity verification, enabling privilege decisions based on forged responses",
+            "created": "2026-12-24T08:55:31.580Z",
+            "dataFlow": {
+              "connectionId": "cmpa51dbe154ca8",
+              "dataFlowId": "DF-9",
+              "dataFlowName": "pull debug commands [req_resp]",
+              "sourceId": "ee-dbg",
+              "sourceName": "Debugger",
+              "sourceType": "ExternalEntity",
+              "targetId": "cmp92a37ca91179",
+              "targetName": "Sensor Diagnostic Controller",
+              "targetType": "Process"
+            },
+            "displayId": "SB-DF9-E-OUT-1",
+            "id": "5924b154-443f-48d9-9fb4-a041ace677f5",
+            "interactionContext": {
+              "attackedRole": "target",
+              "crossesTrustBoundary": true,
+              "direction": "outgoing",
+              "victimRole": "source"
+            },
+            "isTextCustomized": false,
+            "lastModified": "2026-12-24T08:55:31.580Z",
+            "linkedAssetIds": [],
+            "linkedElement": null,
+            "proposedMitigations": [
+              {
+                "id": "M-E-001"
+              },
+              {
+                "id": "M-E-002"
+              },
+              {
+                "id": "M-E-003"
+              }
+            ],
+            "proposedVerifications": [
+              {
+                "id": "V-E-001"
+              },
+              {
+                "id": "V-E-002"
+              }
+            ],
+            "relevance": "unrated",
+            "relevanceOverridden": false,
+            "sequenceNumber": 1,
+            "source": "generated:classic",
+            "strideCategory": "E",
+            "templateId": "E-002",
+            "threatActor": "external",
+            "threatDescription": "Response manipulation for privilege escalation: Attacker manipulates response to gain elevated access in Debugger",
+            "trustBoundaryDisplayId": "SB",
+            "trustBoundaryId": "cmp10c107f8fa6d",
+            "trustBoundaryName": "Sensor Boundary [SB]",
+            "workflowStatus": "open"
+          }
+        ],
+        "trustBoundaryId": "cmp10c107f8fa6d",
+        "trustBoundaryName": "Sensor Boundary [SB]"
       }
     ]
   }
